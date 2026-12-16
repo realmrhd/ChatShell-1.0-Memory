@@ -1,0 +1,64 @@
+﻿# Secrets and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+secrets.json
+credentials.json
+token.txt
+
+# Local memory and conversation archives
+/Memory/
+/Docs/Chats/
+/Docs/Session-Log.txt
+/Docs/ChatShell-SourceBundle.txt
+
+# Backups and old versions
+**/Backups/
+**/Backup/
+**/backup-*/
+**/*backup*
+**/*.bak*
+**/*.before-*
+**/*-old*/
+**/*old*.js
+
+# Logs and temporary files
+*.log
+*.tmp
+*.temp
+*.cache
+
+# AI models and large binaries
+*.gguf
+*.ggml
+*.bin
+*.model
+*.safetensors
+*.onnx
+
+# Python / Node / build artifacts
+__pycache__/
+node_modules/
+bin/
+obj/
+dist/
+build/
+
+# Operating system files
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# Editor and local workspace
+.vscode/
+.idea/
+
+# ChatShell local credentials
+chatshell.token
+*.token
+*.secret
+*.credentials

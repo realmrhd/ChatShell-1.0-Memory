@@ -1,0 +1,53 @@
+CHAT SHELL - COMPLETE DIRECTORY MAP
+PROJECT ROOT: %USERPROFILE%\Desktop\ChatShell
+OTHER PROJECT: %USERPROFILE%\Desktop\ChatShell-1.0-Memory
+GENERATED: 2026-12-13 03:44:45
+ITEM COUNT: 43
+
+========== DIRECTORIES AND FILES ==========
+[FILE] chatshell.token | 43 bytes
+[DIR]  Docs
+[FILE] Docs\AI-Working-Notes.md | 17345 bytes
+[FILE] Docs\ChatShell-Architecture.md | 11334 bytes
+[FILE] Docs\ChatShell-Architecture.md.bak-20261211-012720 | 4497 bytes
+[FILE] Docs\ChatShell-Architecture.md.bak-20261211-015620 | 6359 bytes
+[FILE] Docs\ChatShell-Architecture.md.bak-20261211-021352 | 9361 bytes
+[FILE] Docs\ChatShell-Development-Log.md | 5378 bytes
+[FILE] Docs\ChatShell-Development-Log.md.bak-20261211-015620 | 1033 bytes
+[FILE] Docs\ChatShell-Development-Log.md.bak-20261211-021352 | 3550 bytes
+[FILE] Docs\ChatShell-Knowledge-Pack-v1.md | 17747 bytes
+[FILE] Docs\ChatShell-Project-Continuity.md | 8106 bytes
+[FILE] Docs\ChatShell-SourceBundle.txt | 83622 bytes
+[FILE] Docs\Project-Memory.md | 2823 bytes
+[FILE] Docs\Project-Tree-Inventory.csv | 3353 bytes
+[FILE] Docs\Session-Log.txt | 810889 bytes
+[DIR]  extension
+[FILE] extension\background.js | 2368 bytes
+[FILE] extension\background.js.before-cleanup | 2290 bytes
+[FILE] extension\background.js.txt | 0 bytes
+[DIR]  extension\backup-0.7.3-20261212-205621
+[FILE] extension\backup-0.7.3-20261212-205621\background.js | 2353 bytes
+[FILE] extension\backup-0.7.3-20261212-205621\content.js | 23667 bytes
+[FILE] extension\backup-0.7.3-20261212-205621\manifest.json | 548 bytes
+[FILE] extension\content.js | 30073 bytes
+[FILE] extension\content.js.backup | 7955 bytes
+[FILE] extension\content.js.before-cleanup | 2013 bytes
+[DIR]  extension\content-old.js  چپ به راست
+[DIR]  extension\content-old.js  چپ به راست 2
+[FILE] extension\content-old.js  چپ به راست 2\content.js | 11152 bytes
+[DIR]  extension\content-old.js  چپ به راست 3
+[FILE] extension\content-old.js  چپ به راست 3\content.js | 11048 bytes
+[FILE] extension\content-old.js  چپ به راست\content.js | 9798 bytes
+[FILE] extension\manifest.json | 517 bytes
+[DIR]  Modules
+[FILE] Modules\ChatShell.Inspection.psm1 | 2907 bytes
+[FILE] Modules\ChatShell.VisualAutomation.psm1 | 11662 bytes
+[FILE] Modules\ChatShell.VisualAutomation.psm1.bak-20261211-013656 | 6810 bytes
+[FILE] Modules\ChatShell.VisualAutomation.psm1.bak-20261211-015952 | 10956 bytes
+[FILE] Modules\ChatShell.Windows.psm1 | 2077 bytes
+[FILE] Start-ChatShell.ps1 | 35221 bytes
+[FILE] Start-ChatShell.ps1.backup-before-manager | 17372 bytes
+[FILE] Start-ChatShell-v07-BACKUP.ps1 | 23973 bytes
+
+========== OTHER PROJECT ROOT ==========
+%USERPROFILE%\Desktop\ChatShell-1.0-Memory
