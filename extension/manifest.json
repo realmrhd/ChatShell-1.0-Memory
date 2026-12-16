@@ -1,0 +1,34 @@
+{
+    "manifest_version":  3,
+    "name":  "ChatShell",
+    "version":  "1.0.0",
+    "description":  "PowerShell bridge for ChatGPT",
+    "permissions":  [
+                        "activeTab",
+                        "clipboardWrite"
+                    ],
+    "host_permissions":  [
+                             "http://127.0.0.1:8765/*",
+                             "https://chatgpt.com/*",
+                             "https://chat.openai.com/*",
+                             "https://gemini.google.com/*",
+                             "https://chat.deepseek.com/*"
+                         ],
+    "background":  {
+                       "service_worker":  "background.js"
+                   },
+    "content_scripts":  [
+                            {
+                                "matches":  [
+                                                "https://chatgpt.com/*",
+                                                "https://chat.openai.com/*",
+                                                "https://gemini.google.com/*",
+                                                "https://chat.deepseek.com/*"
+                                            ],
+                                "js":  [
+                                           "content.js"
+                                       ],
+                                "run_at":  "document_idle"
+                            }
+                        ]
+}
