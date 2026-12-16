@@ -56,3 +56,35 @@ ChatShell runs each request in a separate PowerShell process. Assemblies loaded 
 5. Never claim local Rhino execution succeeded based only on a PowerShell exit code or a message saying a command was sent. Require a Rhino-side result or object verification.
 6. User prefers complete runnable code blocks and minimal repetitive diagnostics.
 7. For Rhino Script Editor tasks, provide a complete Python 3 script that the user can replace the editor contents with and run once; do not make the user perform manual line-by-line fixes.
+
+
+## Confirmed Rhino 9 ring-script execution (2026-12-16)
+
+- A later, corrected complete Python 3 script was pasted into Rhino 9 Script Editor and run by the user.
+- Rhino's console returned the following completion report without a Python exception:
+
+  ```text
+  RING MODEL BUILD FINISHED
+  Gold bypass shank
+  Five point raised star
+  Faceted center diamond
+  Four gold prongs
+  Separate editable layers
+  ```
+
+- This confirms that the corrected script reached its completion message in Rhino. It does **not**, by itself, confirm that the model's visual proportions, placement, or every surface are correct; those still require inspection in Rhino's Perspective and Top views.
+- Intended editable components:
+  - asymmetric gold bypass shank
+  - raised five-point gold star
+  - faceted central diamond mesh
+  - four gold prongs
+  - fine shoulder details
+- The script creates separate layers:
+  - `01 - GOLD SHANK`
+  - `02 - GOLD STAR`
+  - `03 - DIAMOND`
+  - `04 - GOLD PRONGS`
+  - `05 - DETAILS`
+- The corrected script avoids the earlier invalid `System.Drawing.Color` import and missing `System` reference, uses RGB tuples for layer colors, and normalizes `rs.AddPipe` return values before naming objects.
+- Workflow confirmed for this model: replace the contents of Rhino 9 Script Editor with the complete script and press Run. Do not rely on ChatShell's automated script-file execution, which remains unverified.
+- Next validation step: inspect screenshots of the model in Perspective and Top views, then adjust geometry if needed. Do not describe the design as visually approved until this inspection is complete.
