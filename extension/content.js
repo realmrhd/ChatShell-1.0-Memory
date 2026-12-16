@@ -1914,9 +1914,30 @@ function csSmartTransfer(panel) {
 
     insertIntoComposer(request);
 
-    cs10SetMemoryStatus(
-        "دستور خواندن مستقیم مخزن GitHub در کادر پیام قرار گرفت؛ هنوز ارسال نشده است."
-    );
+    // اجازه بده رابط ChatGPT تغییر متن را دریافت و دکمه ارسال را فعال کند.
+    requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+            const currentComposer = getComposer();
+            const form = currentComposer ? currentComposer.closest("form") : null;
+            const sendButton =
+                (form && form.querySelector('button[data-testid="send-button"]')) ||
+                document.querySelector('button[data-testid="send-button"]') ||
+                document.querySelector('button[aria-label*="Send"]') ||
+                document.querySelector('button[aria-label*="ارسال"]');
+
+            if (!sendButton || sendButton.disabled) {
+                cs10SetMemoryStatus(
+                    "دستور آماده شد، اما دکمه ارسال پیدا نشد یا غیرفعال است؛ متن در کادر پیام باقی مانده و باید دستی ارسال شود."
+                );
+                return;
+            }
+
+            sendButton.click();
+            cs10SetMemoryStatus(
+                "درخواست استخراج پروژه به ChatGPT ارسال شد؛ منتظر گزارش مبتنی بر GitHub بمان."
+            );
+        });
+    });
 }
     async function cs10AddCurrentConversation() {
         try {
