@@ -88,3 +88,36 @@ ChatShell runs each request in a separate PowerShell process. Assemblies loaded 
 - The corrected script avoids the earlier invalid `System.Drawing.Color` import and missing `System` reference, uses RGB tuples for layer colors, and normalizes `rs.AddPipe` return values before naming objects.
 - Workflow confirmed for this model: replace the contents of Rhino 9 Script Editor with the complete script and press Run. Do not rely on ChatShell's automated script-file execution, which remains unverified.
 - Next validation step: inspect screenshots of the model in Perspective and Top views, then adjust geometry if needed. Do not describe the design as visually approved until this inspection is complete.
+
+
+## 2026-12-16 — Three-petal openwork ring, V3.1
+
+### User feedback and design iteration
+- The first two generated versions were visually too similar and did not adequately address the three-dimensional orientation.
+- The user specifically identified that the flower head and its connections needed to rotate/tilt in perspective.
+- The next design iteration was rebuilt around a vertical ring shank (XZ plane), a tilted flower-head coordinate system, curved petal profiles, curved radial wires, three raised lattice domes, and curved head supports.
+- The user reported that the changes in V3.1 were better. This is user-confirmed qualitative feedback; the final visual match to the reference and manufacturing readiness have not yet been established.
+
+### Rhino 9 Python compatibility fix
+- RhinoScriptSyntax `rs.AddCircle()` accepts only center and radius in this environment; passing a third plane/normal argument raised:
+  `AddCircle() takes 2 positional arguments but 3 were given`.
+- Correct approach used in V3.1: create the circle in the default XY plane, then rotate it 90 degrees around the X axis with `rs.RotateObject(..., axis=(1, 0, 0))` to place the ring shank in the XZ plane.
+- Keep this API behavior in mind for future RhinoScriptSyntax scripts; do not pass a normal as a third positional argument to `rs.AddCircle()`.
+
+### Unit handling
+- Design parameters are specified in millimeters.
+- Convert values to the active Rhino document units using `Rhino.RhinoMath.UnitScale(Rhino.UnitSystem.Millimeters, doc.ModelUnitSystem)`.
+- This avoids treating millimeter dimensions as centimeters when the Rhino document is set to centimeters.
+
+### V3.1 modeling approach
+- Separate layers for shank, petal frames, radial wires, dome lattice, curved supports, and details.
+- Three petal frames and their radial wires use curved 3D point paths rather than planar-only curves.
+- Three raised lattice domes are formed from latitude rings and meridian arches.
+- Curved supports connect the ring shoulders to the flower head.
+- The geometry remains composed of separate objects on named layers for subsequent editing.
+
+### Workflow and quality-control notes
+- Continue delivering complete replacement scripts, not isolated line edits, because the user prefers to paste one complete script into Rhino 9 Python 3 Script Editor.
+- For each iteration, inspect Top, Front, Right, and Perspective views before claiming the model matches the reference.
+- Treat a successful script run as evidence of script execution only; inspect the resulting geometry before claiming visual correctness.
+- The V3.1 iteration received positive comparative feedback ("the changes are better"). Further proportion, intersection, and jewelry-manufacturing checks remain necessary.
