@@ -1910,7 +1910,7 @@ function csSmartTransfer(panel) {
         "⟦CHAT_SHELL_MEMORY_START⟧",
         "[گزارش جامع و به‌روز پروژه بر اساس GitHub و اطلاعات معتبر گفتگو]",
         "⟦CHAT_SHELL_MEMORY_END⟧"
-    ].join("\\n");
+    ].join("\n");
 
     insertIntoComposer(request);
 
