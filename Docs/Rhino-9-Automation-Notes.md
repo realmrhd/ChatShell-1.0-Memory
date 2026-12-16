@@ -23,14 +23,20 @@ Updated: 2026-12-16
 
 ChatShell runs each request in a separate PowerShell process. Assemblies loaded with Add-Type in one request are not loaded in the next request. Every script using UI Automation must load both assemblies again before referencing `System.Windows.Automation.AutomationElement`.
 
-## Rhino Python workflow
+## Rhino Python 3 workflow and compatibility fixes
 
 - Rhino 9 Script Editor is the intended Python authoring/execution environment.
 - User confirmed Script Editor opened through the ChatShell workflow.
-- Next step: use Script Editor's Python 3 support and establish a reliable automated way to load/run a saved .py file, or send the appropriate Rhino command after focusing the command Edit control.
-- The exact Rhino file-run command has NOT yet been verified in this project session.
+- The user prefers receiving one complete replacement script, not partial edits or instructions to patch individual lines. When code fails, provide the entire corrected code block.
+- The Script Editor language is Python 3, not Persian; all executable syntax and API names must be valid English Python/Rhino APIs.
+- Error observed: `ModuleNotFoundError: No module named 'System.Drawing.Color'` caused by the invalid statement `import System.Drawing.Color as Color`. Do not use that import form.
+- A suggested `clr.AddReference("System.Drawing"); from System.Drawing import Color` was followed by `NameError: name 'System' is not defined` because the script also referenced `System.Guid.Empty` without importing `System`.
+- Prefer avoiding unnecessary .NET imports entirely when possible. For layer colors, RhinoScriptSyntax `rs.AddLayer(name, (r, g, b))` can use RGB tuples. If `System.Guid.Empty` is used, explicitly import `System`; otherwise compare against a known empty GUID string or use another safe validity check.
+- When handling `rs.AddPipe` results, do not assume the result is always iterable; normalize a single Guid versus a list before naming returned objects.
+- Use `Rhino.Geometry`, `rhinoscriptsyntax`, and `scriptcontext` APIs supported by Rhino 9 Python 3. Verify method signatures and return types instead of assuming IronPython behavior.
+- The first ring prototype script had errors and has NOT been confirmed to create geometry. Do not claim it was successfully built.
 - A simple test circle (center 0,0,0; radius 5) has NOT yet been confirmed as created.
-- Do not report the circle or ring prototype as created until Rhino-side success is independently verified.
+- The exact Rhino file-run command has NOT yet been verified in this project session. Script Editor was opened, but automated loading/running of a saved .py file remains unverified.
 
 ## Failed / unverified attempts
 
@@ -39,6 +45,7 @@ ChatShell runs each request in a separate PowerShell process. Assemblies loaded 
 - Request 0295 and 0297: failed because the fresh PowerShell process had not loaded UIAutomationClient/UIAutomationTypes before referencing AutomationElement.
 - Request 0296: after loading the assemblies and using UI Automation SetFocus on an Edit control, ChatShell sent `ScriptEditor`; user confirmed Script Editor opened.
 - Attempts to run `_-RunPythonScript` and create the circle remain unverified; do not repeat the same code blindly.
+- Ring script run errors: invalid `System.Drawing.Color` import, then missing `System` name. The complete script must be corrected and reissued rather than asking the user to patch lines.
 
 ## Operating rules for future work
 
@@ -47,4 +54,5 @@ ChatShell runs each request in a separate PowerShell process. Assemblies loaded 
 3. Identify the correct command input control rather than assuming the first Edit is the Rhino command line.
 4. Keep test geometry minimal and clearly named; verify it exists before proceeding to jewelry geometry.
 5. Never claim local Rhino execution succeeded based only on a PowerShell exit code or a message saying a command was sent. Require a Rhino-side result or object verification.
-6. User prefers complete runnable PowerShell blocks and minimal repetitive diagnostics.
+6. User prefers complete runnable code blocks and minimal repetitive diagnostics.
+7. For Rhino Script Editor tasks, provide a complete Python 3 script that the user can replace the editor contents with and run once; do not make the user perform manual line-by-line fixes.
