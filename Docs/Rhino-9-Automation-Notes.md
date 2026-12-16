@@ -121,3 +121,46 @@ ChatShell runs each request in a separate PowerShell process. Assemblies loaded 
 - For each iteration, inspect Top, Front, Right, and Perspective views before claiming the model matches the reference.
 - Treat a successful script run as evidence of script execution only; inspect the resulting geometry before claiming visual correctness.
 - The V3.1 iteration received positive comparative feedback ("the changes are better"). Further proportion, intersection, and jewelry-manufacturing checks remain necessary.
+
+## 2026-12-16 — V3.1 screenshot review and V3.2 design direction
+
+### Evidence from the user's four-viewport Rhino screenshot
+- The user supplied a Rhino 9 screenshot showing Top, Perspective, Front, and Right viewports with the V3.1 model selected in wireframe display.
+- The vertical ring-shank orientation is now visibly established: Front shows a near-circular shank profile, while Right shows the shank edge-on/vertical. This is a meaningful improvement over the earlier incorrectly oriented ring.
+- Perspective shows the ring shank and three-lobed flower head as separate readable masses, but the flower still reads more like three overlapping round, radially wired discs than softly sculpted petals.
+- Top shows long, straight horizontal extensions on both sides of the flower head. These visually dominate the transition and should be investigated and replaced with shaped, curved shoulder/support transitions if they are indeed the support geometry.
+- Front and Right indicate that the head is raised above the shank, but the head-to-shank transition still appears narrow and mechanically simple compared with the delicate reference jewelry.
+- The screenshot is in wireframe; it does not establish how the surfaces shade, whether all surfaces are closed/manifold, or whether the model is suitable for casting or manufacture.
+
+### Visual diagnosis — observations versus interpretation
+Observed:
+1. Three lobes are present and arranged as a flower.
+2. Radial wire structures are dense and visually prominent.
+3. The lobes appear relatively disc-like in Perspective rather than visibly cupped/volumetric.
+4. Straight lateral extensions are visible in Top.
+5. The ring shank is upright and the head is elevated.
+
+Interpretation / proposed improvement:
+- Preserve the corrected shank orientation and use it as the V3.2 foundation.
+- Rebuild the three petals as distinct shallow, cupped 3D forms with a clear inner and outer rim; avoid merely adding more radial wires.
+- Make the wirework conform to each petal's 3D surface, with a more deliberate and less visually crowded pattern.
+- Rework the three raised woven centers/domes so their relief is legible and proportionate to the petal frames.
+- Replace the visually straight lateral extensions with two graceful curved shoulder arms that emerge from the shank and support the underside of the flower head. Confirm which existing objects create the extensions before deleting or replacing them.
+- Refine the tilt and elevation of the flower head relative to the shank, while retaining the current overall upright ring plane.
+- Keep the geometry as separate editable objects on clearly named layers.
+
+### V3.2 build strategy
+1. Retain the V3.1 shank as the geometric baseline unless later screenshots reveal a shank defect.
+2. Rebuild the head and petal geometry rather than layering additional detail onto the current disc-like construction.
+3. Build and inspect the petal volumes and rims first; add surface-following filigree only after the petal surfaces look correct.
+4. Build the curved shoulder/support arms and verify their transitions in Front, Right, and Perspective.
+5. Add the raised lattice centers last and tune wire density for visual delicacy.
+6. Keep V3.1 in its own Rhino file or preserve a duplicate before testing V3.2.
+
+### Validation requirements
+- Review Top, Front, Right, and Perspective after each major geometry stage.
+- Switch from Wireframe to Shaded or Rendered to inspect actual surface volume and intersections.
+- Check for unintended overlaps, naked edges, invalid surfaces, and non-closed solids before making any manufacturing-readiness claims.
+- Do not infer hidden geometry, exact dimensions, or manufacturing suitability from the screenshot alone.
+- The user's feedback that V3.1 is better is comparative approval of the improvement, not final approval of the ring design.
+
