@@ -194,3 +194,14 @@ Interpretation / proposed improvement:
 4. Build the UIA root from that window handle, not blindly from `Process.MainWindowHandle`.
 5. Identify the command input by its relationship to the `Command:` label and its parent/geometry; ignore Render-panel Edit controls.
 6. Only then call `SetFocus()`, verify the focused element's ProcessId, and send a command.
+
+
+## 2026-12-18 — Command-area Edit controls isolated (ChatShell request 0009)
+
+- UIA enumeration of the correctly identified visible Rhino document window returned 10 Edit controls.
+- The first two controls are spatially separate from the Render-panel numeric fields:
+  - Edit index 0: visible/focusable, class TextBox, bounding rectangle (781, 87, 1105, 62).
+  - Edit index 1: visible/focusable, class TextBox, bounding rectangle (883, 153, 979, 31).
+  - Edit indices 2–9 are lower/right-side fields in the Render panel and must not be used as the command input.
+- Based on the control-tree ordering and geometry, index 0 is likely the command history/display area and index 1 is likely the command-entry field adjacent to the Command: label. This identification is a strong hypothesis, not yet confirmed by a focus/send test.
+- Next test: focus Edit index 1, verify FocusedElement belongs to the Rhino PID and its bounding rectangle matches the selected control, then send the harmless/obvious test command _Sphere 0,0,0 5. Confirm visually in Rhino that the sphere appears before treating command delivery as successful.
