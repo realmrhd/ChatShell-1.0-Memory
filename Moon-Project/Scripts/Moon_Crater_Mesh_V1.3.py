@@ -226,8 +226,8 @@ def build_crater_patch(index, candidate, boundary, src,sw,sh,hm,hw,hh,cx,cy,rx,r
     radii=boundary
     mean_r=sum(radii)/float(len(radii))
     rings=[]
-    for ri in range(CRATER_RINGS+1):
-        t=float(ri)/CRATER_RINGS
+    for ri in range(CRATER_RINGS):
+        t=float(ri+1)/CRATER_RINGS
         row=[]
         for ai in range(CONTOUR_ANGLES):
             a=2*math.pi*ai/CONTOUR_ANGLES
@@ -267,7 +267,7 @@ def build_crater_patch(index, candidate, boundary, src,sw,sh,hm,hw,hh,cx,cy,rx,r
     mesh.VertexColors.Add(Color.FromArgb(*MATTE))
     for ai in range(CONTOUR_ANGLES):
         mesh.Faces.AddFace(center,rings[0][ai],rings[0][(ai+1)%CONTOUR_ANGLES])
-    for ri in range(CRATER_RINGS):
+    for ri in range(CRATER_RINGS-1):
         inner=rings[ri]; outer=rings[ri+1]
         for ai in range(CONTOUR_ANGLES):
             n=(ai+1)%CONTOUR_ANGLES
