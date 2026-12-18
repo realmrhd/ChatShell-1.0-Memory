@@ -330,11 +330,17 @@ def ray_height(x, y, rays):
         along = dx*math.cos(angle) + dy*math.sin(angle)
         if along <= 0.0 or along >= length:
             continue
-        across = abs(-dx*math.sin(angle) + dy*math.cos(angle))
+        side_offset = -dx*math.sin(angle) + dy*math.cos(angle)
+        # A small deterministic meander keeps ejecta ridges from looking
+        # like perfectly machined straight spokes.
+        bend = width*0.32*math.sin(2.4*math.pi*along/length + angle*2.7)
+        across = abs(side_offset-bend)
         if across > width*2.8:
             continue
-        # Raised ejecta ridge: strongest near crater, then fades smoothly.
-        taper = math.sin(math.pi * along / length) ** 0.72
+        # Highest shortly beyond the crater rim, then progressively fades.
+        rise = 1.0 - math.exp(-along/(length*0.025))
+        fade = math.exp(-2.2*along/length)
+        taper = rise*fade
         profile = math.exp(-0.5*(across/width)**2)
         total += amp * taper * profile
     return min(RAY_PEAK_MM*1.6, total)
