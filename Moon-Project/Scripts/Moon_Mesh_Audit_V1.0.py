@@ -21,7 +21,6 @@
 
 import os
 import json
-import math
 import datetime
 import Rhino
 import rhinoscriptsyntax as rs
@@ -31,7 +30,6 @@ EXPECTED_EULER_CHARACTERISTIC = 1
 EXPECTED_BOUNDARY_EDGES = EXPECTED_ANGULAR_SEGMENTS
 PROJECT_DIR = r"F:\Moon-Project"
 REPORT_DIR = os.path.join(PROJECT_DIR, "Reports")
-TARGET_NAME = "Moon_Relief_V1_2"
 
 
 def get_selected_mesh():
@@ -84,6 +82,7 @@ def audit_mesh(mesh, object_name):
     boundary_edges = 0
     nonmanifold_edges = 0
     isolated_edges = 0
+    face_adjacency = [[] for _ in range(face_count)]
 
     for edge_index in range(topology_edge_count):
         connected_faces = mesh_topology.GetConnectedFaces(edge_index)
@@ -95,6 +94,26 @@ def audit_mesh(mesh, object_name):
             isolated_edges += 1
         elif face_use_count > 2:
             nonmanifold_edges += 1
+
+        if face_use_count == 2:
+            face_a, face_b = connected_faces[0], connected_faces[1]
+            face_adjacency[face_a].append(face_b)
+            face_adjacency[face_b].append(face_a)
+
+    visited_faces = set()
+    connected_components = 0
+    for start_face in range(face_count):
+        if start_face in visited_faces:
+            continue
+        connected_components += 1
+        stack = [start_face]
+        visited_faces.add(start_face)
+        while stack:
+            current_face = stack.pop()
+            for neighbor in face_adjacency[current_face]:
+                if neighbor not in visited_faces:
+                    visited_faces.add(neighbor)
+                    stack.append(neighbor)
 
     euler_characteristic = (
         topology_vertex_count - topology_edge_count + face_count
@@ -133,6 +152,7 @@ def audit_mesh(mesh, object_name):
         "boundary_edge_count_matches_expected": (
             boundary_edges == EXPECTED_BOUNDARY_EDGES
         ),
+        "one_connected_component": connected_components == 1,
         "no_nonmanifold_edges": nonmanifold_edges == 0,
         "no_isolated_edges": isolated_edges == 0,
         "no_zero_area_faces": zero_area_faces == 0,
@@ -156,6 +176,7 @@ def audit_mesh(mesh, object_name):
             "boundary_edges": boundary_edges,
             "nonmanifold_edges": nonmanifold_edges,
             "isolated_edges": isolated_edges,
+            "connected_components": connected_components,
             "downward_faces": downward_faces,
             "zero_area_faces": zero_area_faces
         },
@@ -169,7 +190,8 @@ def audit_mesh(mesh, object_name):
             "This is a topology and basic face-area audit, not a solid-validity certificate.",
             "An open boundary is expected for the current front-surface prototype.",
             "This script does not test self-intersections, thickness, casting suitability, or repair geometry.",
-            "A boundary-edge count of 540 is expected only for the untrimmed V1.2 polar disk."
+            "A boundary-edge count of 540 is expected only for the untrimmed V1.2 polar disk.",
+            "Connected components are counted by face adjacency across two-face topology edges."
         ]
     }
     return result
