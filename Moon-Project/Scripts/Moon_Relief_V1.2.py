@@ -395,8 +395,13 @@ base_height = BASE_HEIGHT_MM*unit_scale
 detail_height = DETAIL_HEIGHT_MM*unit_scale
 
 mesh = Rhino.Geometry.Mesh()
-center_index = mesh.Vertices.Add(Rhino.Geometry.Point3d(0, 0, base_height+detail_height*0.5))
-mesh.VertexColors.Add(Color.FromArgb(*MATTE_COLOR))
+center_hp_x = (center_x/float(sw-1))*(hw-1)
+center_hp_y = (center_y/float(sh-1))*(hh-1)
+center_raw = sample_bilinear(height_map, hw, hh, center_hp_x, center_hp_y)
+center_norm = max(0.0, min(1.0, (center_raw-height_low)/(height_high-height_low)))
+center_z = base_height + detail_height*center_norm
+center_index = mesh.Vertices.Add(Rhino.Geometry.Point3d(0, 0, center_z))
+mesh.VertexColors.Add(Color.FromArgb(MATTE_COLOR[0], MATTE_COLOR[1], MATTE_COLOR[2]))
 
 # One center vertex, then complete circular rings. This gives an exact
 # circular perimeter and avoids the square-grid boundary artifacts of V1.1.
