@@ -14,6 +14,9 @@
 ## نسخه‌های اسکریپت
 - [Moon Relief V1.1 — مش اولیه](Scripts/Moon_Relief_V1.1.py)
 - [Moon Relief V1.2 — مش قطبی و prototype پرتوهای شعاعی](Scripts/Moon_Relief_V1.2.py)
+- [Moon Mesh Audit V1.0 — ممیزی توپولوژی و سلامت پایه مش](Scripts/Moon_Mesh_Audit_V1.0.py)
+
+**ممیزی مش:** اسکریپت Audit V1.0 برای شمارش یال‌های مرزی، non-manifold، مؤلفه‌های متصل، Euler characteristic و وجه‌های مسئله‌دار اضافه شده است؛ هنوز در Rhino اجرا نشده.
 
 **وضعیت V1.2:** ثبت‌شده در مخزن؛ اجرای واقعی در Rhino 9 هنوز تأیید نشده است. پیش از استفاده ساختی، نتیجه تشخیص دهانه‌ها و پرتوها باید بصری بررسی شود.
 
