@@ -394,6 +394,12 @@ radius_mm = (DIAMETER_MM*unit_scale)*0.5
 base_height = BASE_HEIGHT_MM*unit_scale
 detail_height = DETAIL_HEIGHT_MM*unit_scale
 
+# Ray analysis is expressed in millimetres. Convert all ray dimensions
+# to the active Rhino document units before sampling the mesh.
+rays = [(cx*unit_scale, cy*unit_scale, angle,
+         length*unit_scale, width*unit_scale, amp*unit_scale)
+        for cx, cy, angle, length, width, amp in rays]
+
 mesh = Rhino.Geometry.Mesh()
 center_hp_x = (center_x/float(sw-1))*(hw-1)
 center_hp_y = (center_y/float(sh-1))*(hh-1)
