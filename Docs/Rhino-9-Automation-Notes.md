@@ -164,3 +164,33 @@ Interpretation / proposed improvement:
 - Do not infer hidden geometry, exact dimensions, or manufacturing suitability from the screenshot alone.
 - The user's feedback that V3.1 is better is comparative approval of the improvement, not final approval of the ring design.
 
+
+
+## 2026-12-18 — Rhino 9 window discovery through ChatShell
+
+### Confirmed evidence from ChatShell requests 0003–0008
+
+- ChatShell authentication was restored: request 0002 completed with exit code 0.
+- Rhino process was found dynamically as PID 11172. PID is session-specific and must not be hardcoded.
+- `Get-Process Rhino` returned `MainWindowHandle=8390738`, but this was NOT the visible Rhino document window. Its Win32 class was `Afx:00007FFA73F60000:20`, with an empty title.
+- UI Automation against that handle found zero Edit controls; RawViewWalker also returned an element whose properties could not be read. These results do not indicate that Rhino has no command control; they indicate the wrong handle was used.
+- Win32 `EnumWindows` enumeration identified the actual visible document window:
+  - HWND observed: `2425436`
+  - Title: `moon_full - Rhinoceros 9 Commercial`
+  - Class: `Afx:00007FFA7E500000:8:0000000000010003:0000000000000000:00000000035A08D3`
+  - Visible: True
+- The same enumeration found a hidden Script Editor window (title `Script Editor`) and other Rhino-owned windows. Do not select a window by process ID alone; identify the visible document window by its title/class and visibility.
+- UI Automation against HWND 2425436 successfully exposed the real control tree (169 elements inspected). It contains the four viewport windows (Top, Front, Perspective, Right), dock bars, and the command-area controls.
+- The command-area subtree contains two adjacent `ControlType.Edit` elements with class `TextBox`, with a `ControlType.Text` element named `Command:` between them. The same tree also contains many unrelated Edit controls in the Render panel. Therefore, do NOT select the first Edit found globally.
+- This is the first confirmed live UIA evidence identifying the command area in the current Rhino 9 session. Next step is to inspect the two command-area Edit controls' bounding rectangles, focusability, and parent context, then focus the correct one and verify focused ProcessId equals the Rhino PID before sending a harmless test command.
+- No Rhino command was sent in requests 0003–0008; no test sphere creation has been confirmed.
+- The latest Win32 window enumeration code completed successfully in request 0006/0007, and the UIA ControlViewWalker inspection completed successfully in request 0008.
+
+### Corrected automation rule
+
+1. Find the Rhino process dynamically.
+2. Enumerate its top-level Win32 windows.
+3. Select the visible document window whose title contains `Rhinoceros 9 Commercial` (do not hardcode the observed HWND).
+4. Build the UIA root from that window handle, not blindly from `Process.MainWindowHandle`.
+5. Identify the command input by its relationship to the `Command:` label and its parent/geometry; ignore Render-panel Edit controls.
+6. Only then call `SetFocus()`, verify the focused element's ProcessId, and send a command.
