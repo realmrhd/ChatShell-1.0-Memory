@@ -205,3 +205,20 @@ Interpretation / proposed improvement:
   - Edit indices 2–9 are lower/right-side fields in the Render panel and must not be used as the command input.
 - Based on the control-tree ordering and geometry, index 0 is likely the command history/display area and index 1 is likely the command-entry field adjacent to the Command: label. This identification is a strong hypothesis, not yet confirmed by a focus/send test.
 - Next test: focus Edit index 1, verify FocusedElement belongs to the Rhino PID and its bounding rectangle matches the selected control, then send the harmless/obvious test command _Sphere 0,0,0 5. Confirm visually in Rhino that the sphere appears before treating command delivery as successful.
+
+
+## 2026-12-18 — Moon source image inserted as Rhino picture frame
+
+- User successfully ran a Rhino 9 Python 3 Script Editor script that inserted `F:\\Moon-Project\\moon_source_crop.png` as a picture frame.
+- Confirmed API: `sc.doc.Objects.AddPictureFrame(plane, image_path, False, width, height, True, True)`.
+- The plane was WorldXY with origin at (-diameter/2, -diameter/2, 0), centering the image on the origin.
+- Dimensions are specified in millimeters and converted to active document units with `Rhino.RhinoMath.UnitScale(Rhino.UnitSystem.Millimeters, sc.doc.ModelUnitSystem)`. The user's Rhino document is in centimeters; 200 mm therefore becomes 20 document units.
+- The script removes only an existing object named `MOON_IMAGE_REFERENCE`, then creates and names the new frame.
+- User-confirmed Rhino output:
+  `SUCCESS: Moon image inserted.`
+  `Reference diameter: 200 mm`
+- Failed API assumptions to avoid:
+  - `rhinoscriptsyntax.AddPicture` does not exist in this Rhino environment.
+  - `Rhino.DocObjects.RhinoObject.CreatePictureFrame` is not a valid callable API here.
+- The confirmed full script is archived at `Moon-Project/Scripts/Moon_Image_Reference_V1.0.py`.
+- Next Moon stage: create a diagnostic image-derived crater-boundary overlay only. Do not generate crater patches or alter the base mesh until the user visually approves the traced boundaries against the source image. V1.3 independent crater patches remain rejected and must not be reused.
