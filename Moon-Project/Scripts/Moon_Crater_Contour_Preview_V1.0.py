@@ -13,7 +13,7 @@ import Rhino.Geometry as rg
 import rhinoscriptsyntax as rs
 import scriptcontext as sc
 
-PROJECT_DIR = r"F:\\Moon-Project"
+PROJECT_DIR = r"F:\Moon-Project"
 SOURCE_FILE = os.path.join(PROJECT_DIR, "moon_source_crop.png")
 HEIGHT_FILE = os.path.join(PROJECT_DIR, "moon_height_16bit.png")
 
@@ -251,8 +251,7 @@ def main():
         attrs = Rhino.DocObjects.ObjectAttributes()
         attrs.Name = OBJECT_PREFIX + ("%03d" % (i + 1))
         attrs.LayerIndex = layer_index
-        attrs.ColorSource = Rhino.DocObjects.ObjectColorSource.ColorFromObject
-        attrs.ObjectColor = System.Drawing.Color.Orange
+        attrs.ColorSource = Rhino.DocObjects.ObjectColorSource.ColorFromLayer
         sc.doc.Objects.AddCurve(curve, attrs)
 
         dot = rs.AddTextDot("%03d" % (i + 1),
@@ -279,7 +278,6 @@ def main():
     print("==============================================")
 
 try:
-    import System
     main()
 except Exception as ex:
     print("MOON CONTOUR PREVIEW ERROR: " + str(ex))
