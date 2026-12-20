@@ -117,7 +117,8 @@ def read_png_gray(path):
     offset = 0
 
     for y in range(height):
-        filter_type = raw[offset]
+        filter_byte = raw[offset]
+        filter_type = ord(filter_byte) if not isinstance(filter_byte, int) else filter_byte
         offset += 1
         row = bytearray(raw[offset:offset+row_bytes])
         offset += row_bytes
@@ -513,7 +514,7 @@ def main():
         pass
 
     print("----------------------------------------------")
-    print("MOON PENDANT V2.2 CREATED")
+    print("MOON PENDANT V2.3 CREATED")
     print("Object: " + OBJECT_NAME)
     print("Diameter target: " + str(DIAMETER_MM) + " mm")
     print("Front: convex")
@@ -532,11 +533,11 @@ def main():
 try:
     main()
 except Exception as error:
-    print("MOON PENDANT V2.2 ERROR: " + str(error))
+    print("MOON PENDANT V2.3 ERROR: " + str(error))
     import traceback
     traceback.print_exc()
     try:
         import System.Windows.Forms as Forms
-        Forms.MessageBox.Show(str(error), "Moon Pendant V2.2")
+        Forms.MessageBox.Show(str(error), "Moon Pendant V2.3")
     except:
         pass
