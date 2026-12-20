@@ -1,15 +1,13 @@
 # -*- coding: utf-8 -*-
 # MOON PROJECT - RHINO 9
-# VERSION 2.0 - CONVEX PENDANT BODY
+# VERSION 2.2 - SINGLE-PIECE CONVEX PENDANT + INTEGRATED BAIL
 #
-# Creates ONE closed, thick pendant mesh:
+# Creates a single closed mesh by unioning the convex pendant body and a torus bail.
 #   - convex front, flat back (NOT a sphere)
 #   - independent height offsets for matte/white and polished/black regions
 #   - 16-bit height-map relief
-#   - closed side wall and flat rear cap
-#
-# This is a first geometry generator. It does not claim print validation.
-# The necklace bail/attachment loop is intentionally a separate next stage.
+#   - integrated closed bail ring, Boolean-unioned with the body
+# This script still requires Rhino execution and independent printability checks.
 
 import os
 import math
@@ -57,7 +55,7 @@ RADIAL_RINGS = 220
 HEIGHT_LOW_PERCENTILE = 0.02
 HEIGHT_HIGH_PERCENTILE = 0.98
 
-OBJECT_NAME = "Moon_Pendant_Convex_V2"
+OBJECT_NAME = "Moon_Pendant_Convex_V2_2"
 MATTE_RGB = (205, 205, 210)
 POLISHED_RGB = (92, 94, 100)
 BACK_RGB = (145, 147, 152)
@@ -67,7 +65,7 @@ BACK_RGB = (145, 147, 152)
 BAIL_MAJOR_RADIUS_MM = 2.4
 BAIL_TUBE_RADIUS_MM = 0.85
 BAIL_CENTER_OUTSET_MM = 1.15
-BAIL_OBJECT_NAME = "Moon_Pendant_Bail_PreUnion"
+BAIL_OBJECT_NAME = "Moon_Pendant_Bail_Integrated"
 
 # ============================================================
 # PNG READER - grayscale PNG, 8-bit or 16-bit
@@ -367,7 +365,7 @@ def write_report(mesh, document_units, scale):
 
     bbox = mesh.GetBoundingBox(True)
     report = {
-        "version": "2.1",
+        "version": "2.2",
         "created_local": datetime.datetime.now().isoformat(),
         "object_name": OBJECT_NAME,
         "geometry_intent": "convex-front pendant with flat back; not a sphere",
@@ -398,14 +396,14 @@ def write_report(mesh, document_units, scale):
         "closed": bool(mesh.IsClosed),
         "valid": bool(mesh.IsValid),
         "limitations": [
-            "The bail is a separate overlapping closed ring object; BooleanUnion is still required to make one continuous printable shell.",
+            "The pendant body and bail are Boolean-unioned into one mesh; successful closure is checked, but printability still needs separate validation.",
             "Mesh validity and closure do not prove printability or absence of self-intersections.",
             "The height and material maps are artistic image-derived maps, not scientific lunar elevation."
         ]
     }
 
     stamp = datetime.datetime.now().strftime("%Y%m%d_%H%M%S")
-    path = os.path.join(REPORT_DIR, "Moon_Pendant_V2_" + stamp + ".json")
+    path = os.path.join(REPORT_DIR, "Moon_Pendant_V2_2_" + stamp + ".json")
     f = open(path, "w")
     f.write(json.dumps(report, indent=2))
     f.close()
@@ -413,7 +411,7 @@ def write_report(mesh, document_units, scale):
 
 
 def main():
-    print("MOON PENDANT V2.1 - convex front / flat back + bail ring")
+    print("MOON PENDANT V2.2 - single-piece convex pendant + bail")
     print("Reading project maps...")
 
     sw, sh, source, source_depth = read_png_gray(SOURCE_FILE)
@@ -438,15 +436,7 @@ def main():
         source, sw, sh, height_map, hw, hh,
         mask, mw, mh, cx, cy, rx, ry, low, high, scale)
 
-    attributes = Rhino.DocObjects.ObjectAttributes()
-    attributes.Name = OBJECT_NAME
-    object_id = doc.Objects.AddMesh(mesh, attributes)
-
-    if object_id == System.Guid.Empty:
-        raise Exception("Rhino could not add the pendant mesh.")
-
-    # Create a closed torus eyelet in the XZ plane. Its lower arc overlaps
-    # the pendant rim so the two objects can be Boolean-unioned in Rhino.
+    # Build a torus bail and convert it to a mesh for a true mesh Boolean union.
     radius = DIAMETER_MM * scale * 0.5
     bail_center = Rhino.Geometry.Point3d(
         0.0,
@@ -463,13 +453,56 @@ def main():
     bail_brep = bail_torus.ToBrep()
     if bail_brep is None or not bail_brep.IsValid:
         raise Exception("Could not create a valid pendant bail ring.")
-    bail_attributes = Rhino.DocObjects.ObjectAttributes()
-    bail_attributes.Name = BAIL_OBJECT_NAME
-    bail_id = doc.Objects.AddBrep(bail_brep, bail_attributes)
-    if bail_id == System.Guid.Empty:
-        raise Exception("Rhino could not add the bail ring.")
 
-    report_path, report = write_report(mesh, doc.ModelUnitSystem, scale)
+    bail_parts = Rhino.Geometry.Mesh.CreateFromBrep(
+        bail_brep, Rhino.Geometry.MeshingParameters.Default)
+    if bail_parts is None or len(bail_parts) == 0:
+        raise Exception("Could not mesh the pendant bail ring.")
+
+    bail_mesh = Rhino.Geometry.Mesh()
+    for part in bail_parts:
+        bail_mesh.Append(part)
+    bail_mesh.Vertices.CombineIdentical(True, True)
+    bail_mesh.Weld(math.pi)
+    bail_mesh.UnifyNormals()
+    bail_mesh.Normals.ComputeNormals()
+    bail_mesh.Compact()
+
+    if not bail_mesh.IsValid or not bail_mesh.IsClosed:
+        raise Exception("Bail ring mesh is invalid or not closed.")
+
+    print("Boolean-unioning pendant body and bail ring...")
+    union_inputs = System.Collections.Generic.List[Rhino.Geometry.Mesh]()
+    union_inputs.Add(mesh)
+    union_inputs.Add(bail_mesh)
+    union_result = Rhino.Geometry.Mesh.CreateBooleanUnion(
+        union_inputs, doc.ModelAbsoluteTolerance)
+
+    if union_result is None or len(union_result) != 1:
+        count = 0 if union_result is None else len(union_result)
+        raise Exception("Boolean union did not produce exactly one mesh. Result count: " + str(count))
+
+    final_mesh = union_result[0]
+    final_mesh.Vertices.CombineIdentical(True, True)
+    final_mesh.Weld(math.pi)
+    final_mesh.UnifyNormals()
+    final_mesh.Normals.ComputeNormals()
+    final_mesh.Compact()
+
+    if not final_mesh.IsValid:
+        raise Exception("Boolean-unioned pendant mesh is invalid.")
+    if not final_mesh.IsClosed:
+        naked = final_mesh.GetNakedEdges()
+        naked_count = 0 if naked is None else len(naked)
+        raise Exception("Boolean result is not closed. Naked edge curves: " + str(naked_count))
+
+    attributes = Rhino.DocObjects.ObjectAttributes()
+    attributes.Name = OBJECT_NAME
+    object_id = doc.Objects.AddMesh(final_mesh, attributes)
+    if object_id == System.Guid.Empty:
+        raise Exception("Rhino could not add the integrated pendant mesh.")
+
+    report_path, report = write_report(final_mesh, doc.ModelUnitSystem, scale)
     doc.Views.Redraw()
 
     try:
@@ -478,18 +511,17 @@ def main():
         pass
 
     print("----------------------------------------------")
-    print("MOON PENDANT V2.1 CREATED")
+    print("MOON PENDANT V2.2 CREATED")
     print("Object: " + OBJECT_NAME)
     print("Diameter target: " + str(DIAMETER_MM) + " mm")
     print("Front: convex")
     print("Back: flat")
-    print("Mesh closed: " + str(mesh.IsClosed))
-    print("Mesh valid: " + str(mesh.IsValid))
-    print("Vertices: " + str(mesh.Vertices.Count))
-    print("Faces: " + str(mesh.Faces.Count))
+    print("Mesh closed: " + str(final_mesh.IsClosed))
+    print("Mesh valid: " + str(final_mesh.IsValid))
+    print("Vertices: " + str(final_mesh.Vertices.Count))
+    print("Faces: " + str(final_mesh.Faces.Count))
     print("Report: " + report_path)
-    print("Bail ring: separate closed torus object; BooleanUnion still required.")
-    print("Bail object: " + BAIL_OBJECT_NAME)
+    print("Bail ring: Boolean-unioned into the pendant mesh.")
     print("NOTE: Printability still requires a separate audit.")
     print("----------------------------------------------")
 
@@ -497,11 +529,11 @@ def main():
 try:
     main()
 except Exception as error:
-    print("MOON PENDANT V2.1 ERROR: " + str(error))
+    print("MOON PENDANT V2.2 ERROR: " + str(error))
     import traceback
     traceback.print_exc()
     try:
         import System.Windows.Forms as Forms
-        Forms.MessageBox.Show(str(error), "Moon Pendant V2.0")
+        Forms.MessageBox.Show(str(error), "Moon Pendant V2.2")
     except:
         pass
