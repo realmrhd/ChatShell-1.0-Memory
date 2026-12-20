@@ -1,0 +1,37 @@
+MOON PROJECT - MESH TOPOLOGY AUDIT 1.0
+Object: Moon_Relief_V1_2
+Timestamp: 2026-12-18T19:33:13.800417
+
+COUNTS
+  mesh_vertices: 140401
+  topology_vertices: 140401
+  topology_edges: 280800
+  faces: 140400
+  boundary_edges: 540
+  nonmanifold_edges: 0
+  isolated_edges: 0
+  connected_components: 1
+  downward_faces: 0
+  zero_area_faces: 0
+
+Euler characteristic: 1
+Dimensions (document units): {'x': 20.0, 'y': 20.0, 'z': 1.098681952662722}
+
+CHECKS
+  mesh_is_valid: PASS
+  euler_characteristic_is_one: PASS
+  boundary_edge_count_matches_expected: PASS
+  one_connected_component: PASS
+  no_nonmanifold_edges: PASS
+  no_isolated_edges: PASS
+  no_zero_area_faces: PASS
+  no_downward_faces: PASS
+
+OVERALL: PASS
+
+LIMITATIONS
+  - This is a topology and basic face-area audit, not a solid-validity certificate.
+  - An open boundary is expected for the current front-surface prototype.
+  - This script does not test self-intersections, thickness, casting suitability, or repair geometry.
+  - A boundary-edge count of 540 is expected only for the untrimmed V1.2 polar disk.
+  - Connected components are counted by face adjacency across two-face topology edges.

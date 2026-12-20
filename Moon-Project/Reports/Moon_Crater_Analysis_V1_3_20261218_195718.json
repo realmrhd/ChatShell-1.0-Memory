@@ -1,0 +1,224 @@
+{
+  "version": "1.3",
+  "source_size": [
+    1447,
+    1447
+  ],
+  "height_size": [
+    1447,
+    1447
+  ],
+  "height_bit_depth": 16,
+  "candidate_count": 23,
+  "craters": [
+    {
+      "id": 1,
+      "source_x": 417,
+      "source_y": 1250,
+      "evidence_score": 0.183813,
+      "mean_boundary_radius_model_units": 0.1616,
+      "boundary_samples": 72,
+      "object_id": "2fe3959b-0ed3-423d-9c30-759b9644e746"
+    },
+    {
+      "id": 2,
+      "source_x": 536,
+      "source_y": 263,
+      "evidence_score": 0.180969,
+      "mean_boundary_radius_model_units": 0.1603,
+      "boundary_samples": 72,
+      "object_id": "a04dd1e1-f2fe-4034-93d0-b7285d30c59d"
+    },
+    {
+      "id": 3,
+      "source_x": 879,
+      "source_y": 1117,
+      "evidence_score": 0.17232,
+      "mean_boundary_radius_model_units": 0.1601,
+      "boundary_samples": 72,
+      "object_id": "ec809044-6a4c-42da-96c8-f54040988ba1"
+    },
+    {
+      "id": 4,
+      "source_x": 1250,
+      "source_y": 774,
+      "evidence_score": 0.165074,
+      "mean_boundary_radius_model_units": 0.1617,
+      "boundary_samples": 72,
+      "object_id": "b6148a2a-7ae5-42a2-b36d-68c53f9e9962"
+    },
+    {
+      "id": 5,
+      "source_x": 172,
+      "source_y": 662,
+      "evidence_score": 0.163644,
+      "mean_boundary_radius_model_units": 0.1603,
+      "boundary_samples": 72,
+      "object_id": "bdeee879-045e-468e-bcd6-ec52da289979"
+    },
+    {
+      "id": 6,
+      "source_x": 1110,
+      "source_y": 305,
+      "evidence_score": 0.162494,
+      "mean_boundary_radius_model_units": 0.1619,
+      "boundary_samples": 72,
+      "object_id": "9b48aa7e-d43a-4b07-802d-879e68c489e6"
+    },
+    {
+      "id": 7,
+      "source_x": 669,
+      "source_y": 1271,
+      "evidence_score": 0.156837,
+      "mean_boundary_radius_model_units": 0.1621,
+      "boundary_samples": 72,
+      "object_id": "4e0599eb-c9ac-4c9b-bab8-9022607d63e1"
+    },
+    {
+      "id": 8,
+      "source_x": 977,
+      "source_y": 753,
+      "evidence_score": 0.152426,
+      "mean_boundary_radius_model_units": 0.1623,
+      "boundary_samples": 72,
+      "object_id": "2acf204b-4b24-4caa-9e2f-3edfbaa6afc1"
+    },
+    {
+      "id": 9,
+      "source_x": 1292,
+      "source_y": 480,
+      "evidence_score": 0.148105,
+      "mean_boundary_radius_model_units": 0.1614,
+      "boundary_samples": 72,
+      "object_id": "f00c6748-d21d-4ce0-8451-c702c7e43974"
+    },
+    {
+      "id": 10,
+      "source_x": 599,
+      "source_y": 949,
+      "evidence_score": 0.138792,
+      "mean_boundary_radius_model_units": 0.1603,
+      "boundary_samples": 72,
+      "object_id": "a77a79ae-c62a-4692-9b76-078ae72ee6a5"
+    },
+    {
+      "id": 11,
+      "source_x": 452,
+      "source_y": 711,
+      "evidence_score": 0.13606,
+      "mean_boundary_radius_model_units": 0.1637,
+      "boundary_samples": 72,
+      "object_id": "69bd556a-ab6e-4e38-beed-b0806dee512b"
+    },
+    {
+      "id": 12,
+      "source_x": 1089,
+      "source_y": 1012,
+      "evidence_score": 0.13318,
+      "mean_boundary_radius_model_units": 0.1603,
+      "boundary_samples": 72,
+      "object_id": "856c6de2-4aa2-4373-bd2f-4ca473f6017c"
+    },
+    {
+      "id": 13,
+      "source_x": 606,
+      "source_y": 529,
+      "evidence_score": 0.132572,
+      "mean_boundary_radius_model_units": 0.1607,
+      "boundary_samples": 72,
+      "object_id": "7ab45a1e-298f-48ed-80f8-d90e8c280aad"
+    },
+    {
+      "id": 14,
+      "source_x": 872,
+      "source_y": 536,
+      "evidence_score": 0.128135,
+      "mean_boundary_radius_model_units": 0.16,
+      "boundary_samples": 72,
+      "object_id": "5851dab0-b52a-4533-9bcf-8bf930057d41"
+    },
+    {
+      "id": 15,
+      "source_x": 753,
+      "source_y": 256,
+      "evidence_score": 0.123825,
+      "mean_boundary_radius_model_units": 0.1601,
+      "boundary_samples": 72,
+      "object_id": "77c41c87-8cf9-454d-8ba4-174710f7a449"
+    },
+    {
+      "id": 16,
+      "source_x": 249,
+      "source_y": 445,
+      "evidence_score": 0.119639,
+      "mean_boundary_radius_model_units": 0.1631,
+      "boundary_samples": 72,
+      "object_id": "475d98c5-586e-4893-b9af-f8eb8e96f355"
+    },
+    {
+      "id": 17,
+      "source_x": 319,
+      "source_y": 893,
+      "evidence_score": 0.102686,
+      "mean_boundary_radius_model_units": 0.1607,
+      "boundary_samples": 72,
+      "object_id": "5f58865e-ed00-4161-82de-c1bd7e86869a"
+    },
+    {
+      "id": 18,
+      "source_x": 732,
+      "source_y": 711,
+      "evidence_score": 0.081603,
+      "mean_boundary_radius_model_units": 0.1663,
+      "boundary_samples": 72,
+      "object_id": "52d59f45-d768-4ad7-8c54-48f0932f2aa2"
+    },
+    {
+      "id": 19,
+      "source_x": 263,
+      "source_y": 1103,
+      "evidence_score": 0.079448,
+      "mean_boundary_radius_model_units": 0.1607,
+      "boundary_samples": 72,
+      "object_id": "9725b5c5-6de0-462c-8699-9a6882f8d741"
+    },
+    {
+      "id": 20,
+      "source_x": 949,
+      "source_y": 165,
+      "evidence_score": 0.061444,
+      "mean_boundary_radius_model_units": 0.161,
+      "boundary_samples": 72,
+      "object_id": "0c5aa196-af82-4284-840d-a8a8e7a4b698"
+    },
+    {
+      "id": 21,
+      "source_x": 816,
+      "source_y": 914,
+      "evidence_score": 0.03373,
+      "mean_boundary_radius_model_units": 0.1651,
+      "boundary_samples": 72,
+      "object_id": "de34cde9-5733-473a-a7a2-463453601a02"
+    },
+    {
+      "id": 22,
+      "source_x": 1103,
+      "source_y": 578,
+      "evidence_score": 0.032621,
+      "mean_boundary_radius_model_units": 0.1703,
+      "boundary_samples": 72,
+      "object_id": "886e2915-d71b-42a5-9bf6-6613d83ffe7e"
+    },
+    {
+      "id": 23,
+      "source_x": 1061,
+      "source_y": 1243,
+      "evidence_score": 0.030065,
+      "mean_boundary_radius_model_units": 0.1644,
+      "boundary_samples": 72,
+      "object_id": "aa9bf6fd-061a-4980-8af3-e1a7eb8aecd8"
+    }
+  ],
+  "base_object_id": "3fcae611-e6f3-496f-a718-49aed8504bc3",
+  "important": "Crater patches are independent overlapping construction meshes; not boolean-unioned or casting-ready."
+}

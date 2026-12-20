@@ -1,0 +1,48 @@
+{
+  "all_checks_passed": true,
+  "area_tolerance": 8.012071020331068e-10,
+  "audit_version": "1.0",
+  "checks": {
+    "boundary_edge_count_matches_expected": true,
+    "euler_characteristic_is_one": true,
+    "mesh_is_valid": true,
+    "no_downward_faces": true,
+    "no_isolated_edges": true,
+    "no_nonmanifold_edges": true,
+    "no_zero_area_faces": true,
+    "one_connected_component": true
+  },
+  "counts": {
+    "boundary_edges": 540,
+    "connected_components": 1,
+    "downward_faces": 0,
+    "faces": 140400,
+    "isolated_edges": 0,
+    "mesh_vertices": 140401,
+    "nonmanifold_edges": 0,
+    "topology_edges": 280800,
+    "topology_vertices": 140401,
+    "zero_area_faces": 0
+  },
+  "dimensions_document_units": {
+    "x": 20.0,
+    "y": 20.0,
+    "z": 1.098681952662722
+  },
+  "euler_characteristic": 1,
+  "expected_topology": {
+    "boundary_edges": 540,
+    "euler_characteristic": 1,
+    "surface_type": "single open disk"
+  },
+  "minimum_face_area_document_units_squared": 8.609745629967813e-06,
+  "notes": [
+    "This is a topology and basic face-area audit, not a solid-validity certificate.",
+    "An open boundary is expected for the current front-surface prototype.",
+    "This script does not test self-intersections, thickness, casting suitability, or repair geometry.",
+    "A boundary-edge count of 540 is expected only for the untrimmed V1.2 polar disk.",
+    "Connected components are counted by face adjacency across two-face topology edges."
+  ],
+  "object_name": "Moon_Relief_V1_2",
+  "timestamp_local": "2026-12-18T19:33:13.800417"
+}
