@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 # MOON PROJECT - RHINO 9
-# VERSION 2.2 - SINGLE-PIECE CONVEX PENDANT + INTEGRATED BAIL
+# VERSION 2.3 - CHAT SHELL RUNNABLE CONVEX PENDANT + INTEGRATED BAIL
 #
 # Creates a single closed mesh by unioning the convex pendant body and a torus bail.
 #   - convex front, flat back (NOT a sphere)
@@ -48,23 +48,23 @@ MASK_TRANSITION = 0.08        # soft transition around mask midpoint
 
 # Mesh resolution. Higher values retain more image detail but create
 # a heavier editable mesh in Rhino.
-ANGULAR_SEGMENTS = 480
-RADIAL_RINGS = 220
+ANGULAR_SEGMENTS = 420
+RADIAL_RINGS = 180
 
 # Image-derived relief normalization; percentiles ignore extreme pixels.
 HEIGHT_LOW_PERCENTILE = 0.02
 HEIGHT_HIGH_PERCENTILE = 0.98
 
-OBJECT_NAME = "Moon_Pendant_Convex_V2_2"
+OBJECT_NAME = "Moon_Pendant_Convex_V2_3"
 MATTE_RGB = (205, 205, 210)
 POLISHED_RGB = (92, 94, 100)
 BACK_RGB = (145, 147, 152)
 
 # Separate closed eyelet ring, positioned to overlap the pendant rim.
-# It is kept as its own object for safe Rhino BooleanUnion in the next step.
+# Its center is deliberately inset so the tube overlaps the body before BooleanUnion.
 BAIL_MAJOR_RADIUS_MM = 2.4
 BAIL_TUBE_RADIUS_MM = 0.85
-BAIL_CENTER_OUTSET_MM = 1.15
+BAIL_CENTER_OUTSET_MM = 0.45
 BAIL_OBJECT_NAME = "Moon_Pendant_Bail_Integrated"
 
 # ============================================================
@@ -225,13 +225,6 @@ def find_disk_bounds(source, width, height):
     return cx, cy, rx, ry
 
 
-def map_coordinates(u, v, cx, cy, rx, ry, width, height):
-    sx = cx + u*rx
-    sy = cy - v*ry
-    return (sx*(width-1.0)/(2.0*rx+cx*0.0 if False else width-1.0),
-            sy*(height-1.0)/(height-1.0))
-
-
 def smoothstep(edge0, edge1, value):
     if edge1 <= edge0:
         return 1.0 if value >= edge1 else 0.0
@@ -365,7 +358,7 @@ def write_report(mesh, document_units, scale):
 
     bbox = mesh.GetBoundingBox(True)
     report = {
-        "version": "2.2",
+        "version": "2.3",
         "created_local": datetime.datetime.now().isoformat(),
         "object_name": OBJECT_NAME,
         "geometry_intent": "convex-front pendant with flat back; not a sphere",
@@ -411,7 +404,7 @@ def write_report(mesh, document_units, scale):
 
 
 def main():
-    print("MOON PENDANT V2.2 - single-piece convex pendant + bail")
+    print("MOON PENDANT V2.3 - single-piece convex pendant + bail")
     print("Reading project maps...")
 
     sw, sh, source, source_depth = read_png_gray(SOURCE_FILE)
@@ -496,6 +489,15 @@ def main():
         naked_count = 0 if naked is None else len(naked)
         raise Exception("Boolean result is not closed. Naked edge curves: " + str(naked_count))
 
+    # Reject disconnected Boolean output even if Rhino reports it as closed.
+    components = final_mesh.SplitDisjointPieces()
+    component_count = 0 if components is None else len(components)
+    if component_count != 1:
+        raise Exception("Boolean result contains " + str(component_count) + " disconnected components; expected exactly one.")
+    if components:
+        for component in components:
+            component.Dispose()
+
     attributes = Rhino.DocObjects.ObjectAttributes()
     attributes.Name = OBJECT_NAME
     object_id = doc.Objects.AddMesh(final_mesh, attributes)
@@ -522,6 +524,7 @@ def main():
     print("Faces: " + str(final_mesh.Faces.Count))
     print("Report: " + report_path)
     print("Bail ring: Boolean-unioned into the pendant mesh.")
+    print("Bail overlap setting: " + str(BAIL_CENTER_OUTSET_MM) + " mm (tube radius " + str(BAIL_TUBE_RADIUS_MM) + " mm).")
     print("NOTE: Printability still requires a separate audit.")
     print("----------------------------------------------")
 
