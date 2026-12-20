@@ -144,7 +144,7 @@ def read_png_gray(path):
                 predictor = left if pa <= pb and pa <= pc else (up if pb <= pc else upper_left)
                 row[i] = (row[i] + predictor) & 255
         elif filter_type != 0:
-            raise Exception("Unknown PNG filter: " + str(filter_type))
+            raise Exception("Invalid PNG filter in " + path + " | row=" + str(y) + " | filter=" + str(filter_type) + " | depth=" + str(depth) + " | color_type=" + str(color_type) + " | width=" + str(width) + " | height=" + str(height) + " | raw_offset=" + str(offset-row_bytes-1) + " | raw_size=" + str(len(raw)))
 
         for x in range(width):
             j = x * bytes_per_pixel
