@@ -62,6 +62,13 @@ MATTE_RGB = (205, 205, 210)
 POLISHED_RGB = (92, 94, 100)
 BACK_RGB = (145, 147, 152)
 
+# Separate closed eyelet ring, positioned to overlap the pendant rim.
+# It is kept as its own object for safe Rhino BooleanUnion in the next step.
+BAIL_MAJOR_RADIUS_MM = 2.4
+BAIL_TUBE_RADIUS_MM = 0.85
+BAIL_CENTER_OUTSET_MM = 1.15
+BAIL_OBJECT_NAME = "Moon_Pendant_Bail_PreUnion"
+
 # ============================================================
 # PNG READER - grayscale PNG, 8-bit or 16-bit
 # ============================================================
@@ -360,7 +367,7 @@ def write_report(mesh, document_units, scale):
 
     bbox = mesh.GetBoundingBox(True)
     report = {
-        "version": "2.0",
+        "version": "2.1",
         "created_local": datetime.datetime.now().isoformat(),
         "object_name": OBJECT_NAME,
         "geometry_intent": "convex-front pendant with flat back; not a sphere",
@@ -372,7 +379,10 @@ def write_report(mesh, document_units, scale):
             "matte_height_offset": MATTE_HEIGHT_MM,
             "polished_height_offset": POLISHED_HEIGHT_MM,
             "angular_segments": ANGULAR_SEGMENTS,
-            "radial_rings": RADIAL_RINGS
+            "radial_rings": RADIAL_RINGS,
+            "bail_major_radius": BAIL_MAJOR_RADIUS_MM,
+            "bail_tube_radius": BAIL_TUBE_RADIUS_MM,
+            "bail_center_outset": BAIL_CENTER_OUTSET_MM
         },
         "mesh_counts": {
             "vertices": mesh.Vertices.Count,
@@ -388,7 +398,7 @@ def write_report(mesh, document_units, scale):
         "closed": bool(mesh.IsClosed),
         "valid": bool(mesh.IsValid),
         "limitations": [
-            "The attachment bail/chain loop is not included in this version.",
+            "The bail is a separate overlapping closed ring object; BooleanUnion is still required to make one continuous printable shell.",
             "Mesh validity and closure do not prove printability or absence of self-intersections.",
             "The height and material maps are artistic image-derived maps, not scientific lunar elevation."
         ]
@@ -403,7 +413,7 @@ def write_report(mesh, document_units, scale):
 
 
 def main():
-    print("MOON PENDANT V2.0 - convex front / flat back")
+    print("MOON PENDANT V2.1 - convex front / flat back + bail ring")
     print("Reading project maps...")
 
     sw, sh, source, source_depth = read_png_gray(SOURCE_FILE)
@@ -435,6 +445,30 @@ def main():
     if object_id == System.Guid.Empty:
         raise Exception("Rhino could not add the pendant mesh.")
 
+    # Create a closed torus eyelet in the XZ plane. Its lower arc overlaps
+    # the pendant rim so the two objects can be Boolean-unioned in Rhino.
+    radius = DIAMETER_MM * scale * 0.5
+    bail_center = Rhino.Geometry.Point3d(
+        0.0,
+        radius + BAIL_CENTER_OUTSET_MM * scale,
+        (BODY_THICKNESS_MM * scale + DOME_RISE_MM * scale) * 0.5)
+    bail_plane = Rhino.Geometry.Plane(
+        bail_center,
+        Rhino.Geometry.Vector3d(1, 0, 0),
+        Rhino.Geometry.Vector3d(0, 0, 1))
+    bail_torus = Rhino.Geometry.Torus(
+        bail_plane,
+        BAIL_MAJOR_RADIUS_MM * scale,
+        BAIL_TUBE_RADIUS_MM * scale)
+    bail_brep = bail_torus.ToBrep()
+    if bail_brep is None or not bail_brep.IsValid:
+        raise Exception("Could not create a valid pendant bail ring.")
+    bail_attributes = Rhino.DocObjects.ObjectAttributes()
+    bail_attributes.Name = BAIL_OBJECT_NAME
+    bail_id = doc.Objects.AddBrep(bail_brep, bail_attributes)
+    if bail_id == System.Guid.Empty:
+        raise Exception("Rhino could not add the bail ring.")
+
     report_path, report = write_report(mesh, doc.ModelUnitSystem, scale)
     doc.Views.Redraw()
 
@@ -444,7 +478,7 @@ def main():
         pass
 
     print("----------------------------------------------")
-    print("MOON PENDANT V2.0 CREATED")
+    print("MOON PENDANT V2.1 CREATED")
     print("Object: " + OBJECT_NAME)
     print("Diameter target: " + str(DIAMETER_MM) + " mm")
     print("Front: convex")
@@ -454,7 +488,8 @@ def main():
     print("Vertices: " + str(mesh.Vertices.Count))
     print("Faces: " + str(mesh.Faces.Count))
     print("Report: " + report_path)
-    print("NOTE: Bail/chain attachment is not included yet.")
+    print("Bail ring: separate closed torus object; BooleanUnion still required.")
+    print("Bail object: " + BAIL_OBJECT_NAME)
     print("NOTE: Printability still requires a separate audit.")
     print("----------------------------------------------")
 
@@ -462,7 +497,7 @@ def main():
 try:
     main()
 except Exception as error:
-    print("MOON PENDANT V2.0 ERROR: " + str(error))
+    print("MOON PENDANT V2.1 ERROR: " + str(error))
     import traceback
     traceback.print_exc()
     try:
