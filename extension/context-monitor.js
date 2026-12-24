@@ -78,14 +78,14 @@
       .replace(/\n{3,}/g, '\n\n')
       .trim();
     
-    const imageCount = Array.from(root.querySelectorAll('img')).filter(img => {
+    const imageCount = Array.from(message.querySelectorAll('img')).filter(img => {
       const rect = img.getBoundingClientRect();
       return (img.naturalWidth > 80 || rect.width > 100) &&
              (img.naturalHeight > 80 || rect.height > 100);
     }).length;
 
     const fileCount = root.querySelectorAll(
-      'a[href*="/files/"], [data-testid*="attachment"], [data-testid*="file-upload"]'
+      'a[href*="/files/"], [data-testid*="attachment"], [data-testid*="file"]'
     ).length;
 
     return {
