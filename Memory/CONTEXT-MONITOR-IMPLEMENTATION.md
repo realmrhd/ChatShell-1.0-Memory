@@ -49,5 +49,5 @@ A very small, in-page ChatShell monitor that warns before the conversation is li
 
 ## Current status
 - Prototype files and isolated manifest registration committed to `feature/context-monitor-prototype`.
-- A GitHub Actions syntax workflow was added, but no workflow run was returned when queried; syntax validation is therefore NOT verified.
+- A temporary GitHub Actions workflow was attempted but produced a failed run with no jobs; it was removed. A working copy of the fetched JS source passed Node v22 `node --check`, and the manifest passed JSON parsing. These are syntax checks only, not browser/runtime tests.
 - Local Windows copy and live Chrome test are still pending.
