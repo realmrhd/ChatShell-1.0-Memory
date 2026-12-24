@@ -23,7 +23,6 @@
 
   const MESSAGE_SELECTOR = '[data-message-author-role="user"], [data-message-author-role="assistant"], [data-message-author-role="tool"]';
   const records = new Map();
-  const textCache = new WeakMap();
   const dirty = new Set();
 
   let mainElement = null;
@@ -72,16 +71,13 @@
 
   function extractMessageRecord(message) {
     const root = getContentRoot(message);
-    let text = textCache.get(root);
-
     // Re-read only a message marked dirty by a DOM mutation.
-    text = (root.innerText || root.textContent || '')
+    const text = (root.innerText || root.textContent || '')
       .replace(/\u00a0/g, ' ')
       .replace(/\r/g, '')
       .replace(/\n{3,}/g, '\n\n')
       .trim();
-    textCache.set(root, text);
-
+    
     const imageCount = Array.from(root.querySelectorAll('img')).filter(img => {
       const rect = img.getBoundingClientRect();
       return (img.naturalWidth > 80 || rect.width > 100) &&
