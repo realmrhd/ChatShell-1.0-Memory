@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "ChatShell Context",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Local-only ChatGPT context usage monitor for ChatShell.",
   "permissions": ["storage", "sidePanel"],
   "host_permissions": ["https://chatgpt.com/*"],
