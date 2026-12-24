@@ -10,7 +10,7 @@ A very small, in-page ChatShell monitor that warns before the conversation is li
 - Does not patch `fetch`, `history`, or the global `MutationObserver`.
 - Uses one observer scoped to the ChatGPT conversation `main` element, not the whole page body. It filters message mutations, debounces recounts, and recalculates only dirty messages. Full scans occur at startup and after navigation events.
 - Keeps only per-message numeric token/media records in memory; message text is read transiently for counting and is not persisted.
-- UI is a slim translucent vertical gauge at the right edge; click opens details. Green/amber/red risk state.
+- UI is a slim translucent vertical gauge at the right edge; click opens details. Green/amber/red risk state. The panel explicitly labels 27,648 as an assumed Free-tier ceiling, not a detected live value.
 - It does not send messages or perform backups automatically. Red asks the user to type **«آپدیت بگیر»**.
 
 ## Estimation model
