@@ -57,3 +57,8 @@ Do not create a new dated session file for every tiny message. Prefer updating `
 - Current Context Monitor prototype branch: `feature/context-monitor-prototype`
 - Prototype base branch: `chatshell-initial-import`
 - Main extension paths: `extension/content.js`, `extension/background.js`, `extension/manifest.json`
+
+
+## Response and execution-code rule
+
+When proposing a concrete next step or solution that requires a command or code, include the complete, ready-to-run code in the SAME response as the explanation and analysis. Do not merely announce that code will be provided later, ask the user to request it again, or end with a vague offer to provide it. Prefer one consolidated runnable block, with safe defaults, explicit paths, checks, and clear statements of what it changes. If a step is analysis-only, provide the exact command that performs that analysis. If code cannot safely be supplied yet, explain the specific blocker and provide the safest useful diagnostic command in that same response. The user should not need to spend another message asking for the code; this is also important to conserve conversation context.
