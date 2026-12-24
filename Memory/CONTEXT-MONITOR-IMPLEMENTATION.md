@@ -16,7 +16,7 @@ A very small, in-page ChatShell monitor that warns before the conversation is li
 ## Estimation model
 - Visible text is estimated with script-aware word/character coefficients adapted from Headroom's published ChatGPT calibration: Arabic-script words 1.84, Latin words 1.29, Cyrillic words 1.77, CJK 0.82 per character, kana 0.78, Hangul 0.65.
 - Additional safety overhead: 15% of visible text plus 1,800 tokens for hidden/system context.
-- Image penalty: 1,800 tokens per detected large image; file penalty: 3,000 per detected attachment.
+- Image penalty: 1,800 tokens per detected large image (detected across the full message container, not only the text root); file penalty: 3,000 per detected attachment.
 - Provisional context limit: 27,648 tokens, based on Headroom's published ChatGPT Free-tier reference. This is not a verified per-account runtime value and must be calibrated.
 - Recent-turn reserve: average of the last three visible user/assistant turns × 3 × 1.25, with a 4,500-token floor.
 - Amber begins when remaining estimate is within 2.2× the three-turn reserve (or 9,000 tokens); red begins at the three-turn reserve.
