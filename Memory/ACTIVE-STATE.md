@@ -1,6 +1,6 @@
 # Active State — ChatShell Context Monitor & Continuity Memory
 
-Last updated: 2026-12-24
+Last updated: 2026-12-24 (local preflight and GitHub comparison update)
 
 ## User goal
 
@@ -104,3 +104,35 @@ The gauge is right-edge, translucent, vertical and clickable. It shows estimated
 ## Manual update protocol
 
 When the user says **«آپدیت بگیر»**, update this file and the detailed implementation document with verified current state, exact paths, commit IDs, test outcomes, failures and next actions. Verify each GitHub write by fetching the resulting file. Always report GitHub and local-PC synchronization separately.
+
+
+## Local Windows preflight and GitHub comparison — 2026-12-24
+
+### DONE / VERIFIED from ChatShell requests 0081–0083
+- Local root exists: `C:\Users\SM\Desktop\ChatShell_Updated`; extension folder exists.
+- The root and its parent folders contain no `.git` metadata. Do not run Git commands there or assume it is a Git working tree.
+- Local extension inventory at preflight: `background.js` 2,696 bytes; `content.js` 89,745 bytes; `manifest.json` 1,444 bytes.
+- Local manifest parses as valid JSON, Manifest V3, extension name `ChatShell`. Its existing content script serves ChatGPT, Gemini and DeepSeek using `content.js`.
+- Backup created and hash-verified:
+  `C:\Users\SM\Desktop\ChatShell_Updated\BACKUP_BEFORE_CONTEXT_MONITOR_20261224_234056\extension`
+- Backup SHA256 matches:
+  - `background.js`: `41FF7CBC3A834F38254B8F63CF16B3915DCFA222D5BCA167A00EC6BFFF02F296`
+  - `content.js`: `3CC58A467C753DE7BAFA253C0C5B1A7D75488C35CC3D9A97B8CBF97D266696FF`
+  - `manifest.json`: `B8521F0582C8C9584740D689243FC8FBDD0179DEEA2A54097F96C174DD5A199A`
+- GitHub feature files downloaded successfully into:
+  `C:\Users\SM\AppData\Local\Temp\ChatShell_ContextMonitor_Compare_20261224_234323`
+- Downloaded SHA256:
+  - `manifest.json`: `496B0238FA9AD8B949831D939654FA74A7F61E8011193D738D5BA872992B137F`
+  - `context-monitor.js`: `6416A7FA599DE24DBE55A14E6232AE38D38D2EA0CE6E84FA17853A50C4C06449`
+  - `context-monitor.css`: `C720A9C4A761E47994DB3CB90F154007D849D80378146FFEC29E98DE9797C357`
+- Manifest difference is limited to `content_scripts`: GitHub adds a second ChatGPT-only entry for `context-monitor.js` and `context-monitor.css`; the original multi-host ChatShell entry remains unchanged. Permissions, host_permissions, background, name and manifest_version matched.
+- No local project files were modified by the comparison.
+
+### Current NEXT
+1. Run syntax/JSON validation on the three staged GitHub files. This is the next safe action; do not install yet.
+2. If checks pass, copy only `context-monitor.js` and `context-monitor.css` into the backed-up local extension folder and replace only `manifest.json` with a merged version preserving the existing local content script and adding the ChatGPT-only monitor entry.
+3. Verify post-copy hashes and manifest JSON, then reload the unpacked extension in Chrome and test on ChatGPT.
+4. Keep browser runtime, UI accuracy, CPU/RAM, navigation and warning timing marked NOT VERIFIED until actually tested.
+
+### Mandatory response workflow
+When explaining any next step that needs code or a command, provide the complete ready-to-run command in that same answer. Do not make the user ask again for the code. This instruction is important to avoid wasting conversation turns/context.
