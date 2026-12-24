@@ -28,8 +28,7 @@
             "js": [
                 "content.js"
             ],
-            "run_at": "document_idle",
-            "css": []
+            "run_at": "document_idle"
         },
         {
             "matches": [
