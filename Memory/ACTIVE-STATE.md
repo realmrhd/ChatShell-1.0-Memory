@@ -45,13 +45,13 @@ Decision: build a small isolated ChatShell prototype first. Do not import an ent
 
 Feature branch: `feature/context-monitor-prototype`
 Base branch: `chatshell-initial-import`
-Latest feature-branch memory/code update commit observed: `32a91356ccd938381b3a64e636187dd23e2f480d`.
+Latest feature-branch update commit: `673f03fb0e874b808afce08d25e87ca88af3d402`.
 
 Files:
 - `extension/context-monitor.js`
 - `extension/context-monitor.css`
 - `extension/manifest.json` (adds a separate ChatGPT-only content-script entry)
-- `.github/workflows/context-monitor-check.yml`
+
 - `Memory/CONTEXT-MONITOR-IMPLEMENTATION.md`
 
 The existing ChatShell content.js and background.js were not edited on the feature branch. The monitor adds no permissions, no Bridge route, no network request, no PowerShell operation, and no browser storage. It does not patch fetch/history/global MutationObserver. It creates one observer scoped to the ChatGPT main conversation element, uses event-driven navigation hooks, debounces updates by 1.2 seconds, and recalculates only dirty messages between full scans. No polling loop is used.
@@ -81,8 +81,8 @@ The gauge is right-edge, translucent, vertical and clickable. It shows estimated
 - Updated the main-branch Memory index and detailed implementation document so a new chat can reload this work.
 
 ### NOT VERIFIED / NOT DONE
-- GitHub Actions workflow was added, but querying workflow runs for its push commit returned an empty list. Do not claim CI syntax check passed.
-- JavaScript syntax has not been independently executed/validated.
+- A temporary GitHub Actions workflow produced a failed run with no jobs and was removed.
+- A working copy of the fetched JS source passed Node v22 `node --check`; the manifest passed JSON parsing. This is syntax validation only, not a browser/runtime test.
 - The prototype has NOT been copied into the Windows ChatShell_Updated folder.
 - Chrome has NOT been reloaded with this prototype.
 - The live UI, CPU/RAM cost, accuracy, image/file penalties, SPA navigation and warning timing have NOT been tested.
