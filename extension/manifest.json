@@ -26,13 +26,23 @@
                 "https://chat.deepseek.com/*"
             ],
             "js": [
-                "content.js",
-                "context-monitor.js"
+                "content.js"
             ],
             "run_at": "document_idle",
+            "css": []
+        },
+        {
+            "matches": [
+                "https://chatgpt.com/*",
+                "https://chat.openai.com/*"
+            ],
+            "js": [
+                "context-monitor.js"
+            ],
             "css": [
                 "context-monitor.css"
-            ]
+            ],
+            "run_at": "document_idle"
         }
     ]
 }
