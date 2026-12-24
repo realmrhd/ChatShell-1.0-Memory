@@ -1,0 +1,104 @@
+#cs-context-monitor {
+  position: fixed;
+  z-index: 2147482500;
+  right: 10px;
+  top: 38%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: 12px/1.4 "OpenAI Sans", system-ui, "Segoe UI", sans-serif;
+  color: var(--text-primary, #f5f5f5);
+  pointer-events: none;
+}
+#cs-context-monitor * { box-sizing: border-box; }
+#cs-context-monitor .cs-cm-rail {
+  position: relative;
+  width: 14px;
+  height: 190px;
+  padding: 0;
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 999px;
+  overflow: visible;
+  background: rgba(25,25,25,.28);
+  box-shadow: 0 8px 26px rgba(0,0,0,.20);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  pointer-events: auto;
+  cursor: pointer;
+}
+#cs-context-monitor .cs-cm-gradient {
+  position: absolute;
+  inset: 2px;
+  border-radius: 999px;
+  background: linear-gradient(to bottom, #22c55e 0%, #a3d449 35%, #f59e0b 67%, #ef4444 100%);
+  opacity: .9;
+}
+#cs-context-monitor .cs-cm-marker {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 20px;
+  height: 8px;
+  transform: translate(-50%, -50%);
+  border: 2px solid rgba(255,255,255,.95);
+  border-radius: 999px;
+  background: rgba(20,20,20,.75);
+  box-shadow: 0 1px 8px rgba(0,0,0,.45);
+  transition: top .35s ease;
+}
+#cs-context-monitor .cs-cm-chip {
+  opacity: 0;
+  transform: translateX(5px);
+  transition: opacity .15s ease, transform .15s ease;
+  padding: 7px 10px;
+  border: 1px solid rgba(255,255,255,.18);
+  border-radius: 10px;
+  background: rgba(25,25,25,.72);
+  color: #fff;
+  white-space: nowrap;
+  box-shadow: 0 8px 24px rgba(0,0,0,.22);
+  backdrop-filter: blur(14px);
+  pointer-events: none;
+}
+#cs-context-monitor:hover .cs-cm-chip,
+#cs-context-monitor:focus-within .cs-cm-chip { opacity: 1; transform: translateX(0); }
+#cs-context-monitor .cs-cm-panel {
+  position: absolute;
+  right: 28px;
+  top: 0;
+  width: 280px;
+  padding: 13px;
+  border: 1px solid rgba(255,255,255,.17);
+  border-radius: 14px;
+  background: rgba(30,30,30,.82);
+  color: #f7f7f7;
+  box-shadow: 0 12px 36px rgba(0,0,0,.32);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  pointer-events: auto;
+}
+#cs-context-monitor .cs-cm-panel[hidden] { display: none; }
+#cs-context-monitor .cs-cm-head { display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; }
+#cs-context-monitor .cs-cm-close { border:0; background:transparent; color:inherit; font-size:20px; cursor:pointer; }
+#cs-context-monitor .cs-cm-status { margin-bottom:10px; font-weight:600; }
+#cs-context-monitor .cs-cm-meter { height:7px; border-radius:99px; overflow:hidden; background:rgba(255,255,255,.16); }
+#cs-context-monitor .cs-cm-meter-fill { display:block; height:100%; width:0; border-radius:99px; background:linear-gradient(90deg,#ef4444,#f59e0b,#22c55e); transition:width .35s ease; }
+#cs-context-monitor .cs-cm-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:12px; }
+#cs-context-monitor .cs-cm-grid div { display:flex; flex-direction:column; gap:3px; min-width:0; }
+#cs-context-monitor .cs-cm-grid small { color:rgba(255,255,255,.65); font-size:10px; }
+#cs-context-monitor .cs-cm-grid b { font-size:13px; font-variant-numeric:tabular-nums; }
+#cs-context-monitor .cs-cm-note { margin:12px 0 0; color:rgba(255,255,255,.68); font-size:10px; line-height:1.55; }
+#cs-context-monitor .cs-cm-action { margin:10px 0 0; padding:8px; border-radius:8px; background:rgba(220,38,38,.22); color:#fecaca; font-weight:700; }
+#cs-context-monitor.cs-cm-amber .cs-cm-marker { border-color:#f59e0b; }
+#cs-context-monitor.cs-cm-red .cs-cm-marker { border-color:#ef4444; animation:cs-cm-pulse 1.4s ease-in-out infinite; }
+#cs-context-monitor.cs-cm-red .cs-cm-chip { opacity:1; transform:none; background:rgba(127,29,29,.88); }
+#cs-context-monitor.cs-cm-amber .cs-cm-chip { opacity:1; transform:none; background:rgba(120,53,15,.88); }
+@keyframes cs-cm-pulse { 50% { box-shadow:0 0 0 5px rgba(239,68,68,.18),0 1px 8px rgba(0,0,0,.45); } }
+@media (prefers-reduced-motion: reduce) {
+  #cs-context-monitor * { transition:none !important; animation:none !important; }
+}
+@media (max-width: 700px) {
+  #cs-context-monitor { right:4px; top:42%; }
+  #cs-context-monitor .cs-cm-rail { height:150px; }
+  #cs-context-monitor .cs-cm-panel { width:250px; }
+}
