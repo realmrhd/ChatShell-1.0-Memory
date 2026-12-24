@@ -137,14 +137,11 @@
 
   function observePage() {
     if (observer) observer.disconnect();
+    mainElement = document.querySelector('main');
+    if (!mainElement) return;
+
     observer = new MutationObserver(mutations => {
       let relevant = false;
-      const currentMain = document.querySelector('main');
-
-      if (currentMain && currentMain !== mainElement) {
-        fullScan();
-        return;
-      }
 
       for (const mutation of mutations) {
         const target = mutation.target && mutation.target.nodeType === Node.ELEMENT_NODE
@@ -180,11 +177,28 @@
       if (relevant) scheduleUpdate();
     });
 
-    observer.observe(document.body, {
+    observer.observe(mainElement, {
       childList: true,
       subtree: true,
       characterData: true
     });
+  }
+
+  let routeTimer = null;
+  function refreshAfterNavigation() {
+    if (routeTimer) clearTimeout(routeTimer);
+    routeTimer = setTimeout(() => {
+      routeTimer = null;
+      const nextMain = document.querySelector('main');
+      if (nextMain !== mainElement) {
+        if (observer) observer.disconnect();
+        fullScan();
+        observePage();
+      } else {
+        // Same main element, but the active conversation may have changed.
+        fullScan();
+      }
+    }, 900);
   }
 
   function applyChanges() {
@@ -341,6 +355,17 @@
     createUI();
     fullScan();
     observePage();
+
+    // Navigation hooks are event-driven; there is no timer/polling loop.
+    document.addEventListener('click', event => {
+      const target = event.target && event.target.closest
+        ? event.target.closest('a[href*="/c/"], a[href="/"], button[data-testid*="new-chat"]')
+        : null;
+      if (target) refreshAfterNavigation();
+    }, true);
+    window.addEventListener('popstate', refreshAfterNavigation);
+    window.addEventListener('hashchange', refreshAfterNavigation);
+    window.addEventListener('pageshow', refreshAfterNavigation);
   }
 
   if (document.readyState === 'loading') {
