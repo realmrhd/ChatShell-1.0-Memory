@@ -151,3 +151,14 @@ Interpretation:
 - CSS brace check, manifest JSON/registration checks, SHA256 output, and final validation-complete marker are NOT PROVIDED / NOT VERIFIED.
 - No installation or local extension-file modification is authorized by this partial output. Keep the existing backup intact.
 - NEXT: ask the user to paste the remainder of the same command output (starting after the JavaScript Syntax heading). Do not rerun or install yet. If Node is missing or the command stopped, provide a focused diagnostic/validation command; once every validation passes, provide the complete one-shot backed-up install-and-rollback script in the same response.
+
+
+## User decision: isolated Context Monitor test copy — 2026-12-24
+
+User clarified that the previous validation output truly ended at the JAVASCRIPT SYNTAX heading; there was no further output. Do not assume node --check passed or failed. The earlier validation command may have stopped or stalled at the Node invocation; diagnose with a bounded process wait and capture stdout, stderr, and exit code.
+
+User prefers an isolated experimental copy: create a separate test extension directory alongside ChatShell_Updated, cloning the existing extension into it, then add only the staged context-monitor.js/context-monitor.css and merge the monitor content-script entry into the cloned manifest. Do not modify the original ChatShell_Updated folder or its extension files. Do not replace background.js/content.js in the original. The original remains the rollback/source-of-truth copy. If the isolated copy validates, user will load that separate folder as an unpacked Chrome extension and test it; promote to the original only after user approval and successful runtime tests.
+
+NEXT: provide one complete PowerShell 5.1 command that (1) runs node --check with a bounded timeout and captured output/exit code, (2) validates staged CSS and manifest, (3) creates a uniquely named sibling test folder only after preflight passes, (4) copies the original extension into the test folder, (5) adds monitor JS/CSS and a duplicate-safe ChatGPT-only content-script entry to the test manifest, (6) validates the test copy, and (7) reports exact test extension path and hashes. The command must never write to the original project. If the preflight still fails or times out, it must stop before creating/modifying the test copy and print diagnostics.
+
+Memory policy reminder: keep prior verified records and append new dated state; do not erase earlier history during ordinary updates. User explicitly asked whether prior records are retained; answer that updates are additive and prior records are not deleted unless user explicitly requests removal.
