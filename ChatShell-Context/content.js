@@ -1,17 +1,16 @@
 // ChatShell Context — ChatGPT-only, transient history reader.
-// It reads ChatGPT's own conversation API to count text. Text is held in
-// memory only during parsing and is never stored, logged, or transmitted.
+// Only numeric aggregates are sent to the extension background; message text is never persisted.
 (() => {
   "use strict";
   if (window.__chatShellContextStarted) return;
   window.__chatShellContextStarted = true;
 
-  const DEFAULT_LIMIT = 27648;
   let activeConversation = "";
   let refreshTimer = 0;
   let lastUrl = location.href;
   let inFlight = false;
   let queued = false;
+  let retryDelay = 3000;
 
   function partsText(parts) {
     if (!Array.isArray(parts)) return "";
@@ -91,7 +90,7 @@
 
   function parseHistory(payload) {
     const mapping = payload?.mapping;
-    if (!mapping || typeof mapping !== "object") return null;
+    if (!mapping || typeof mapping !== "object") throw new Error("پاسخ API فاقد mapping معتبر است");
     const rounds = [];
     for (const node of Object.values(mapping)) {
       if (node?.message?.author?.role !== "user") continue;
@@ -108,20 +107,21 @@
         order: Number(answer.node.message.create_time || 0)
       });
     }
-    rounds.sort((a,b) => a.order - b.order);
+    rounds.sort((a, b) => a.order - b.order);
     return rounds;
   }
 
   async function fetchHistory(id) {
-    const session = await fetch("https://chatgpt.com/api/auth/session", { credentials: "include" });
-    if (!session.ok) throw new Error("session");
+    const session = await fetch("https://chatgpt.com/api/auth/session", { credentials: "include", cache: "no-store" });
+    if (!session.ok) throw new Error("دریافت نشست ناموفق: HTTP " + session.status);
     const sessionData = await session.json();
-    if (typeof sessionData?.accessToken !== "string") throw new Error("no-session-token");
+    if (typeof sessionData?.accessToken !== "string") throw new Error("توکن نشست در پاسخ موجود نیست");
     const response = await fetch("https://chatgpt.com/backend-api/conversation/" + encodeURIComponent(id), {
       credentials: "include",
+      cache: "no-store",
       headers: { authorization: "Bearer " + sessionData.accessToken }
     });
-    if (!response.ok) throw new Error("history-" + response.status);
+    if (!response.ok) throw new Error("دریافت تاریخچه ناموفق: HTTP " + response.status);
     return response.json();
   }
 
@@ -129,38 +129,49 @@
     return location.pathname.match(/\/c\/([^/?#]+)/)?.[1] || "";
   }
 
+  function send(type, state) {
+    chrome.runtime.sendMessage({ type, state }).catch(() => {});
+  }
+
   async function refresh() {
     if (inFlight) { queued = true; return; }
     const id = conversationId();
     if (!id) {
-      chrome.runtime.sendMessage({ type: "CSC_STATE", state: {
-        totalTokens: 0, roundCount: 0, promptTokens: 0, answerTokens: 0,
-        toolTokens: 0, status: "برای محاسبه، یک گفتگوی ChatGPT باز کنید"
-      }}).catch(() => {});
+      activeConversation = "";
+      send("CSC_STATE", {
+        conversationId: "", totalTokens: 0, roundCount: 0, promptTokens: 0,
+        answerTokens: 0, toolTokens: 0, status: "برای محاسبه، یک گفتگوی ChatGPT باز کنید"
+      });
       return;
     }
+    if (id !== activeConversation) {
+      activeConversation = id;
+      send("CSC_LOADING", { conversationId: id, status: "در حال خواندن تاریخچه گفتگو…" });
+    }
     inFlight = true;
-    activeConversation = id;
     try {
       const payload = await fetchHistory(id);
       if (id !== conversationId()) return;
       const rounds = parseHistory(payload);
-      if (!rounds) throw new Error("invalid-history");
-      const promptTokens = rounds.reduce((n,r) => n+r.prompt, 0);
-      const answerTokens = rounds.reduce((n,r) => n+r.answer, 0);
-      const toolTokens = rounds.reduce((n,r) => n+r.tools, 0);
-      chrome.runtime.sendMessage({ type: "CSC_STATE", state: {
+      const promptTokens = rounds.reduce((n, r) => n + r.prompt, 0);
+      const answerTokens = rounds.reduce((n, r) => n + r.answer, 0);
+      const toolTokens = rounds.reduce((n, r) => n + r.tools, 0);
+      send("CSC_STATE", {
+        conversationId: id,
         totalTokens: promptTokens + answerTokens + toolTokens,
         roundCount: rounds.length, promptTokens, answerTokens, toolTokens, status: "ok"
-      }}).catch(() => {});
+      });
+      retryDelay = 3000;
     } catch (error) {
-      chrome.runtime.sendMessage({ type: "CSC_STATE", state: {
-        totalTokens: 0, roundCount: 0, promptTokens: 0, answerTokens: 0,
-        toolTokens: 0, status: "خواندن تاریخچه ناموفق بود؛ صفحه را تازه‌سازی کنید"
-      }}).catch(() => {});
+      if (id === conversationId()) {
+        const detail = String(error?.message || error || "خطای نامشخص").slice(0, 180);
+        send("CSC_ERROR", { conversationId: id, status: "خطا در خواندن تاریخچه: " + detail });
+        scheduleRefresh(retryDelay);
+        retryDelay = Math.min(retryDelay * 2, 30000);
+      }
     } finally {
       inFlight = false;
-      if (queued) { queued = false; scheduleRefresh(250); }
+      if (queued) { queued = false; scheduleRefresh(500); }
     }
   }
 
@@ -169,7 +180,7 @@
     refreshTimer = setTimeout(refresh, delay);
   }
 
-  const observer = new MutationObserver(() => scheduleRefresh(1600));
+  const observer = new MutationObserver(() => scheduleRefresh(1800));
   observer.observe(document.documentElement, { childList: true, subtree: true });
   setInterval(() => {
     if (location.href !== lastUrl) {
@@ -179,5 +190,5 @@
       scheduleRefresh(300);
     }
   }, 1200);
-  scheduleRefresh(500);
+  scheduleRefresh(700);
 })();
