@@ -1,0 +1,183 @@
+// ChatShell Context — ChatGPT-only, transient history reader.
+// It reads ChatGPT's own conversation API to count text. Text is held in
+// memory only during parsing and is never stored, logged, or transmitted.
+(() => {
+  "use strict";
+  if (window.__chatShellContextStarted) return;
+  window.__chatShellContextStarted = true;
+
+  const DEFAULT_LIMIT = 27648;
+  let activeConversation = "";
+  let refreshTimer = 0;
+  let lastUrl = location.href;
+  let inFlight = false;
+  let queued = false;
+
+  function partsText(parts) {
+    if (!Array.isArray(parts)) return "";
+    const out = [];
+    for (const p of parts) {
+      if (typeof p === "string") out.push(p);
+      else if (p && typeof p === "object") {
+        if (typeof p.text === "string") out.push(p.text);
+        else if (typeof p.caption === "string") out.push(p.caption);
+      }
+    }
+    return out.join("\n").trim();
+  }
+
+  function estimate(text) {
+    if (!text) return 0;
+    let total = 0;
+    for (const ch of text) {
+      if (/\s/u.test(ch)) total += 0.12;
+      else if (/[\u4e00-\u9fff\u3040-\u30ff\uac00-\ud7af]/u.test(ch)) total += 0.82;
+      else if (/[\u0600-\u06ff\u0750-\u077f\u08a0-\u08ff]/u.test(ch)) total += 1.25;
+      else if (/[A-Za-z0-9]/u.test(ch)) total += 0.29;
+      else total += 0.42;
+    }
+    return Math.ceil(total);
+  }
+
+  function answerCandidate(message) {
+    if (!message || message.author?.role !== "assistant") return false;
+    const type = message.content?.content_type;
+    if (["thoughts", "reasoning_recap", "model_editable_context"].includes(type)) return false;
+    return message.recipient == null || message.recipient === "all";
+  }
+
+  function bfsAnswer(mapping, childIds) {
+    const queue = (childIds || []).map(id => ({ id, path: [id] }));
+    const seen = new Set();
+    while (queue.length) {
+      const item = queue.shift();
+      if (!item || seen.has(item.id)) continue;
+      seen.add(item.id);
+      const node = mapping[item.id];
+      if (!node) continue;
+      if (answerCandidate(node.message)) {
+        const txt = partsText(node.message.content?.parts);
+        if (txt || node.message.content?.content_type === "text") return { node, path: item.path };
+      }
+      for (const child of node.children || []) queue.push({ id: child, path: [...item.path, child] });
+    }
+    return null;
+  }
+
+  function toolTextForPath(mapping, path) {
+    const chunks = [];
+    for (const id of path) {
+      const msg = mapping[id]?.message;
+      if (!msg) continue;
+      if (msg.author?.role === "tool") {
+        const groups = msg.metadata?.search_result_groups;
+        if (Array.isArray(groups)) {
+          for (const group of groups) for (const entry of (group?.entries || [])) {
+            const val = [entry?.title, entry?.snippet].filter(x => typeof x === "string").join("\n").trim();
+            if (val) chunks.push(val);
+          }
+        }
+        if (!chunks.length) {
+          const fallback = (typeof msg.content?.text === "string" ? msg.content.text : partsText(msg.content?.parts)).trim();
+          if (fallback) chunks.push(fallback);
+        }
+      } else if (msg.author?.role === "assistant" && msg.recipient && msg.recipient !== "all") {
+        const call = (typeof msg.content?.text === "string" ? msg.content.text : partsText(msg.content?.parts)).trim();
+        if (call) chunks.push(call);
+      }
+    }
+    return chunks.join("\n");
+  }
+
+  function parseHistory(payload) {
+    const mapping = payload?.mapping;
+    if (!mapping || typeof mapping !== "object") return null;
+    const rounds = [];
+    for (const node of Object.values(mapping)) {
+      if (node?.message?.author?.role !== "user") continue;
+      const prompt = partsText(node.message.content?.parts);
+      if (!prompt) continue;
+      const answer = bfsAnswer(mapping, node.children);
+      if (!answer) continue;
+      const answerText = partsText(answer.node.message.content?.parts);
+      const tools = toolTextForPath(mapping, answer.path);
+      rounds.push({
+        prompt: estimate(prompt),
+        answer: estimate(answerText),
+        tools: estimate(tools),
+        order: Number(answer.node.message.create_time || 0)
+      });
+    }
+    rounds.sort((a,b) => a.order - b.order);
+    return rounds;
+  }
+
+  async function fetchHistory(id) {
+    const session = await fetch("/api/auth/session", { credentials: "include" });
+    if (!session.ok) throw new Error("session");
+    const sessionData = await session.json();
+    if (typeof sessionData?.accessToken !== "string") throw new Error("no-session-token");
+    const response = await fetch("/backend-api/conversation/" + encodeURIComponent(id), {
+      credentials: "include",
+      headers: { authorization: "Bearer " + sessionData.accessToken }
+    });
+    if (!response.ok) throw new Error("history-" + response.status);
+    return response.json();
+  }
+
+  function conversationId() {
+    return location.pathname.match(/\/c\/([^/?#]+)/)?.[1] || "";
+  }
+
+  async function refresh() {
+    if (inFlight) { queued = true; return; }
+    const id = conversationId();
+    if (!id) {
+      chrome.runtime.sendMessage({ type: "CSC_STATE", state: {
+        totalTokens: 0, roundCount: 0, promptTokens: 0, answerTokens: 0,
+        toolTokens: 0, status: "برای محاسبه، یک گفتگوی ChatGPT باز کنید"
+      }}).catch(() => {});
+      return;
+    }
+    inFlight = true;
+    activeConversation = id;
+    try {
+      const payload = await fetchHistory(id);
+      if (id !== conversationId()) return;
+      const rounds = parseHistory(payload);
+      if (!rounds) throw new Error("invalid-history");
+      const promptTokens = rounds.reduce((n,r) => n+r.prompt, 0);
+      const answerTokens = rounds.reduce((n,r) => n+r.answer, 0);
+      const toolTokens = rounds.reduce((n,r) => n+r.tools, 0);
+      chrome.runtime.sendMessage({ type: "CSC_STATE", state: {
+        totalTokens: promptTokens + answerTokens + toolTokens,
+        roundCount: rounds.length, promptTokens, answerTokens, toolTokens, status: "ok"
+      }}).catch(() => {});
+    } catch (error) {
+      chrome.runtime.sendMessage({ type: "CSC_STATE", state: {
+        totalTokens: 0, roundCount: 0, promptTokens: 0, answerTokens: 0,
+        toolTokens: 0, status: "خواندن تاریخچه ناموفق بود؛ صفحه را تازه‌سازی کنید"
+      }}).catch(() => {});
+    } finally {
+      inFlight = false;
+      if (queued) { queued = false; scheduleRefresh(250); }
+    }
+  }
+
+  function scheduleRefresh(delay = 1200) {
+    clearTimeout(refreshTimer);
+    refreshTimer = setTimeout(refresh, delay);
+  }
+
+  const observer = new MutationObserver(() => scheduleRefresh(1600));
+  observer.observe(document.documentElement, { childList: true, subtree: true });
+  setInterval(() => {
+    if (location.href !== lastUrl) {
+      lastUrl = location.href;
+      scheduleRefresh(300);
+    } else if (conversationId() !== activeConversation) {
+      scheduleRefresh(300);
+    }
+  }, 1200);
+  scheduleRefresh(500);
+})();
