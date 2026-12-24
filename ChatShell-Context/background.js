@@ -48,11 +48,16 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
 
   if (message?.type === "CSC_LOADING") {
     const id = String(message.state?.conversationId || "");
-    saveAndBroadcast({
+    const previous = latestState;
+    const state = previous && previous.conversationId === id ? {
+      ...previous, updatedAt: Date.now(),
+      status: String(message.state?.status || "در حال به‌روزرسانی…")
+    } : {
       conversationId: id, totalTokens: 0, roundCount: 0,
       promptTokens: 0, answerTokens: 0, toolTokens: 0,
       updatedAt: Date.now(), status: String(message.state?.status || "در حال بارگذاری…")
-    });
+    };
+    saveAndBroadcast(state);
     return;
   }
 
