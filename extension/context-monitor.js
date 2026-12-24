@@ -290,16 +290,16 @@
       '</button>' +
       '<div class="cs-cm-chip" aria-live="polite">در حال اندازه‌گیری…</div>' +
       '<section class="cs-cm-panel" hidden>' +
-        '<div class="cs-cm-head"><strong>حافظه مکالمه</strong><button class="cs-cm-close" type="button" aria-label="بستن">×</button></div>' +
+        '<div class="cs-cm-head"><strong>ظرفیت چت</strong><button class="cs-cm-close" type="button" aria-label="بستن">×</button></div>' +
         '<div class="cs-cm-status">در حال اندازه‌گیری مکالمه…</div>' +
         '<div class="cs-cm-meter"><span class="cs-cm-meter-fill"></span></div>' +
         '<div class="cs-cm-grid">' +
           '<div><small>مصرف تخمینی</small><b class="cs-cm-used">—</b></div>' +
           '<div><small>باقی‌مانده تخمینی</small><b class="cs-cm-remaining">—</b></div>' +
           '<div><small>میانگین نوبت اخیر</small><b class="cs-cm-average">—</b></div>' +
-          '<div><small>ذخیره سه نوبت</small><b class="cs-cm-reserve">—</b></div>' +
+          '<div><small>حاشیه امن سه نوبت</small><b class="cs-cm-reserve">—</b></div><div><small>سقف فرضی Free</small><b class="cs-cm-limit">27,648</b></div>' +
         '</div>' +
-        '<p class="cs-cm-note">تخمین محافظه‌کارانه از متن قابل مشاهده صفحه؛ شمارنده رسمی ChatGPT نیست. تصاویر، فایل‌ها و دستورالعمل‌های پنهان فقط با ضریب احتیاط تخمین زده می‌شوند.</p>' +
+        '<p class="cs-cm-note">تخمین محافظه‌کارانه از متن قابل مشاهده صفحه؛ شمارنده رسمی ChatGPT نیست. سقف 27,648 فعلاً فرضی است. تصاویر، فایل‌ها و دستورالعمل‌های پنهان با ضریب احتیاط تخمین زده می‌شوند.</p>' +
         '<p class="cs-cm-action" hidden>اکنون دستور «آپدیت بگیر» را در همین چت اجرا کن.</p>' +
       '</section>';
 
@@ -347,6 +347,7 @@
     ui.querySelector('.cs-cm-remaining').textContent = formatNumber(latest.remaining);
     ui.querySelector('.cs-cm-average').textContent = formatNumber(latest.averageTurn);
     ui.querySelector('.cs-cm-reserve').textContent = formatNumber(latest.threeTurnReserve);
+    ui.querySelector('.cs-cm-limit').textContent = formatNumber(CONFIG.contextLimit);
     ui.querySelector('.cs-cm-meter-fill').style.width = latest.remainingPct + '%';
     ui.querySelector('.cs-cm-action').hidden = latest.risk !== 'red';
   }
