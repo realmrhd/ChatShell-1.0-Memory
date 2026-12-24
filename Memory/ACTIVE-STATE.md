@@ -45,7 +45,7 @@ Decision: build a small isolated ChatShell prototype first. Do not import an ent
 
 Feature branch: `feature/context-monitor-prototype`
 Base branch: `chatshell-initial-import`
-Latest feature-branch update commit: `a90860a3987f25a0d5ec14b7e2b6b546ce305b4a`.
+Latest feature-branch update commit: `7339b1a536c0372135c7130b5bb579a7342acb97`.
 
 Files:
 - `extension/context-monitor.js`
@@ -56,7 +56,7 @@ Files:
 
 The existing ChatShell content.js and background.js were not edited on the feature branch. The monitor adds no permissions, no Bridge route, no network request, no PowerShell operation, and no browser storage. It does not patch fetch/history/global MutationObserver. It creates one observer scoped to the ChatGPT main conversation element, uses event-driven navigation hooks, debounces updates by 1.2 seconds, and recalculates only dirty messages between full scans. Image and attachment detection checks the full message container. No polling loop is used.
 
-The gauge is right-edge, translucent, vertical and clickable. It shows estimated remaining percentage; clicking opens a detail panel. It is ChatGPT-only; Gemini and DeepSeek remain unaffected.
+The gauge is right-edge, translucent, vertical and clickable. It shows estimated remaining percentage; clicking opens a detail panel. The panel clearly labels the 27,648-token Free-tier ceiling as assumed, not detected. It is ChatGPT-only; Gemini and DeepSeek remain unaffected.
 
 ## Estimation assumptions — provisional, not verified
 
