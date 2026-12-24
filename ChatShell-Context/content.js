@@ -10,7 +10,8 @@
   let lastUrl = location.href;
   let inFlight = false;
   let queued = false;
-  let retryDelay = 3000;
+  let retryDelay = 30000;
+  let nextAllowedRequestAt = 0;
 
   function partsText(parts) {
     if (!Array.isArray(parts)) return "";
@@ -121,7 +122,12 @@
       cache: "no-store",
       headers: { authorization: "Bearer " + sessionData.accessToken }
     });
-    if (!response.ok) throw new Error("دریافت تاریخچه ناموفق: HTTP " + response.status);
+    if (!response.ok) {
+      const error = new Error("دریافت تاریخچه ناموفق: HTTP " + response.status);
+      error.status = response.status;
+      error.retryAfter = response.headers.get("Retry-After");
+      throw error;
+    }
     return response.json();
   }
 
@@ -134,7 +140,9 @@
   }
 
   async function refresh() {
-    if (inFlight) { queued = true; return; }
+    if (inFlight) return;
+    const wait = nextAllowedRequestAt - Date.now();
+    if (wait > 0) { scheduleRefresh(wait); return; }
     const id = conversationId();
     if (!id) {
       activeConversation = "";
@@ -161,17 +169,26 @@
         totalTokens: promptTokens + answerTokens + toolTokens,
         roundCount: rounds.length, promptTokens, answerTokens, toolTokens, status: "ok"
       });
-      retryDelay = 3000;
+      retryDelay = 30000;
+      nextAllowedRequestAt = Date.now() + 30000;
     } catch (error) {
       if (id === conversationId()) {
         const detail = String(error?.message || error || "خطای نامشخص").slice(0, 180);
-        send("CSC_ERROR", { conversationId: id, status: "خطا در خواندن تاریخچه: " + detail });
-        scheduleRefresh(retryDelay);
-        retryDelay = Math.min(retryDelay * 2, 30000);
+        let delay = retryDelay;
+        if (error?.status === 429) {
+          const header = Number(error.retryAfter);
+          delay = Number.isFinite(header) && header > 0 ? Math.max(60000, header * 1000) : Math.max(120000, retryDelay);
+          delay = Math.min(delay, 15 * 60 * 1000);
+        } else {
+          delay = Math.min(Math.max(30000, retryDelay), 5 * 60 * 1000);
+        }
+        nextAllowedRequestAt = Date.now() + delay;
+        send("CSC_ERROR", { conversationId: id, status: "خطا در خواندن تاریخچه: " + detail + (error?.status === 429 ? " · توقف درخواست‌ها برای " + Math.ceil(delay / 60000) + " دقیقه" : "") });
+        scheduleRefresh(delay);
+        retryDelay = Math.min(Math.max(retryDelay * 2, 30000), 5 * 60 * 1000);
       }
     } finally {
       inFlight = false;
-      if (queued) { queued = false; scheduleRefresh(500); }
     }
   }
 
@@ -180,15 +197,16 @@
     refreshTimer = setTimeout(refresh, delay);
   }
 
-  const observer = new MutationObserver(() => scheduleRefresh(1800));
-  observer.observe(document.documentElement, { childList: true, subtree: true });
+  // No whole-page DOM observer: ChatGPT mutates frequently and can cause API request storms.
   setInterval(() => {
     if (location.href !== lastUrl) {
       lastUrl = location.href;
-      scheduleRefresh(300);
-    } else if (conversationId() !== activeConversation) {
-      scheduleRefresh(300);
+      if (conversationId() !== activeConversation) {
+        nextAllowedRequestAt = 0;
+        retryDelay = 30000;
+        scheduleRefresh(1500);
+      }
     }
-  }, 1200);
-  scheduleRefresh(700);
+  }, 1500);
+  scheduleRefresh(1500);
 })();
