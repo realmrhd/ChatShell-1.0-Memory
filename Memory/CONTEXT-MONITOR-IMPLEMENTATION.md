@@ -8,8 +8,8 @@ A very small, in-page ChatShell monitor that warns before the conversation is li
 - Loaded as an additional content script on ChatGPT only.
 - Does not use ChatShell Bridge, PowerShell, network requests, browser storage, or new extension permissions.
 - Does not patch `fetch`, `history`, or the global `MutationObserver`.
-- Uses one observer scoped to the page body, filters for message nodes, debounces recounts, and recalculates only dirty messages. A full scan occurs at startup or when the main conversation root is replaced.
-- Uses cached per-message text/token records.
+- Uses one observer scoped to the ChatGPT conversation `main` element, not the whole page body. It filters message mutations, debounces recounts, and recalculates only dirty messages. Full scans occur at startup and after navigation events.
+- Keeps only per-message numeric token/media records in memory; message text is read transiently for counting and is not persisted.
 - UI is a slim translucent vertical gauge at the right edge; click opens details. Green/amber/red risk state.
 - It does not send messages or perform backups automatically. Red asks the user to type **«آپدیت بگیر»**.
 
@@ -34,7 +34,7 @@ A very small, in-page ChatShell monitor that warns before the conversation is li
 - Feature branch only: `feature/context-monitor-prototype`.
 - Base: `chatshell-initial-import`.
 - Existing `content.js` and `background.js` are not modified.
-- Manifest only adds the two new files; no new permissions or Bridge routes.
+- Manifest adds a separate ChatGPT-only content-script entry for the two new files; the existing multi-host ChatShell entry remains unchanged. No new permissions or Bridge routes.
 - Do not merge to main or copy into the live extension until local runtime and performance tests pass.
 
 ## Required live tests
@@ -48,5 +48,6 @@ A very small, in-page ChatShell monitor that warns before the conversation is li
 8. Confirm the red threshold appears early enough to preserve a backup window. Never label it as an exact "three messages left" counter.
 
 ## Current status
-- Prototype files committed to a dedicated GitHub feature branch.
+- Prototype files and isolated manifest registration committed to `feature/context-monitor-prototype`.
+- A GitHub Actions syntax workflow was added, but no workflow run was returned when queried; syntax validation is therefore NOT verified.
 - Local Windows copy and live Chrome test are still pending.
