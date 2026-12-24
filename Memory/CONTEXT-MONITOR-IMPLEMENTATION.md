@@ -48,9 +48,8 @@ A very small, in-page ChatShell monitor that warns before the conversation is li
 8. Confirm the red threshold appears early enough to preserve a backup window. Never label it as an exact "three messages left" counter.
 
 ## Current status
-- Prototype files and isolated manifest registration are committed to `feature/context-monitor-prototype`.
-- Latest verified source paths are linked below; fetch them from that branch before any edit.
-- A GitHub Actions syntax workflow was added, but no workflow run was returned when queried; syntax validation is therefore NOT verified.
+- Prototype files and isolated manifest registration committed to `feature/context-monitor-prototype`.
+- A temporary GitHub Actions workflow was attempted but produced a failed run with no jobs; it was removed. A working copy of the fetched JS source passed Node v22 `node --check`, and the manifest passed JSON parsing. These are syntax checks only, not browser/runtime tests.
 - Local Windows copy and live Chrome test are still pending.
 
 
@@ -59,6 +58,5 @@ A very small, in-page ChatShell monitor that warns before the conversation is li
 - [context-monitor.js](https://github.com/realmrhd/ChatShell-1.0-Memory/blob/feature/context-monitor-prototype/extension/context-monitor.js)
 - [context-monitor.css](https://github.com/realmrhd/ChatShell-1.0-Memory/blob/feature/context-monitor-prototype/extension/context-monitor.css)
 - [manifest.json](https://github.com/realmrhd/ChatShell-1.0-Memory/blob/feature/context-monitor-prototype/extension/manifest.json)
-- [syntax workflow](https://github.com/realmrhd/ChatShell-1.0-Memory/blob/feature/context-monitor-prototype/.github/workflows/context-monitor-check.yml)
 
 The prototype branch is intentionally separate from main. Do not merge it until local Windows integration and live performance/accuracy checks pass.
