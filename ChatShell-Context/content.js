@@ -113,11 +113,11 @@
   }
 
   async function fetchHistory(id) {
-    const session = await fetch("/api/auth/session", { credentials: "include" });
+    const session = await fetch("https://chatgpt.com/api/auth/session", { credentials: "include" });
     if (!session.ok) throw new Error("session");
     const sessionData = await session.json();
     if (typeof sessionData?.accessToken !== "string") throw new Error("no-session-token");
-    const response = await fetch("/backend-api/conversation/" + encodeURIComponent(id), {
+    const response = await fetch("https://chatgpt.com/backend-api/conversation/" + encodeURIComponent(id), {
       credentials: "include",
       headers: { authorization: "Bearer " + sessionData.accessToken }
     });
