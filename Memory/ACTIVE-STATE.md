@@ -136,3 +136,18 @@ When the user says **«آپدیت بگیر»**, update this file and the detaile
 
 ### Mandatory response workflow
 When explaining any next step that needs code or a command, provide the complete ready-to-run command in that same answer. Do not make the user ask again for the code. This instruction is important to avoid wasting conversation turns/context.
+
+## Context Monitor validation output — 2026-12-24 (partial)
+
+User ran the staged-file validation command in ChatShell. The supplied output confirms:
+- context-monitor.js found, 13,481 bytes.
+- context-monitor.css found, 4,265 bytes.
+- manifest.json found, 1,192 bytes.
+- The output then stops immediately after the heading "========== JAVASCRIPT SYNTAX ==========".
+
+Interpretation:
+- File-presence checks are VERIFIED PASS.
+- JavaScript syntax result is UNKNOWN because neither the node --check result nor its exit code was included.
+- CSS brace check, manifest JSON/registration checks, SHA256 output, and final validation-complete marker are NOT PROVIDED / NOT VERIFIED.
+- No installation or local extension-file modification is authorized by this partial output. Keep the existing backup intact.
+- NEXT: ask the user to paste the remainder of the same command output (starting after the JavaScript Syntax heading). Do not rerun or install yet. If Node is missing or the command stopped, provide a focused diagnostic/validation command; once every validation passes, provide the complete one-shot backed-up install-and-rollback script in the same response.
