@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "ChatShell Context",
+  "version": "0.1.0",
+  "description": "Local-only ChatGPT context usage monitor for ChatShell.",
+  "permissions": ["storage", "sidePanel"],
+  "host_permissions": ["https://chatgpt.com/*"],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [{
+    "matches": ["https://chatgpt.com/*"],
+    "js": ["content.js"],
+    "run_at": "document_idle"
+  }],
+  "side_panel": { "default_path": "sidepanel.html" },
+  "action": { "default_title": "ChatShell Context" }
+}
