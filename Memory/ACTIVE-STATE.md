@@ -28,7 +28,7 @@ The final three expected message turns are an emergency reserve, not the point a
 - Wraps the page's existing fetch in a MAIN-world script to read the conversation response already fetched by ChatGPT; README says it makes no additional network calls.
 - Walks the active conversation branch and estimates token categories including user, assistant, tools/search, reasoning, and system.
 - Local-only; no conversation content stored or transmitted.
-- Risks: relies on undocumented ChatGPT response shape; estimates and model context limits may lag; needs careful integration with ChatShell's existing MV3 manifest/content script.
+- Risks: relies on undocumented ChatGPT response shape; its estimator is heuristic rather than BPE; its model-limit table is manually hard-coded and may be stale; needs careful integration with ChatShell's existing MV3 manifest/content script.
 
 ### 2. ZM-BAD/headroom
 - Public GitHub: https://github.com/ZM-BAD/headroom
@@ -56,7 +56,7 @@ The final three expected message turns are an emergency reserve, not the point a
 ## Preliminary recommendation
 
 Do not install or merge a whole extension yet.
-- Best first technical base to evaluate: context-window-meter, because it reads the conversation payload ChatGPT already fetches and has an MIT license.
+- Best first technical base to evaluate: context-window-meter's MAIN-world interception and active-branch parser, because it reads the conversation payload ChatGPT already fetches and has an MIT license. Important correction after source inspection: its current `estimateTokens()` implementation is a lightweight word/punctuation/character heuristic, not a true BPE tokenizer, despite the README's BPE wording. Treat its percentage as a rough estimate until its tokenizer and limit assumptions are replaced or validated.
 - Borrow the lightweight warning/gauge concept from Headroom.
 - Do not import Headroom's full side-panel stack unless tests show it is needed.
 - First inspect source files, exact tokenizer logic, message/attachment handling, current context-limit assumptions, and runtime cost. Then make a minimal isolated ChatShell module.
@@ -75,7 +75,7 @@ Repository: `realmrhd/ChatShell-1.0-Memory`
 ## Current status
 
 ### DONE / VERIFIED
-- Reviewed README/source/manifest of the four candidate projects listed above.
+- Reviewed README/source/manifest of the four candidate projects listed above, including the Context Window Meter's MAIN-world fetch interceptor and its actual heuristic token-counting function.
 - Confirmed the repository has no `Memory/README.md` at the time this folder was created.
 - Created this Memory folder on the repository default branch (see commit history / latest update).
 
