@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ChatShell Context</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="wrap">
+    <header><div class="brand">ChatShell <span>Context</span></div><div class="sub">پایش محلی ظرفیت گفتگو</div></header>
+    <section class="gauge">
+      <div class="percent" id="percent">—%</div>
+      <div class="bar"><div id="fill"></div></div>
+      <div class="numbers"><strong id="used">—</strong><span> / </span><span id="limit">27,648</span><small> توکن تخمینی</small></div>
+      <div class="status" id="status">در انتظار داده از ChatGPT…</div>
+    </section>
+    <section class="breakdown">
+      <h2>تفکیک گفتگو</h2>
+      <div><span>ورودی‌ها</span><b id="prompt">—</b></div>
+      <div><span>پاسخ‌ها</span><b id="answer">—</b></div>
+      <div><span>جست‌وجو و ابزارها</span><b id="tools">—</b></div>
+      <div><span>تعداد نوبت‌ها</span><b id="rounds">—</b></div>
+    </section>
+    <section class="settings">
+      <h2>تنظیم ظرفیت</h2>
+      <label for="limitInput">حد ظرفیت مدل (توکن)</label>
+      <input id="limitInput" type="number" min="1000" max="2000000" step="1000" value="27648">
+      <button id="save">ذخیره تنظیم</button>
+    </section>
+    <footer>نسخه آزمایشی 0.1.0 · فقط ChatGPT · بدون ارسال داده به بیرون</footer>
+  </main>
+  <script src="sidepanel.js"></script>
+</body>
+</html>
