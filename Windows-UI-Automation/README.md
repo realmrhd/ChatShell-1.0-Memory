@@ -40,3 +40,8 @@ They may be combined, but success through one mechanism must not be reported as 
 ## Current baseline
 
 The historical work establishes several real connection paths, but not every requested application has been tested. The test matrix is the source of truth for per-application status. The included inspector is a reusable read-only baseline; it must be run and validated on the target Windows machine before its compatibility is marked confirmed.
+
+
+## Universal application workflow
+
+The research-first method applies to all desktop applications, not only Windows UI surfaces. For every task, research and verify application launch/readiness/startup dialogs first; then separately research the requested workflow inside the application; map each step to UI/API/COM/scripting operations and independent verification; execute sequentially and verify after each action. Never guess at startup dialogs with destructive or sensitive consequences. If reliable launch automation is not possible, ask the user to launch the app and leave it ready, then automate the remaining task. See the method document, section 8.
