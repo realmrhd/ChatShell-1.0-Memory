@@ -44,3 +44,18 @@ Do not skip research and jump directly to speculative diagnostics. Do not confus
 Do not change a row to `CONFIRMED` merely because the application process exists, a window title was found, an AutomationId was returned, or a command completed without an exception.
 
 A foreground-activation failure is a real failed test of the activation sequence, but it is not evidence that UI Automation itself is unavailable in the target application.
+
+
+## Universal desktop-application research-first rule (2026-12-25)
+
+This workflow applies to every desktop app, not only Windows UI tasks:
+
+1. Research launch of the exact app/version, startup behavior, initial wait/timeout, readiness signals, and likely startup dialogs.
+2. Launch and verify readiness from live process/window/UI evidence; process existence or a fixed sleep is insufficient.
+3. Handle only recognized startup dialogs whose safe choice is supported by the actual text and research. Do not guess on destructive, privacy, licensing, purchase, reset, overwrite, or data-loss prompts.
+4. If launch or dialog handling is not reliably automatable, ask the user to launch the app and leave it at its ready workspace; automate the remaining task.
+5. Separately research the requested workflow inside that app/version. Map every step to actual menus/tools/controls/document state and select UIA, API/COM, scripting, command-line, or a clearly classified combination.
+6. Execute one step at a time and verify actual application state after each step; stop on mismatch and independently verify the final artifact.
+7. For visual tasks, validate live canvas/document dimensions, DPI, zoom, and panel layout before using coordinates.
+
+This is a method requirement, not evidence that any additional application has been tested. Existing per-app statuses remain unchanged.
