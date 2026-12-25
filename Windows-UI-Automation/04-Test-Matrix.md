@@ -51,3 +51,6 @@ A foreground-activation failure is a real failed test of the activation sequence
 The next Notepad run is a read-only window-identity/foreground diagnostic (see `05-Notepad-Foreground-Diagnostic.ps1`). It records all top-level windows and identifies the owner of the previously observed foreground PID 360. It does not type, invoke UIA patterns, open Save, or write a file. Only a later run may proceed to UIA discovery after a verified foreground HWND/PID match.
 
 | Notepad diagnostic (request 0106) | FAILED before foreground read-back | PowerShell + Win32 diagnostic | FAILED | Launched classic Notepad PID 8916, HWND 0x9020A, title Untitled - Notepad. Script stopped because local $pid collided with automatic read-only $PID. Corrected script renames it to $ownerProcessId; foreground identity still unmeasured. |
+
+
+| Notepad file creation (request 0111) | NOT TESTED (UIA) | PowerShell/.NET filesystem write + read-back verification + launch Notepad with file path | CONFIRMED for file creation/content; UIA remains NOT TESTED | ChatShell request 0111 completed, exit 0. Created `C:\\Users\\SM\\Desktop\\memory.txt`; exact content comparison passed; Notepad launched with PID 10416; reported size 334 bytes. This does not demonstrate foreground activation or UIA typing. |
