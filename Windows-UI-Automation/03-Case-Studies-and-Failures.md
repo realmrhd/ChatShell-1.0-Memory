@@ -152,3 +152,44 @@ User-provided output confirms:
 
 **Correction:** Rename the local variable to `$ownerProcessId` in `Get-WindowRecord`. The corrected script is saved in `05-Notepad-Foreground-Diagnostic.ps1`. Re-run diagnostic only; no typing, UIA invocation, or saving is authorized by this diagnostic.
 
+
+
+## 7. Notepad text file — successful filesystem write and content verification (request 0111)
+
+**Date/time:** 2026-12-25 09:23:32  
+**Request:** 0111  
+**Command ID:** `40e4a186c35c41968ddead4a4abe663b`  
+**Status:** `COMPLETED`, exit code `0`, duration `1.33 seconds`.
+
+After two foreground-activation failures, the workflow was correctly changed: instead of trying to force keyboard input into Notepad, PowerShell wrote the requested text directly to the Desktop file using .NET filesystem APIs, read the file back, compared the saved content with the expected text, and then launched Notepad with that file as its argument.
+
+User-provided ChatShell output:
+
+```text
+SUCCESS
+FILE: C:\Users\SM\Desktop\memory.txt
+CONTENT VERIFIED: TRUE
+NOTEPAD PID: 10416
+FILE SIZE: 334
+REQUEST NUMBER: 0111
+COMMAND ID: 40e4a186c35c41968ddead4a4abe663b
+TIME: 2026-12-25 09:23:32
+STATE: COMPLETED
+EXIT CODE: 0
+DURATION: 1.33 seconds
+```
+
+**Confirmed:**
+- `C:\Users\SM\Desktop\memory.txt` was created.
+- The script read the file back and confirmed its content matched the expected branch list.
+- Notepad was launched with the saved file; the returned process ID was `10416`.
+- The file size reported by the script was 334 bytes.
+
+**Not confirmed:**
+- Notepad becoming the foreground window.
+- Any keyboard typing into Notepad.
+- UI Automation tree discovery or UIA control interaction.
+
+**Classification:** Successful filesystem operation + read-back verification + application launch. This is **not** a successful UIA test and does not resolve the foreground activation failure.
+
+**Key lesson:** Choose the least fragile mechanism that fulfills the user's actual goal. If the task is to create a text file, direct file I/O followed by exact read-back verification is preferable to sending keystrokes through a window whose foreground identity cannot be verified. Preserve the foreground safety gate for tasks that genuinely require UI interaction; never bypass it by sending input to the current foreground window.
