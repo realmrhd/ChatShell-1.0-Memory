@@ -106,10 +106,12 @@ do {
 $procInfo = $null
 try {
     $p = Get-Process -Id $launchedPid -ErrorAction Stop
+    $procPath = $null
+    try { $procPath = $p.Path } catch {}
     $procInfo = [pscustomobject]@{
         PID = $p.Id
         ProcessName = $p.ProcessName
-        Path = try { $p.Path } catch { $null }
+        Path = $procPath
         MainWindowHandle = if ($p.MainWindowHandle -ne [IntPtr]::Zero) { '0x{0:X}' -f $p.MainWindowHandle.ToInt64() } else { '0x0' }
         MainWindowTitle = $p.MainWindowTitle
         HasExited = $p.HasExited
