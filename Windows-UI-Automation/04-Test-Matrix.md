@@ -22,35 +22,25 @@
 | DeepSeek Harness | NOT TESTED | NOT TESTED | NOT TESTED | No verified inspection. |
 | Qwen Code | NOT TESTED | NOT TESTED | NOT TESTED | No verified inspection. |
 | Windows Terminal | NOT TESTED | NOT TESTED | NOT TESTED | General UIA behavior must be tested on the actual installed version. |
-| Notepad (foreground test) | FAILED before UIA tree inspection | Win32 foreground API + SendKeys planned | FAILED | ChatShell request 0105: launched PID 11712; foreground owner PID was 360 after activation attempt. Safety guard stopped before UIA lookup, typing, or save. Cause unknown; see case study 4. |
+| Notepad | PARTIAL | PowerShell/.NET filesystem write + read-back verification + process launch | PARTIAL | File creation is confirmed by request 0111. UIA tree discovery and UIA typing are still NOT TESTED. Requests 0105/0108/0110 failed foreground verification; 0112 title lookup failed; 0113 EnumWindows diagnostic failed in PowerShell collection conversion. See case study 4. |
 | Photoshop CS4 | NOT TESTED (UIA) | COM + ExtendScript | PARTIAL / COM path reported successful | Simple drawing test reported; not evidence of UIA support. |
 | Rhino 9 | NOT TESTED (UIA) | ChatShell bridge + Rhino Python | PARTIAL | Script launch/bridge evidence exists; final geometry from the cited launch not confirmed. |
 | Windows Default Apps | PARTIAL | ChatShell VisualAutomation / UIA | PARTIAL | MP3 entry and current app discovered; switch to KMPlayer not verified. |
 
-## Next test sequence
+## Research-first execution sequence (mandatory)
 
-1. For foreground-sensitive UI work, enumerate and log the target process's top-level windows and validate the exact HWND/PID/title.
-2. Request foreground activation, then independently read back the actual foreground HWND/PID/process/title. Never infer focus from the API return value.
-3. If foreground verification fails, stop before any keyboard or mouse input.
-4. Run `02-PowerShell-UIA-Inspector.ps1` while the target application window is verified foreground.
-5. Save raw output and record Windows/application versions.
-6. Identify the target control using multiple properties and its parent hierarchy.
-7. Check whether a suitable UIA Pattern exists; do not invoke it during discovery.
-8. Only after explicit user authorization, perform one minimal action.
-9. Read back the resulting UI/application state and update this matrix.
+For each new Windows UI automation task, in the same work session:
+
+1. Search the exact user-level workflow for the installed Windows/application version.
+2. Search the relevant Windows UI structure and the UIA/Win32 mechanism needed to identify and operate its controls.
+3. Build an end-to-end mapping from user steps to windows, UIA elements, patterns, and verification.
+4. Write the complete PowerShell script only after both research steps.
+5. Run the workflow and verify the actual result; retain exact logs and error messages.
+
+Do not skip research and jump directly to speculative diagnostics. Do not confuse a successful file API operation with successful UIA interaction.
 
 ## Evidence rule
 
 Do not change a row to `CONFIRMED` merely because the application process exists, a window title was found, an AutomationId was returned, or a command completed without an exception.
 
 A foreground-activation failure is a real failed test of the activation sequence, but it is not evidence that UI Automation itself is unavailable in the target application.
-
-
-### Notepad follow-up diagnostic
-
-The next Notepad run is a read-only window-identity/foreground diagnostic (see `05-Notepad-Foreground-Diagnostic.ps1`). It records all top-level windows and identifies the owner of the previously observed foreground PID 360. It does not type, invoke UIA patterns, open Save, or write a file. Only a later run may proceed to UIA discovery after a verified foreground HWND/PID match.
-
-| Notepad diagnostic (request 0106) | FAILED before foreground read-back | PowerShell + Win32 diagnostic | FAILED | Launched classic Notepad PID 8916, HWND 0x9020A, title Untitled - Notepad. Script stopped because local $pid collided with automatic read-only $PID. Corrected script renames it to $ownerProcessId; foreground identity still unmeasured. |
-
-
-| Notepad file creation (request 0111) | NOT TESTED (UIA) | PowerShell/.NET filesystem write + read-back verification + launch Notepad with file path | CONFIRMED for file creation/content; UIA remains NOT TESTED | ChatShell request 0111 completed, exit 0. Created `C:\Users\SM\Desktop\memory.txt`; exact content comparison passed; Notepad launched with PID 10416; reported size 334 bytes. This does not demonstrate foreground activation or UIA typing. |
