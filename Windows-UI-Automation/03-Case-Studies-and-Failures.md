@@ -129,3 +129,26 @@ The next run is intentionally **diagnostic-only**. It must not type, click, open
 This separates a bad/stale `MainWindowHandle`, a launcher-versus-window PID mismatch, and a foreground activation failure. PID 360 from request 0105 remains unidentified until the diagnostic output identifies it. Do not treat any of these explanations as established in advance.
 
 **Expected outcome of the next run:** a diagnostic report only. UIA inspection, text entry, and saving are deliberately deferred until the exact Notepad foreground HWND/PID is verified. The desired eventual file remains the Desktop file `memory.txt`; the previous attempt did not create it.
+
+
+## 5. Notepad diagnostic request 0106 — PowerShell automatic variable collision
+
+**Date/time:** 2026-12-25 09:17:54  
+**Request:** 0106  
+**Command ID:** `e1703561976f484383f7660186a15d5a`  
+**Status:** `FAILED` — diagnostic script stopped before foreground capture.
+
+User-provided output confirms:
+- Classic executable launched: `C:\Windows\System32\notepad.exe`
+- Launched process: `notepad`, PID `8916`
+- MainWindowHandle: `0x9020A`
+- MainWindowTitle: `Untitled - Notepad`
+- Process had not exited.
+- Failure occurred while capturing the foreground record, at script line 101:
+  `Cannot overwrite variable PID because it is read-only or constant.`
+- PowerShell variable names are case-insensitive. The script's local assignment `$pid = Get-OwnerPid $Handle` collided with the built-in read-only automatic variable `$PID`.
+
+**Root cause:** Confirmed script defect: local variable name collision with PowerShell's automatic `$PID`. This is not evidence of a Windows foreground-lock problem. The diagnostic did not finish, so the identity of the foreground window and PID 360 from request 0105 remain unknown.
+
+**Correction:** Rename the local variable to `$ownerProcessId` in `Get-WindowRecord`. The corrected script is saved in `05-Notepad-Foreground-Diagnostic.ps1`. Re-run diagnostic only; no typing, UIA invocation, or saving is authorized by this diagnostic.
+
