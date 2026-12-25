@@ -103,3 +103,8 @@ Windows ممکن است فعال‌سازی foreground را به دلایل سی
 - PID و HWND با بسته‌شدن یا بازشدن دوباره برنامه تغییر می‌کنند.
 - خروجی موفق یک API یا Bridge، به‌تنهایی موفقیت تغییر بصری/هندسی را ثابت نمی‌کند.
 - درخواست SetForegroundWindow ممکن است به تغییر واقعی foreground منجر نشود؛ فقط read-back مستقل HWND/PID نتیجه را مشخص می‌کند.
+
+
+### Foreground mismatch: diagnostic sequence
+
+When the foreground PID differs from the launched process PID, do not immediately retry SendKeys or UIA. First enumerate top-level windows using `EnumWindows` and collect HWND, owner PID, process name, title, class, visibility, minimized state, and rectangle. Compare every window owned by the target PID with the process object's `MainWindowHandle`. Record foreground identity before and after a foreground request. Attempt activation only against a visible candidate whose owner PID is the intended process, then verify with a fresh `GetForegroundWindow` + `GetWindowThreadProcessId` read. This is diagnostic only: a mismatch means stop, not redirect input to the current foreground window. Do not infer the cause until the data distinguishes stale/zero MainWindowHandle, process-launch indirection, multiple top-level windows, or OS foreground policy.
