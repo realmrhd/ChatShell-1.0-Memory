@@ -44,3 +44,8 @@
 Do not change a row to `CONFIRMED` merely because the application process exists, a window title was found, an AutomationId was returned, or a command completed without an exception.
 
 A foreground-activation failure is a real failed test of the activation sequence, but it is not evidence that UI Automation itself is unavailable in the target application.
+
+
+### Notepad follow-up diagnostic
+
+The next Notepad run is a read-only window-identity/foreground diagnostic (see `05-Notepad-Foreground-Diagnostic.ps1`). It records all top-level windows and identifies the owner of the previously observed foreground PID 360. It does not type, invoke UIA patterns, open Save, or write a file. Only a later run may proceed to UIA discovery after a verified foreground HWND/PID match.
