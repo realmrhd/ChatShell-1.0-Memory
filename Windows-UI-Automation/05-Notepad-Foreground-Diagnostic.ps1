@@ -55,7 +55,7 @@ function Get-ProcessNameSafe([int]$Id) {
     try { (Get-Process -Id $Id -ErrorAction Stop).ProcessName } catch { '<exited-or-inaccessible>' }
 }
 function Get-WindowRecord([IntPtr]$Handle) {
-    $pid = Get-OwnerPid $Handle
+    $ownerProcessId = Get-OwnerPid $Handle
     $rect = New-Object NotepadWindowDiagnosticNative+RECT
     $hasRect = [NotepadWindowDiagnosticNative]::GetWindowRect($Handle, [ref]$rect)
     [pscustomobject]@{
@@ -64,8 +64,8 @@ function Get-WindowRecord([IntPtr]$Handle) {
         IsWindow = [NotepadWindowDiagnosticNative]::IsWindow($Handle)
         Visible = [NotepadWindowDiagnosticNative]::IsWindowVisible($Handle)
         Minimized = [NotepadWindowDiagnosticNative]::IsIconic($Handle)
-        OwnerPID = $pid
-        ProcessName = Get-ProcessNameSafe $pid
+        OwnerPID = $ownerProcessId
+        ProcessName = Get-ProcessNameSafe $ownerProcessId
         Title = Get-WindowTextSafe $Handle
         ClassName = Get-ClassSafe $Handle
         Rect = if ($hasRect) { '{0},{1},{2},{3}' -f $rect.Left,$rect.Top,$rect.Right,$rect.Bottom } else { $null }
