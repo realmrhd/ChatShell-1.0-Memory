@@ -64,31 +64,69 @@ SystemSettings_DefaultApps_FileExtensionList_.mp3_Button
 
 **Do not report this as a successful default-app change.** The next valid test must read the current association before and after the operation and confirm the selected application in the actual Settings UI or through a reliable Windows association query. Any change requires explicit user authorization.
 
-## 4. Notepad — foreground activation and UIA test (2026-12-25)
+## 4. Notepad — initial foreground activation failures (2026-12-25)
 
-**Target:** New Notepad window; intended action was to enter the verified branch names of `realmrhd/ChatShell-1.0-Memory` and save `%USERPROFILE%\Desktop\memory.txt`.  
-**Mechanism:** ChatShell request 0105, PowerShell 5.1, Win32 foreground APIs, UI Automation, and SendKeys.  
-**Status:** `FAILED` at foreground verification. No text entry or save was attempted.
+**Target:** Windows 10 Notepad; create `%USERPROFILE%\Desktop\memory.txt` containing the verified GitHub branch list.  
+**Mechanism:** ChatShell + PowerShell 5.1 + Win32 foreground APIs + planned UIA/SendKeys.  
+**Status:** Initial UI input attempt stopped safely; later file creation succeeded through filesystem I/O, but UIA typing remains untested.
 
-Exact execution evidence supplied by the user:
+### Request 0105
 
-- Request number: `0105`
-- Command ID: `15ff5c3c6b264fe7b19ed93d739b52d8`
-- Time: `2026-12-25 09:05:49`
-- State: `FAILED`
-- Exit code: `1`
-- Duration: `7.04 seconds`
-- Error: `STOP: Foreground verification failed. Expected PID=11712, actual PID=360`
-- Error location: temporary ChatShell script, line 91.
-- The script had started Notepad and obtained a nonzero MainWindowHandle. It then called ShowWindowAsync and SetForegroundWindow, but the subsequent GetForegroundWindow/GetWindowThreadProcessId check did not identify the Notepad PID as foreground.
+- Launched Notepad PID 11712.
+- Foreground owner PID was 360 after activation attempt.
+- The safety guard stopped before UIA lookup, typing, or saving.
+- Exact error: `STOP: Foreground verification failed. Expected PID=11712, actual PID=360`.
+- Cause of activation mismatch was not established.
 
-**What is proven:** The safety guard detected that the foreground window's PID did not equal the launched Notepad process PID and stopped before the UIA control lookup, typing, or saving stages.
+### Request 0106 — PowerShell automatic variable collision
 
-**What is not proven:** The identity of PID 360, why Windows did not grant/retain foreground activation, whether the returned Notepad HWND was the intended top-level window, and whether Notepad exposed an Edit control. Do not assign a root cause from this one result.
+- Launched classic Notepad PID 8916, HWND `0x9020A`, title `Untitled - Notepad`.
+- Diagnostic stopped because local `$pid` collided with PowerShell's automatic read-only `$PID` variable. PowerShell variable names are case-insensitive.
+- Exact error: `Cannot overwrite variable PID because it is read-only or constant.`
+- Correction: use a distinct name such as `$ownerProcessId`.
+- This was a script defect, not evidence of a Windows foreground-lock problem.
 
-**Data safety:** The script was designed to refuse overwriting an existing `memory.txt`. Since execution stopped before save, file creation and content are not confirmed. No claim of a saved file should be made.
+### Request 0108 — foreground and window enumeration
 
-**Next diagnostic test:** Before any typing, log the launched process name/PID, MainWindowHandle, window title, IsWindow/IsWindowVisible status, and foreground HWND/PID/process name/title both before and after activation. Enumerate top-level windows for the Notepad PID and compare their HWNDs. If foreground activation still fails, stop; do not send keystrokes to whichever window happens to be foreground. Only continue after the exact Notepad HWND and PID are verified as foreground. Consider Windows foreground-lock restrictions as a hypothesis, not a confirmed cause.
+User-provided output:
+- Notepad PID 12324; window HWND `0x1206B2`; title `Untitled - Notepad`; class `Notepad`; visible and not minimized.
+- Foreground HWND `0x2038E`; owner PID 360; process `chrome`; title was the active ChatGPT Chrome tab.
+- `SetForegroundWindow` returned `False`.
+- Foreground remained Chrome; `FOREGROUND_MATCH=False`; script stopped without UI action.
+- This confirms the observed mismatch at that run, not the underlying cause.
+
+### Request 0109 and 0110
+
+- Request 0109 relied on stale PID 12324; PowerShell reported that the process no longer existed.
+- Request 0110 launched Notepad PID 4896, but foreground remained PID 360; guard stopped before input.
+- No keystrokes were sent after mismatch.
+
+### Request 0111 — successful file creation, not UIA
+
+- Request 0111 completed with exit code 0.
+- Created `C:\Users\SM\Desktop\memory.txt`.
+- Read-back content comparison passed; file size reported 334 bytes.
+- Notepad was launched with PID 10416.
+- This is confirmed filesystem write + read-back verification + application launch. It does **not** prove foreground activation, UIA discovery, or UIA typing.
+
+### Request 0112 — title-based window discovery failed
+
+- Script searched Notepad processes for a MainWindowTitle containing `memory.txt`.
+- It found no match and stopped before UIA inspection.
+- Exact error: `STOP: No Notepad window with memory.txt in its title was found.`
+- No typing, clicking, or file modification occurred.
+- Interpretation: the title/MainWindowTitle discovery assumption was too narrow; this does not prove that Notepad was absent or that UIA was unavailable. Possible causes (not yet distinguished) include a different title, tabbed Notepad behavior, a different process/window association, or stale process metadata.
+
+### Request 0113 — EnumWindows diagnostic script failed
+
+User supplied a result whose heading said `NOTEPAD UI AUTOMATION 0114` and printed `LAUNCHED PID: 10140`, while the ChatShell envelope identified request `0113`, command ID `a13d7f1ad9c047ff82e12ae09f4e604c`, time `2026-12-25 09:28:38`, state `FAILED`, exit code `1`, duration `0.91 seconds`.
+
+- The diagnostic failed at temporary script line 121 on `return @($List)`.
+- Exact error: `Argument types do not match`.
+- The intended diagnostic was read-only top-level window enumeration using Win32 `EnumWindows`.
+- The output proves that a Notepad launch PID 10140 was printed before the failure; it does not prove the enumeration completed or that the target window was identified.
+- Likely code area to inspect next: conversion/return of a generic .NET collection through PowerShell array syntax. Do not label the error as a Windows UIA or Win32 failure; it occurred in PowerShell collection handling.
+- Corrective implementation should avoid returning a generic List through `@($List)`; enumerate items explicitly (for example, `foreach ($item in $List) { $item }`) or use a PowerShell-native array/list with a verified conversion. Then rerun discovery and inspect the complete output before any UI action.
 
 ## 5. UIA inspection principles learned
 
@@ -100,10 +138,21 @@ Exact execution evidence supplied by the user:
 - A successful call to `SetForegroundWindow` is not sufficient proof that focus changed. Read back the actual foreground HWND and owning PID, and stop on mismatch.
 - Never use SendKeys after a foreground mismatch; doing so could type into an unrelated application.
 
-## 6. Error reporting format
+## 6. Required research-first workflow for future tasks
+
+The user explicitly corrected the working method: do not jump straight to another diagnostic script or guess at UI structure. Complete research and implementation planning in one coherent session, in this order:
+
+1. Search how to perform the requested task in the exact Windows version and target application (for Notepad: launch, enter text, save to Desktop).
+2. Search where the relevant controls and windows exist in the Windows UI and how they are exposed/identified (Win32 window discovery, UIA tree, control types, AutomationIds where documented, and supported Patterns).
+3. Reconcile both research tracks into one end-to-end plan: actual user workflow, target windows/controls, interaction method, safety gates, and independent verification.
+4. Only then write the complete PowerShell/ChatShell script. Avoid a chain of isolated speculative probes when the research can establish the intended route.
+5. Execute and assess the complete workflow in the same session, preserving exact outputs and distinguishing confirmed facts from assumptions.
+
+Research must be performed before code is written. If external documentation or search is needed, do it in the current session; do not silently substitute recollection for research. The final script should implement the researched workflow rather than merely print another inventory unless discovery itself is the requested deliverable.
+
+## 7. Error reporting format
 
 For every new failure, preserve:
-
 1. Exact command or script version.
 2. Exact error text and line number.
 3. Active window title, HWND, Process name and PID.
@@ -113,83 +162,3 @@ For every new failure, preserve:
 7. A minimal next test that distinguishes likely causes.
 
 Never convert an unverified hypothesis into a root cause.
-
-
-### Follow-up diagnostic plan (after request 0105)
-
-The next run is intentionally **diagnostic-only**. It must not type, click, open a Save dialog, or create/overwrite `memory.txt`. It should:
-
-1. Start a known classic Notepad executable and record the returned Process object (PID, process name, path, MainWindowHandle, MainWindowTitle).
-2. Enumerate all top-level windows with `EnumWindows`; for each record HWND, owner PID, process name, title, class name, visibility, minimized state, and window rectangle.
-3. List all top-level windows owned by the launched PID and compare them with `MainWindowHandle`.
-4. Capture foreground HWND/PID/process/title before activation.
-5. Request restore/foreground for a candidate only when it is a visible top-level window owned by the launched PID; then independently capture foreground HWND/PID/process/title again.
-6. Report exact match/mismatch. On mismatch, stop with no keyboard/mouse/UIA action.
-
-This separates a bad/stale `MainWindowHandle`, a launcher-versus-window PID mismatch, and a foreground activation failure. PID 360 from request 0105 remains unidentified until the diagnostic output identifies it. Do not treat any of these explanations as established in advance.
-
-**Expected outcome of the next run:** a diagnostic report only. UIA inspection, text entry, and saving are deliberately deferred until the exact Notepad foreground HWND/PID is verified. The desired eventual file remains the Desktop file `memory.txt`; the previous attempt did not create it.
-
-
-## 5. Notepad diagnostic request 0106 — PowerShell automatic variable collision
-
-**Date/time:** 2026-12-25 09:17:54  
-**Request:** 0106  
-**Command ID:** `e1703561976f484383f7660186a15d5a`  
-**Status:** `FAILED` — diagnostic script stopped before foreground capture.
-
-User-provided output confirms:
-- Classic executable launched: `C:\Windows\System32\notepad.exe`
-- Launched process: `notepad`, PID `8916`
-- MainWindowHandle: `0x9020A`
-- MainWindowTitle: `Untitled - Notepad`
-- Process had not exited.
-- Failure occurred while capturing the foreground record, at script line 101:
-  `Cannot overwrite variable PID because it is read-only or constant.`
-- PowerShell variable names are case-insensitive. The script's local assignment `$pid = Get-OwnerPid $Handle` collided with the built-in read-only automatic variable `$PID`.
-
-**Root cause:** Confirmed script defect: local variable name collision with PowerShell's automatic `$PID`. This is not evidence of a Windows foreground-lock problem. The diagnostic did not finish, so the identity of the foreground window and PID 360 from request 0105 remain unknown.
-
-**Correction:** Rename the local variable to `$ownerProcessId` in `Get-WindowRecord`. The corrected script is saved in `05-Notepad-Foreground-Diagnostic.ps1`. Re-run diagnostic only; no typing, UIA invocation, or saving is authorized by this diagnostic.
-
-
-
-## 7. Notepad text file — successful filesystem write and content verification (request 0111)
-
-**Date/time:** 2026-12-25 09:23:32  
-**Request:** 0111  
-**Command ID:** `40e4a186c35c41968ddead4a4abe663b`  
-**Status:** `COMPLETED`, exit code `0`, duration `1.33 seconds`.
-
-After two foreground-activation failures, the workflow was correctly changed: instead of trying to force keyboard input into Notepad, PowerShell wrote the requested text directly to the Desktop file using .NET filesystem APIs, read the file back, compared the saved content with the expected text, and then launched Notepad with that file as its argument.
-
-User-provided ChatShell output:
-
-```text
-SUCCESS
-FILE: C:\Users\SM\Desktop\memory.txt
-CONTENT VERIFIED: TRUE
-NOTEPAD PID: 10416
-FILE SIZE: 334
-REQUEST NUMBER: 0111
-COMMAND ID: 40e4a186c35c41968ddead4a4abe663b
-TIME: 2026-12-25 09:23:32
-STATE: COMPLETED
-EXIT CODE: 0
-DURATION: 1.33 seconds
-```
-
-**Confirmed:**
-- `C:\Users\SM\Desktop\memory.txt` was created.
-- The script read the file back and confirmed its content matched the expected branch list.
-- Notepad was launched with the saved file; the returned process ID was `10416`.
-- The file size reported by the script was 334 bytes.
-
-**Not confirmed:**
-- Notepad becoming the foreground window.
-- Any keyboard typing into Notepad.
-- UI Automation tree discovery or UIA control interaction.
-
-**Classification:** Successful filesystem operation + read-back verification + application launch. This is **not** a successful UIA test and does not resolve the foreground activation failure.
-
-**Key lesson:** Choose the least fragile mechanism that fulfills the user's actual goal. If the task is to create a text file, direct file I/O followed by exact read-back verification is preferable to sending keystrokes through a window whose foreground identity cannot be verified. Preserve the foreground safety gate for tasks that genuinely require UI interaction; never bypass it by sending input to the current foreground window.
