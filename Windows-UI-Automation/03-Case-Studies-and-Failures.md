@@ -1,0 +1,87 @@
+# Case Studies, Errors, and Lessons Learned
+
+This document preserves the historical results available in project conversation records. It deliberately distinguishes UI Automation from COM and application scripting.
+
+## 1. Photoshop CS4 — COM automation
+
+**Application:** Adobe Photoshop CS4, version 11.0.0  
+**Mechanism:** PowerShell + COM + ExtendScript (`DoJavaScript`)  
+**Status:** Connection and a simple drawing operation were reported as successful in prior work.
+
+Connection pattern used:
+
+```powershell
+$photoshop = [Runtime.InteropServices.Marshal]::GetActiveObject("Photoshop.Application")
+```
+
+JavaScript/ExtendScript was then sent through the Photoshop COM object's `DoJavaScript` method. A simple black square was drawn as a functional test. The result was checked against the actual document/layer state rather than treating a returned string alone as proof.
+
+**Important classification:** This is COM automation, not Windows UI Automation. It proves an application-specific automation path, not that Photoshop controls were exposed through UIA.
+
+**Known implementation context:** PowerShell 5.1, Photoshop CS4. For JSX tests, include explicit SUCCESS/ERROR reporting and verify the actual document and layer state.
+
+## 2. Rhino 9 — ChatShell bridge and Python script
+
+**Application:** Rhinoceros 9 Commercial  
+**Mechanism:** ChatShell PowerShell Bridge + Rhino command/script execution  
+**Status:** Bridge communication and at least one script-launch attempt were reported. Final geometry success was not established by that launch record.
+
+Historical details:
+
+- Bridge endpoint: `127.0.0.1:8765`
+- Authentication header: `X-ChatShell-Token`
+- Rhino window title observed: `moon_full - Rhinoceros 9 Commercial`
+- A later Rhino process ID observed: `8476`
+- Script launch target: `F:\Moon-Project\Moon_Pendant_Convex_V2.0.py`
+- Wrapper/log: `Run_Moon_Pendant_Through_ChatShell.ps1`
+- Launch log: `ChatShell_Rhino_Launch_20261221_031205.txt`
+
+The command route involved Rhino's `-RunPythonScript` mechanism. One earlier mistake was entering a Rhino command into ChatShell in a way that caused PowerShell to interpret it as a PowerShell command; the resulting “not recognized” error was a command-context mismatch, not proof that Rhino lacked the feature.
+
+Subsequent Python script attempts had syntax/indentation errors, including:
+- `SyntaxError: '[' was never closed` around line 711.
+- `unindent does not match any outer indentation level`.
+
+**Important classification:** A bridge request or script launch is not proof that the intended geometry was created. Verify Rhino command history, script output, object count, object names, and geometry/audit results.
+
+## 3. Windows Default Apps — UI Automation
+
+**Target:** Windows Settings > Apps > Default apps; MP3 extension association.  
+**Mechanism:** ChatShell VisualAutomation / PowerShell UI Automation.  
+**Status:** Navigation and target discovery were reported; changing the default application was NOT confirmed.
+
+Historical evidence:
+- Settings host process observed as `ApplicationFrameHost`.
+- Default Apps controls were identified.
+- An AutomationId resembling the following was observed for the MP3 entry:
+
+```text
+SystemSettings_DefaultApps_FileExtensionList_.mp3_Button
+```
+
+- Windows Media Player was observed as the current application.
+- Attempts to open the chooser and switch to KMPlayer did not produce a verified final association.
+
+**Do not report this as a successful default-app change.** The next valid test must read the current association before and after the operation and confirm the selected application in the actual Settings UI or through a reliable Windows association query. Any change requires explicit user authorization.
+
+## 4. UIA inspection principles learned
+
+- A matching AutomationId is not enough; validate parent window, process, Name, ControlType, Enabled, and Offscreen.
+- A UIA element can exist in the tree but still be unavailable or unusable.
+- Offscreen or inaccessible elements must not count as controlled successfully.
+- Dynamic UI can replace elements between discovery and action; reacquire the element immediately before an action.
+- A successful command/API response is not proof of the desired state. Read back the state.
+
+## 5. Error reporting format
+
+For every new failure, preserve:
+
+1. Exact command or script version.
+2. Exact error text and line number.
+3. Active window title, HWND, Process name and PID.
+4. Target element properties and supported Pattern availability.
+5. Whether the element was enabled and offscreen.
+6. What was attempted and what actually changed.
+7. A minimal next test that distinguishes likely causes.
+
+Never convert an unverified hypothesis into a root cause.
