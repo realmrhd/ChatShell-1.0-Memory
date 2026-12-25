@@ -162,3 +162,23 @@ For every new failure, preserve:
 7. A minimal next test that distinguishes likely causes.
 
 Never convert an unverified hypothesis into a root cause.
+
+
+## 7. Generalized application workflow rule (user requirement, 2026-12-25)
+
+The research-first method is not limited to Windows or Notepad. It applies to every desktop application and every requested task within that application. Example: “Launch Photoshop and draw a simple house.”
+
+Required sequence:
+
+1. Research how to launch the exact target application/version, including executable/shortcut options, startup behavior, expected readiness signals, and a sensible initial wait/timeout. Do not treat a guessed fixed sleep or process existence as proof of readiness; poll real process/window/UI state.
+2. Research likely startup screens and dialogs (splash, first-run, sign-in, license, recovery, update, crash recovery, permissions). Determine safe choices from the actual dialog text and context. Never guess on destructive, privacy-sensitive, purchase, licensing, reset, overwrite, or data-loss choices.
+3. Launch and verify readiness. Handle only recognized, researched, safe dialogs. If launch or startup-dialog handling cannot be automated reliably, ask the user to launch the app and leave it at its ready/main workspace; then continue automating the task itself. This is an acceptable fallback, not a reason to abandon the task.
+4. Separately research how to perform the requested task inside that application and version. Launch research does not replace task-workflow research.
+5. Map the task to exact menus, tools, panels, controls, document/canvas state, parameters, ordering, save/export behavior, and independent verification.
+6. Select the appropriate mechanism per step: UIA/Win32, application API/COM, scripting/plugin API, command line, or a clearly identified combination. Do not call COM/API/scripting success “UIA success.”
+7. Execute sequentially. After each meaningful action, read back the actual application/document/layer/object/file state. Stop if a step does not match its expected result; do not continue on an unknown state.
+8. Verify the final artifact independently and report CONFIRMED, PARTIAL, FAILED, or NOT TESTED accurately.
+
+For visual tasks, derive geometry and coordinates from the live document/canvas, window size, DPI, zoom, and panel layout. Do not rely on fixed screen coordinates without validation.
+
+The user explicitly authorizes asking them to launch the application first when startup is not safely/reliably automatable; the assistant must then provide the complete researched automation for the remaining work rather than asking the user to perform the whole task manually.
