@@ -64,15 +64,43 @@ SystemSettings_DefaultApps_FileExtensionList_.mp3_Button
 
 **Do not report this as a successful default-app change.** The next valid test must read the current association before and after the operation and confirm the selected application in the actual Settings UI or through a reliable Windows association query. Any change requires explicit user authorization.
 
-## 4. UIA inspection principles learned
+## 4. Notepad — foreground activation and UIA test (2026-12-25)
+
+**Target:** New Notepad window; intended action was to enter the verified branch names of `realmrhd/ChatShell-1.0-Memory` and save `%USERPROFILE%\Desktop\memory.txt`.  
+**Mechanism:** ChatShell request 0105, PowerShell 5.1, Win32 foreground APIs, UI Automation, and SendKeys.  
+**Status:** `FAILED` at foreground verification. No text entry or save was attempted.
+
+Exact execution evidence supplied by the user:
+
+- Request number: `0105`
+- Command ID: `15ff5c3c6b264fe7b19ed93d739b52d8`
+- Time: `2026-12-25 09:05:49`
+- State: `FAILED`
+- Exit code: `1`
+- Duration: `7.04 seconds`
+- Error: `STOP: Foreground verification failed. Expected PID=11712, actual PID=360`
+- Error location: temporary ChatShell script, line 91.
+- The script had started Notepad and obtained a nonzero MainWindowHandle. It then called ShowWindowAsync and SetForegroundWindow, but the subsequent GetForegroundWindow/GetWindowThreadProcessId check did not identify the Notepad PID as foreground.
+
+**What is proven:** The safety guard detected that the foreground window's PID did not equal the launched Notepad process PID and stopped before the UIA control lookup, typing, or saving stages.
+
+**What is not proven:** The identity of PID 360, why Windows did not grant/retain foreground activation, whether the returned Notepad HWND was the intended top-level window, and whether Notepad exposed an Edit control. Do not assign a root cause from this one result.
+
+**Data safety:** The script was designed to refuse overwriting an existing `memory.txt`. Since execution stopped before save, file creation and content are not confirmed. No claim of a saved file should be made.
+
+**Next diagnostic test:** Before any typing, log the launched process name/PID, MainWindowHandle, window title, IsWindow/IsWindowVisible status, and foreground HWND/PID/process name/title both before and after activation. Enumerate top-level windows for the Notepad PID and compare their HWNDs. If foreground activation still fails, stop; do not send keystrokes to whichever window happens to be foreground. Only continue after the exact Notepad HWND and PID are verified as foreground. Consider Windows foreground-lock restrictions as a hypothesis, not a confirmed cause.
+
+## 5. UIA inspection principles learned
 
 - A matching AutomationId is not enough; validate parent window, process, Name, ControlType, Enabled, and Offscreen.
 - A UIA element can exist in the tree but still be unavailable or unusable.
 - Offscreen or inaccessible elements must not count as controlled successfully.
 - Dynamic UI can replace elements between discovery and action; reacquire the element immediately before an action.
 - A successful command/API response is not proof of the desired state. Read back the state.
+- A successful call to `SetForegroundWindow` is not sufficient proof that focus changed. Read back the actual foreground HWND and owning PID, and stop on mismatch.
+- Never use SendKeys after a foreground mismatch; doing so could type into an unrelated application.
 
-## 5. Error reporting format
+## 6. Error reporting format
 
 For every new failure, preserve:
 
