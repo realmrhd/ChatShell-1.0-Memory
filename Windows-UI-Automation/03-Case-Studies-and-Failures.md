@@ -113,3 +113,19 @@ For every new failure, preserve:
 7. A minimal next test that distinguishes likely causes.
 
 Never convert an unverified hypothesis into a root cause.
+
+
+### Follow-up diagnostic plan (after request 0105)
+
+The next run is intentionally **diagnostic-only**. It must not type, click, open a Save dialog, or create/overwrite `memory.txt`. It should:
+
+1. Start a known classic Notepad executable and record the returned Process object (PID, process name, path, MainWindowHandle, MainWindowTitle).
+2. Enumerate all top-level windows with `EnumWindows`; for each record HWND, owner PID, process name, title, class name, visibility, minimized state, and window rectangle.
+3. List all top-level windows owned by the launched PID and compare them with `MainWindowHandle`.
+4. Capture foreground HWND/PID/process/title before activation.
+5. Request restore/foreground for a candidate only when it is a visible top-level window owned by the launched PID; then independently capture foreground HWND/PID/process/title again.
+6. Report exact match/mismatch. On mismatch, stop with no keyboard/mouse/UIA action.
+
+This separates a bad/stale `MainWindowHandle`, a launcher-versus-window PID mismatch, and a foreground activation failure. PID 360 from request 0105 remains unidentified until the diagnostic output identifies it. Do not treat any of these explanations as established in advance.
+
+**Expected outcome of the next run:** a diagnostic report only. UIA inspection, text entry, and saving are deliberately deferred until the exact Notepad foreground HWND/PID is verified. The desired eventual file remains the Desktop file `memory.txt`; the previous attempt did not create it.
