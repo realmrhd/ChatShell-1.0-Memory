@@ -6,7 +6,7 @@
 
 ## اسناد این پوشه
 
-- `REQUEST-HISTORY.md` — خطاها، درخواست‌ها، یافته‌های API، وضعیت‌های تأییدشده و موارد نامشخص.\n- `CHATGPT-UIVISION-INSTRUCTIONS.md` — دستورالعمل آماده برای ساخت ماکروهای JavaScript کامل Ui.Vision، انتخاب Scope، OCR و Verification.
+- `REQUEST-HISTORY.md` — خطاها، درخواست‌ها، یافته‌های API، وضعیت‌های تأییدشده و موارد نامشخص.\n- `CHATGPT-UIVISION-INSTRUCTIONS.md` — دستورالعمل آماده برای ساخت ماکروهای JavaScript کامل Ui.Vision، انتخاب Scope، OCR و Verification.\n- `EXECUTION-ARCHITECTURE-AND-EXTENSION-FEEDBACK.md` — قرارداد تشخیص Runner، قواعد PowerShell/Ui.Vision، بازگرداندن Exit Code/stdout/stderr، Verification و تأیید عملیات تخریب‌گر.
 - `LESSONS-LEARNED.md` — درس‌های پایدار، قواعد تشخیص خطا و استانداردهای جلوگیری از تکرار.
 - `UiVisionMcpHost.js` — نسخه پشتیبان متنی از Host که در `tools/UiVisionMcpHost.js` قرار دارد.
 - کد اصلی و مرجع اجرا همچنان `tools/UiVisionMcpHost.js` است؛ این کپی برای نگهداری تاریخچه و بازیابی است.
