@@ -1679,164 +1679,133 @@ function csSmartTransfer(panel) {
     }
 
     function cs10AddStyles() {
-        if (document.getElementById("cs10-memory-style")) return;
+        const oldStyle = document.getElementById("cs10-memory-style");
+        if (oldStyle) oldStyle.remove();
+
+        if (document.getElementById("cs10-uivision-style")) return;
 
         const style = document.createElement("style");
-        style.id = "cs10-memory-style";
+        style.id = "cs10-uivision-style";
         style.textContent = `
-            #cs10-memory-launcher {
-                position: fixed; right: 18px; bottom: 20px; z-index: 999999;
-                border: 1px solid rgba(255,255,255,.25);
-                border-radius: 16px; padding: 11px 15px;
-                color: white; background: rgba(30,75,95,.88);
-                
-                 cursor: move;
+            #cs10-uivision-launcher {
+                position: fixed;
+                right: 18px;
+                bottom: 20px;
+                z-index: 999999;
+                border: 1px solid #777;
+                border-radius: 6px;
+                padding: 9px 15px;
+                color: white;
+                background: #303943;
+                cursor: pointer;
                 font: 13px Tahoma,Arial,sans-serif;
             }
-            #cs10-memory-panel {
-                position: fixed; right: 18px; bottom: 70px; z-index: 999999;
-                width: min(390px, calc(100vw - 36px)); max-height: 65vh;
-                overflow: auto; display: none; direction: rtl;
-                color: var(--text-primary,#eee);
-                background: rgba(35,38,43,.96);
-                border: 1px solid rgba(255,255,255,.2);
-                border-radius: 14px; padding: 13px;
-                
-                
-                font: 13px/1.8 Tahoma,Arial,sans-serif;
+
+            #cs10-uivision-menu {
+                position: fixed;
+                right: 18px;
+                bottom: 65px;
+                z-index: 999999;
+                min-width: 210px;
+                padding: 10px;
+                direction: rtl;
+                background: #292e35;
+                border: 1px solid #666;
+                border-radius: 6px;
+                color: white;
+                font: 13px Tahoma,Arial,sans-serif;
             }
-            #cs10-memory-panel button {
-                border: 1px solid rgba(255,255,255,.2);
-                border-radius: 7px; padding: 7px 10px; margin: 3px;
-                color: white; background: #315b91; cursor: pointer;
-                font: 12px Tahoma,Arial,sans-serif;
+
+            #cs10-uivision-menu button {
+                width: 100%;
+                padding: 10px;
+                border: 1px solid #777;
+                border-radius: 5px;
+                color: white;
+                background: #394957;
+                cursor: pointer;
+                font: 13px Tahoma,Arial,sans-serif;
             }
-            #cs10-memory-panel .cs10-item {
-                display: flex; gap: 8px; align-items: flex-start;
-                padding: 7px 2px; border-bottom: 1px solid rgba(255,255,255,.1);
+
+            #cs10-uivision-status {
+                margin-top: 9px;
+                font-size: 11px;
+                line-height: 1.7;
                 overflow-wrap: anywhere;
             }
-            #cs10-memory-panel .cs10-muted { opacity: .7; font-size: 11px; }
-            #cs10-memory-panel input { margin-top: 6px; }
         `;
         document.head.appendChild(style);
     }
 
-        function cs10CreatePanel() {
-        if (document.getElementById("cs10-memory-launcher")) return;
+    function cs10CreatePanel() {
+        if (!document.body) return;
+
+        const oldLauncher = document.getElementById("cs10-memory-launcher");
+        const oldPanel = document.getElementById("cs10-memory-panel");
+
+        if (oldLauncher) oldLauncher.remove();
+        if (oldPanel) oldPanel.remove();
+
+        if (document.getElementById("cs10-uivision-launcher")) return;
 
         cs10AddStyles();
 
         const launcher = document.createElement("button");
-        launcher.id = "cs10-memory-launcher";
+        launcher.id = "cs10-uivision-launcher";
         launcher.type = "button";
-        launcher.textContent = "\u062d\u0627\u0641\u0638\u0647 \u0648 \u06af\u0641\u062a\u06af\u0648\u0647\u0627";
+        launcher.textContent = "Ui.Vision";
 
-        const panel = document.createElement("section");
-        panel.id = "cs10-memory-panel";
-        panel.style.display = "none";
-        panel.style.direction = "rtl";
-        panel.style.fontFamily = "Tahoma,Arial,sans-serif";
-        panel.style.padding = "14px";
-        panel.style.minWidth = "250px";
+        const menu = document.createElement("section");
+        menu.id = "cs10-uivision-menu";
+        menu.style.display = "none";
 
-        const heading = document.createElement("strong");
-        heading.textContent = "\u0645\u062f\u06cc\u0631\u06cc\u062a \u062d\u0627\u0641\u0638\u0647 ChatShell";
-        heading.style.display = "block";
-        heading.style.marginBottom = "12px";
+        const action = document.createElement("button");
+        action.type = "button";
+        action.textContent = "اجرای پل Ui.Vision";
 
         const status = document.createElement("div");
-        status.id = "cs10-memory-status";
-        status.textContent = "\u0622\u0645\u0627\u062f\u0647";
-        status.style.marginBottom = "12px";
-        status.style.fontSize = "12px";
+        status.id = "cs10-uivision-status";
+        status.textContent = "آماده";
 
-        const actions = document.createElement("div");
-        actions.style.display = "flex";
-        actions.style.flexDirection = "column";
-        actions.style.gap = "8px";
+        action.addEventListener("click", async () => {
+            action.disabled = true;
+            status.textContent = "در حال بررسی و راه‌اندازی پل...";
 
-        function makeMemoryButton(label, color, action) {
-            const button = document.createElement("button");
-            button.type = "button";
-            button.textContent = label;
-            button.style.cssText =
-                "width:100%;border:0;border-radius:8px;padding:10px;" +
-                "color:white;background:" + color +
-                ";font:13px Tahoma,Arial,sans-serif;cursor:pointer;";
-            button.addEventListener("click", action);
-            return button;
-        }
+            try {
+                const result = await api("/uivision/start", "POST", {});
 
-        actions.append(
-            makeMemoryButton(
-                "\u0627\u0633\u062a\u062e\u0631\u0627\u062c \u067e\u0631\u0648\u0698\u0647",
-                "#67539a",
-                cs10ExtractProjectRequest
-            ),
-            makeMemoryButton(
-                "\u0627\u0641\u0632\u0648\u062f\u0646 \u0628\u0647 \u062d\u0627\u0641\u0638\u0647",
-                "#287a55",
-                cs10AddCurrentConversation
-            ),
-            makeMemoryButton(
-                "\u062e\u0648\u0627\u0646\u062f\u0646 \u062d\u0627\u0641\u0638\u0647",
-                "#286b9b",
-                cs10ReadAndSendMemory
-            ),
-            makeMemoryButton(
-                "\u067e\u0634\u062a\u06cc\u0628\u0627\u0646\u200c\u06af\u06cc\u0631\u06cc",
-                "#496b75",
-                cs10CreateMemoryBackup
-            ),
-            makeMemoryButton(
-                "\u0628\u0627\u0632\u06cc\u0627\u0628\u06cc \u067e\u0634\u062a\u06cc\u0628\u0627\u0646",
-                "#80612c",
-                cs10RestoreMemoryBackup
-            ),
-            makeMemoryButton(
-                "\u067e\u0627\u06a9\u200c\u06a9\u0631\u062f\u0646 \u062d\u0627\u0641\u0638\u0647",
-                "#873333",
-                cs10ClearProjectMemory
-            ),
-            makeMemoryButton(
-                "\u0628\u0633\u062a\u0646",
-                "#555",
-                () => { panel.style.display = "none"; }
-            )
-        );
+                if (!result || result.ready !== true) {
+                    throw new Error(
+                        result && result.error
+                            ? result.error
+                            : "پاسخ معتبر از ChatShell دریافت نشد."
+                    );
+                }
 
-        panel.append(heading, status, actions);
+                if (result.alreadyRunning) {
+                    status.textContent =
+                        "پل از قبل فعال است. PID: " +
+                        (result.pid || "فعال");
+                } else {
+                    status.textContent =
+                        "پل Ui.Vision اجرا شد. PID: " + result.pid;
+                }
+            } catch (error) {
+                status.textContent = "خطا: " + error.message;
+            } finally {
+                action.disabled = false;
+            }
+        });
+
+        menu.append(action, status);
 
         launcher.addEventListener("click", () => {
-            panel.style.display = panel.style.display === "block" ? "none" : "block";
+            menu.style.display =
+                menu.style.display === "block" ? "none" : "block";
         });
 
-        let dragging = false;
-        let offsetX = 0;
-        let offsetY = 0;
-
-        launcher.addEventListener("pointerdown", event => {
-            dragging = true;
-            offsetX = event.clientX - launcher.getBoundingClientRect().left;
-            offsetY = event.clientY - launcher.getBoundingClientRect().top;
-            launcher.setPointerCapture(event.pointerId);
-        });
-
-        launcher.addEventListener("pointermove", event => {
-            if (!dragging) return;
-            launcher.style.left = (event.clientX - offsetX) + "px";
-            launcher.style.top = (event.clientY - offsetY) + "px";
-            launcher.style.right = "auto";
-            launcher.style.bottom = "auto";
-        });
-
-        launcher.addEventListener("pointerup", () => { dragging = false; });
-        launcher.addEventListener("pointercancel", () => { dragging = false; });
-
-        document.body.append(launcher, panel);
+        document.body.append(launcher, menu);
     }
-
     function cs10SetMemoryStatus(message) {
         const status = document.getElementById("cs10-memory-status");
         if (status) status.textContent = message;
@@ -1864,60 +1833,39 @@ function csSmartTransfer(panel) {
     }
 
     function cs10ExtractProjectRequest() {
-    const composer = getComposer();
-    if (!composer) throw new Error(TXT.noComposer);
+        const composer = getComposer();
+        if (!composer) throw new Error(TXT.noComposer);
+        if (getComposerText(composer)) {
+            throw new Error("کادر پیام خالی نیست؛ برای حفظ متن فعلی، چیزی جایگزین نشد.");
+        }
 
-    if (getComposerText(composer)) {
-        throw new Error("کادر پیام خالی نیست. ابتدا متن فعلی را ارسال یا پاک کن.");
+        const request = [
+            "می‌خواهم وضعیت واقعی و به‌روز پروژه ChatShell را استخراج و برای ادامه کار مستند کنی.",
+            "",
+            "مسیر پروژه:",
+            "C:\\Users\\SM\\Desktop\\ChatShell-1.0-Memory",
+            "",
+            "مرحله اول ــ فقط کد استخراج:",
+            "یک اسکریپت PowerShell 5.1 کاملاً READ-ONLY تولید کن که فقط اطلاعات موجود را بخواند و گزارش کند.",
+            "هیچ فایل یا پوشه‌ای را ایجاد، ویرایش، حذف، جابه‌جا یا کپی نکند؛ هیچ برنامه‌ای را اجرا یا متوقف نکند؛ تنظیمات ویندوز، رجیستری، سرویس‌ها و شبکه را تغییر ندهد.",
+            "فایل chatshell.token و هرگونه رمز، کلید، توکن یا اطلاعات محرمانه را مطلقاً نخوان و چاپ نکن.",
+            "گزارش باید شامل ساختار پوشه‌ها، نام و اندازه و تاریخ تغییر فایل‌های مهم، نسخه و بخش‌های اصلی Start-ChatShell.ps1، مسیرهای API و روش‌های HTTP، فهرست مجاز background.js، توابع و دکمه‌های content.js، وضعیت حافظه/آرشیو/لاگ، و وابستگی‌های بین سه فایل باشد.",
+            "برای فایل‌های بزرگ فقط بخش‌های مرتبط و شماره خطوط را گزارش کن؛ خروجی را بیش از حد طولانی نکن.",
+            "در پایان، اسکریپت را داخل یک بلوک کد کامل بده تا بتوانم آن را در ChatShell اجرا کنم.",
+            "",
+            "مرحله دوم ــ پس از اینکه خروجی اسکریپت را برایت فرستادم:",
+            "فقط بر اساس همان شواهد، خلاصه وضعیت پروژه را بساز: معماری، قابلیت‌های سالم، مشکلات قطعی، تصمیم‌های تأییدشده، تغییرات انجام‌شده، و گام بعدی.",
+            "خلاصه باید مستقل و قابل استفاده در گفتگوی بعدی باشد؛ حدس‌ها را از واقعیت جدا کن و هیچ رمز یا توکنی وارد آن نکن.",
+            "نسخه نهایی خلاصه را دقیقاً بین این دو نشانگر قرار بده و بیرون از آن متن اضافه نکن:",
+            "⟦CHAT_SHELL_MEMORY_START⟧",
+            "[خلاصه به‌روز پروژه]",
+            "⟦CHAT_SHELL_MEMORY_END⟧"
+        ].join("\n");
+
+        insertIntoComposer(request);
+        cs10SetMemoryStatus("درخواست استخراج پروژه در کادر پیام قرار گرفت؛ هنوز ارسال نشده است.");
     }
 
-    const request = [
-        "می‌خواهم گزارش جامع، دقیق و قابل انتقال از وضعیت واقعی پروژه ChatShell تهیه کنی.",
-        "منبع اصلی بررسی، مخزن GitHub زیر است؛ از اتصال GitHub و ابزارهای خواندن مخزن استفاده کن و فایل‌ها را مستقیم از GitHub بخوان. از من نخواه فایل‌ها را جداگانه ارسال کنم.",
-        "",
-        "مخزن: https://github.com/realmrhd/ChatShell-1.0-Memory",
-        "شاخه مرجع: main",
-        "مسیرهای اصلی: Start-ChatShell.ps1، extension/content.js، extension/background.js، extension/manifest.json، Modules/ و Docs/",
-        "",
-        "قواعد بررسی:",
-        "- ابتدا ساختار کامل مخزن و فهرست فایل‌های موجود در شاخه main را بخوان.",
-        "- سپس اسناد معماری، نقشه پروژه، گزارش توسعه و تداوم پروژه را بررسی کن.",
-        "- کد واقعی فایل‌های اصلی، ماژول‌ها و افزونه را بخوان؛ فقط به نام فایل یا توضیحات قدیمی اکتفا نکن.",
-        "- ارتباط دکمه‌های افزونه با توابع JavaScript، پیام‌های background، مسیرهای API و routeهای PowerShell را دنبال کن.",
-        "- برای هر قابلیت، محل پیاده‌سازی و شواهد کد را مشخص کن؛ اگر امکان اجرای واقعی نداری، آن را آزمایش‌شده اعلام نکن.",
-        "- وضعیت فعلی GitHub را از شاخه main مبنا بگیر و اگر تاریخچه commit در دسترس است، تغییرات مهم را هم بررسی کن.",
-        "- فایل‌هایی که در مخزن نیستند را موجود فرض نکن؛ اطلاعات محلی یا حافظه‌ای را از محتوای GitHub جدا نگه دار.",
-        "- رمزها، توکن‌ها، کلیدها و اطلاعات محرمانه را جست‌وجو، بازگو یا وارد گزارش نکن.",
-        "",
-        "گزارش باید این موارد را پوشش دهد:",
-        "1. هدف، معماری و وضعیت واقعی نسخه فعلی ChatShell.",
-        "2. ساختار مخزن و نقش فایل‌ها و ماژول‌های مهم.",
-        "3. مسیرهای API، روش‌های HTTP و ارتباط extension با PowerShell Bridge.",
-        "4. فهرست تمام دکمه‌ها، تابع متصل به هر دکمه و وضعیت پیاده‌سازی آن.",
-        "5. وضعیت حافظه، آرشیو گفتگو، ذخیره، بازیابی و پشتیبان‌گیری.",
-        "6. قابلیت‌های موجود، ناقص، غیرفعال یا صرفاً برنامه‌ریزی‌شده.",
-        "7. مشکلات شناخته‌شده، خطاهای قبلی و راه‌حل‌هایی که قبلاً امتحان شده‌اند.",
-        "8. تصمیم‌ها و اصول تثبیت‌شده و کارهایی که نباید بی‌دلیل تکرار شوند.",
-        "9. مواردی که فقط با اجرای ChatShell روی ویندوز قابل تأیید هستند.",
-        "10. کارهای باقی‌مانده به ترتیب اولویت و قدم بعدی دقیق توسعه.",
-        "",
-        "اعتبار هر یافته را مشخص کن: تأییدشده با کد مخزن، گزارش‌شده در مستندات، گزارش‌شده توسط کاربر، استنباطی یا نامشخص.",
-        "اگر به GitHub دسترسی نداری یا نتوانستی فایلی را بخوانی، صریحاً اعلام کن و وانمود نکن که آن را بررسی کرده‌ای.",
-        "هیچ تغییری در مخزن ایجاد نکن؛ این دکمه فقط برای خواندن و تهیه گزارش است.",
-        "",
-        "در پایان یک گزارش منسجم و به‌روز بساز که برای ادامه کار در گفتگوی بعدی قابل استفاده باشد.",
-        "گزارش نهایی را دقیقاً بین این نشانگرها قرار بده و بیرون از آن‌ها متن اضافی ننویس:",
-        "⟦CHAT_SHELL_MEMORY_START⟧",
-        "[گزارش جامع و به‌روز پروژه بر اساس GitHub و اطلاعات معتبر گفتگو]",
-        "⟦CHAT_SHELL_MEMORY_END⟧"
-    ].join("\n");
-
-    insertIntoComposer(request);
-
-    cs10SetMemoryStatus(
-        "دستور خواندن مستقیم مخزن GitHub در کادر پیام قرار گرفت؛ هنوز ارسال نشده است."
-    );
-}
     async function cs10AddCurrentConversation() {
         try {
             cs10SetMemoryStatus("در حال جست‌وجوی آخرین بسته معتبر...");
@@ -2294,17 +2242,16 @@ function csSmartTransfer(panel) {
     }
 
     function cs10Start() {
-        // Restore the ChatShell memory launcher and panel.
-        if (document.body && !document.getElementById("cs10-memory-launcher")) {
+        if (document.body &&
+            !document.getElementById("cs10-uivision-launcher")) {
             cs10CreatePanel();
         }
 
-        // Automatic full-conversation archiving is intentionally disabled.
+        // Automatic full-conversation archiving remains disabled.
         if (CS10.timer) clearInterval(CS10.timer);
         CS10.timer = null;
     }
-
-    // Observe route changes and recover UI after SPA navigation.
+// Observe route changes and recover UI after SPA navigation.
     const cs10OriginalPush = history.pushState;
     history.pushState = function () {
         const result = cs10OriginalPush.apply(this, arguments);

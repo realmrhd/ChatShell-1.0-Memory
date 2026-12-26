@@ -1,4 +1,4 @@
-# ==========================================
+﻿# ==========================================
 # ChatShell - Local PowerShell Bridge
 # Version 1.0 - Project Summary Memory
 # Windows PowerShell 5.1
@@ -57,7 +57,7 @@ ChatShell is a Windows desktop assistant project. It connects ChatGPT in the bro
 - Do not automatically send inserted text to ChatGPT; the user must press Send.
 
 ## Current architecture
-- Project folder: %USERPROFILE%\Desktop\ChatShell
+- Project folder: C:\Users\SM\Desktop\ChatShell
 - Local bridge: http://127.0.0.1:8765
 - Bridge token file: chatshell.token
 - Persistent command log: Docs\Session-Log.txt
@@ -1295,6 +1295,68 @@ try {
         }
 
 
+        # ---------- UIVISION_BRIDGE_START ----------
+        if ($request.HttpMethod -eq "POST" -and $path -eq "/uivision/start") {
+            try {
+                $hostScript = Join-Path $PSScriptRoot "tools\UiVisionMcpHost.js"
+
+                if (-not (Test-Path -LiteralPath $hostScript)) {
+                    Send-Json $response 500 @{ ok = $false; error = "UiVisionMcpHost.js not found"; }
+                    continue
+                }
+
+                try {
+                    $health = Invoke-RestMethod -Uri "http://127.0.0.1:8766/health" -TimeoutSec 2
+                    if ($health.ready -eq $true) {
+                        Send-Json $response 200 @{ ok = $true; alreadyRunning = $true; ready = $true; }
+                    }
+                    else {
+                        Send-Json $response 503 @{ ok = $false; error = "Ui.Vision host is responding but not ready"; }
+                    }
+                    continue
+                }
+                catch {
+                    # Host health endpoint is not responding; check whether its port is occupied.
+                }
+
+                $listener = @(Get-NetTCPConnection -LocalPort 8766 -State Listen -ErrorAction SilentlyContinue)
+                if ($listener.Count -gt 0) {
+                    Send-Json $response 409 @{ ok = $false; error = "Port 8766 is occupied by another process"; }
+                    continue
+                }
+
+                $node = Get-Command "node.exe" -ErrorAction Stop
+                Start-Process -FilePath $node.Source `
+                    -ArgumentList ('"{0}"' -f $hostScript) `
+                    -WorkingDirectory (Split-Path -Parent $hostScript) `
+                    -WindowStyle Hidden | Out-Null
+
+                $ready = $false
+                for ($attempt = 0; $attempt -lt 15; $attempt++) {
+                    Start-Sleep -Seconds 1
+                    try {
+                        $health = Invoke-RestMethod -Uri "http://127.0.0.1:8766/health" -TimeoutSec 2
+                        if ($health.ready -eq $true) {
+                            $ready = $true
+                            break
+                        }
+                    }
+                    catch {}
+                }
+
+                if ($ready) {
+                    Send-Json $response 200 @{ ok = $true; started = $true; ready = $true; }
+                }
+                else {
+                    Send-Json $response 504 @{ ok = $false; error = "Ui.Vision host did not become ready within 15 seconds"; }
+                }
+            }
+            catch {
+                Send-Json $response 500 @{ ok = $false; error = $_.Exception.Message; }
+            }
+            continue
+        }
+        # ---------- END UIVISION_BRIDGE_START ----------
         # ---------- CHAT_SHELL_MEMORY_REPORT_10 ----------
         if ($request.HttpMethod -eq "GET" -and $path -eq "/memory/report") {
             try {

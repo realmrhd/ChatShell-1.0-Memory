@@ -24,6 +24,7 @@ const ALLOWED_PATHS = new Set([
     "/memory/search",
     "/archive/list",
     "/archive/get",
+    "/uivision/start",
     "/archive/save"
 ]);
 

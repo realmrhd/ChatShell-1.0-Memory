@@ -1,197 +1,155 @@
-# Project Map - Automatic Change Log
-
-- 2026-12-14 06:27:13 | Command  | completed | No file path detected in command text.
-- 2026-12-14 06:27:22 | Command  | completed | No file path detected in command text.
-- 2026-12-14 06:29:27 | Command  | completed | No file path detected in command text.
-- 2026-12-14 06:31:32 | Command  | completed | No file path detected in command text.
-- 2026-12-14 06:32:49 | Request 0091 | completed | No file path detected in command text.
-- 2026-12-14 06:32:54 | Request 0092 | completed | No file path detected in command text.
-- 2026-12-14 06:33:51 | Request 0093 | completed | No file path detected in command text.
-- 2026-12-14 06:37:09 | Request 0094 | completed | No file path detected in command text.
-- 2026-12-14 06:41:01 | Request 0095 | completed | No file path detected in command text.
-- 2026-12-14 06:48:43 | Request 0096 | completed | No file path detected in command text.
-- 2026-12-14 06:49:18 | Request 0097 | completed | No file path detected in command text.
-- 2026-12-14 06:49:23 | Request 0098 | completed | No file path detected in command text.
-- 2026-12-14 06:51:28 | Request 0099 | completed | No file path detected in command text.
-- 2026-12-14 06:51:49 | Request 0100 | completed | No file path detected in command text.
-- 2026-12-14 06:52:28 | Request 0101 | completed | No file path detected in command text.
-- 2026-12-14 06:53:12 | Request 0102 | completed | No file path detected in command text.
-- 2026-12-14 06:55:15 | Request 0103 | completed | No file path detected in command text.
-- 2026-12-14 06:59:12 | Request 0104 | completed | No file path detected in command text.
-- 2026-12-14 07:00:19 | Request 0105 | completed | No file path detected in command text.
-- 2026-12-14 07:00:48 | Request 0106 | completed | No file path detected in command text.
-- 2026-12-14 07:03:32 | Request 0107 | completed | No file path detected in command text.
-- 2026-12-14 23:45:03 | Request 0108 | completed | No file path detected in command text.
-- 2026-12-14 23:47:42 | Request 0109 | completed | No file path detected in command text.
-- 2026-12-14 23:51:11 | Request 0110 | completed | No file path detected in command text.
-- 2026-12-14 23:52:56 | Request 0111 | completed | No file path detected in command text.
-- 2026-12-14 23:53:24 | Request 0112 | completed | No file path detected in command text.
-- 2026-12-15 00:06:26 | Request 0113 | completed | No file path detected in command text.
-- 2026-12-15 00:06:54 | Request 0114 | completed | No file path detected in command text.
-- 2026-12-15 00:08:23 | Request 0115 | failed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory
-- 2026-12-15 00:15:19 | Request 0116 | completed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory\extension, %USERPROFILE%\Desktop\ChatShell\extension
-- 2026-12-15 00:15:24 | Request 0117 | completed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory\extension, %USERPROFILE%\Desktop\ChatShell\extension
-- 2026-12-15 00:16:02 | Request 0118 | completed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory\extension\content.js, %USERPROFILE%\Desktop\ChatShell\extension\content.js
-- 2026-12-15 00:18:26 | Request 0119 | failed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory\extension\content.js, %USERPROFILE%\Desktop\ChatShell\extension\content.js
-- 2026-12-15 00:23:58 | Request 0120 | completed | No file path detected in command text.
-- 2026-12-15 00:44:46 | Request 0121 | completed | No file path detected in command text.
-- 2026-12-15 00:46:40 | Request 0122 | completed | No file path detected in command text.
-- 2026-12-15 00:47:45 | Request 0123 | completed | No file path detected in command text.
-- 2026-12-15 00:49:04 | Request 0124 | completed | R:\s*([^\r\n]+)/i, E:\s*([^\r\n]+)/i, E:\s*(-?\d+)/i, N:\s*([^\r\n]+)/i
-- 2026-12-15 00:55:58 | Request 0125 | completed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory
-- 2026-12-15 00:58:57 | Request 0126 | completed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory\extension\content.js
-- 2026-12-15 01:00:56 | Request 0127 | failed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory\extension\content.js
-- 2026-12-15 01:03:31 | Request 0128 | completed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory
-- 2026-12-15 01:05:36 | Request 0129 | completed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory\extension\content.js
-- 2026-12-15 01:14:55 | Request 0130 | completed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory\extension\content.js
-- 2026-12-15 01:15:47 | Request 0131 | completed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory\extension\content.js
-- 2026-12-15 01:26:47 | Request 0132 | completed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory
-- 2026-12-15 01:29:02 | Request 0133 | completed | No file path detected in command text.
-- 2026-12-15 01:29:59 | Request 0134 | completed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory\Start-ChatShell.ps1
-- 2026-12-15 01:31:05 | Request 0135 | completed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory\Start-ChatShell.ps1
-- 2026-12-15 01:32:52 | Request 0136 | completed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory\Start-ChatShell.ps1
-- 2026-12-15 01:38:25 | Request 0137 | failed | No file path detected in command text.
-- 2026-12-15 01:40:17 | Request 0138 | completed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory
-- 2026-12-15 01:44:10 | Request 0139 | completed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory, ..\n\n
-- 2026-12-15 01:51:03 | Request 0140 | completed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory\extension\content.js
-- 2026-12-15 01:52:02 | Request 0141 | completed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory\extension\content.js
-- 2026-12-15 01:54:11 | Request 0142 | failed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory
-- 2026-12-15 01:54:31 | Request 0143 | failed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory
-- 2026-12-15 02:00:28 | Request 0144 | completed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory
-- 2026-12-15 02:01:11 | Request 0145 | failed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory
-- 2026-12-15 02:01:48 | Request 0146 | failed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory
-- 2026-12-15 02:02:10 | Request 0147 | failed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory
-- 2026-12-15 02:02:43 | Request 0148 | failed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory
-- 2026-12-15 02:06:28 | Request 0149 | completed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory\extension
-- 2026-12-15 02:07:22 | Request 0150 | completed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory\extension
-- 2026-12-15 02:07:47 | Request 0151 | failed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory\extension\background.js
-- 2026-12-15 02:08:04 | Request 0152 | completed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory\extension\background.js
-- 2026-12-15 02:08:40 | Request 0153 | completed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory\extension\background.js
-- 2026-12-15 02:09:08 | Request 0154 | completed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory\extension\background.js
-- 2026-12-15 02:09:34 | Request 0155 | completed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory\extension\manifest.json
-- 2026-12-15 02:13:14 | Request 0156 | completed | No file path detected in command text.
-- 2026-12-15 02:14:01 | Request 0157 | completed | No file path detected in command text.
-- 2026-12-15 02:17:14 | Request 0158 | completed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory\extension\content.js
-- 2026-12-15 02:18:11 | Request 0159 | completed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory\extension\content.js
-- 2026-12-15 02:18:48 | Request 0160 | completed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory\extension\content.js
-- 2026-12-15 02:19:56 | Request 0161 | completed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory\extension\content.js
-- 2026-12-15 02:22:43 | Request 0162 | completed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory\extension\content.js, e:\/\/
-- 2026-12-15 02:35:57 | Request 0163 | completed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory, %USERPROFILE%\Desktop\ChatShell
-- 2026-12-15 02:38:58 | Request 0164 | completed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory\extension\content.js
-- 2026-12-15 02:42:05 | Request 0165 | completed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory, %USERPROFILE%\Desktop\ChatShell
-- 2026-12-15 02:43:48 | Request 0166 | completed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory\extension\content.js
-- 2026-12-15 02:45:37 | Request 0167 | failed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory\extension\content.js
-- 2026-12-15 02:46:13 | Request 0168 | completed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory
-- 2026-12-15 02:47:13 | Request 0169 | completed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory\extension\content.js
-- 2026-12-15 02:47:53 | Request 0170 | failed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory\extension\content.js
-- 2026-12-15 02:48:52 | Request 0171 | completed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory\extension\content.js
-- 2026-12-15 02:49:14 | Request 0172 | completed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory\extension\content.js
-- 2026-12-15 02:52:09 | Request 0173 | completed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory\extension\content.js
-- 2026-12-15 02:54:18 | Request 0174 | completed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory\extension\content.js
-- 2026-12-15 02:59:02 | Request 0175 | completed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory\extension\content.js, %USERPROFILE%\Desktop\ChatShell-1.0-Memory
-- 2026-12-15 03:01:48 | Request 0176 | completed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory\extension\content.js
-- 2026-12-15 03:04:13 | Request 0177 | failed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory
-- 2026-12-15 03:05:53 | Request 0178 | failed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory
-- 2026-12-15 03:08:41 | Request 0179 | completed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory\extension\content.js, %USERPROFILE%\Desktop\ChatShell-1.0-Memory, R:\n
-- 2026-12-15 03:13:14 | Request 0180 | completed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory\extension\content.js
-- 2026-12-15 03:14:27 | Request 0181 | completed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory\extension\content.js, %USERPROFILE%\Desktop\ChatShell-1.0-Memory
-- 2026-12-15 03:19:50 | Request 0182 | completed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory
-- 2026-12-15 03:26:00 | Request 0183 | completed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory\extension\content.js
-- 2026-12-15 03:26:54 | Request 0184 | completed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory\extension\content.js, C:\ChatShell
-- 2026-12-15 03:28:34 | Request 0185 | completed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory\extension\content.js
-- 2026-12-15 03:33:07 | Request 0186 | completed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory
-- 2026-12-15 03:38:50 | Request 0187 | completed | %USERPROFILE%\Desktop\ChatShell, %USERPROFILE%\Desktop\ChatShell-1.0-Memory
-- 2026-12-15 03:42:05 | Request 0188 | completed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory
-- 2026-12-15 03:51:58 | Request 0189 | completed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory
-- 2026-12-15 03:53:05 | Request 0190 | completed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory
-- 2026-12-15 03:53:22 | Request 0191 | completed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory
-- 2026-12-15 03:56:01 | Request 0192 | completed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory
-- 2026-12-15 03:57:30 | Request 0193 | completed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory\Memory
-- 2026-12-15 03:59:38 | Request 0194 | completed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory
-- 2026-12-15 04:00:18 | Request 0195 | completed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory
-- 2026-12-15 04:00:54 | Request 0196 | completed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory\Start-ChatShell.ps1
-- 2026-12-15 04:03:30 | Request 0197 | completed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory\Start-ChatShell.ps1
-- 2026-12-15 04:04:15 | Request 0198 | completed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory\Start-ChatShell.ps1
-- 2026-12-15 04:05:47 | Request 0199 | failed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory\Start-ChatShell.ps1
-- 2026-12-15 04:07:58 | Request 0200 | failed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory\Start-ChatShell.ps1
-- 2026-12-15 04:08:47 | Request 0201 | completed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory\Start-ChatShell.ps1
-- 2026-12-15 04:11:58 | Request 0202 | completed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory\Start-ChatShell.ps1, n:\s*([a-fA-F0-9]{32})'
-- 2026-12-15 04:21:00 | Request 0203 | completed | No file path detected in command text.
-- 2026-12-15 04:21:32 | Request 0204 | completed | No file path detected in command text.
-- 2026-12-15 04:22:33 | Request 0205 | completed | No file path detected in command text.
-- 2026-12-15 04:23:07 | Request 0206 | completed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory\Memory\Logs\Events.jsonl
-- 2026-12-15 04:23:57 | Request 0207 | completed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory\Start-ChatShell.ps1
-- 2026-12-15 04:24:35 | Request 0208 | completed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory\Start-ChatShell.ps1
-- 2026-12-15 04:28:10 | Request 0209 | completed | No file path detected in command text.
-- 2026-12-15 04:28:31 | Request 0210 | completed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory\Memory\Logs\Events.jsonl
-- 2026-12-15 04:29:12 | Request 0211 | completed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory\Start-ChatShell.ps1
-- 2026-12-15 04:29:37 | Request 0212 | completed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory\Start-ChatShell.ps1
-- 2026-12-15 04:30:08 | Request 0213 | completed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory\Start-ChatShell.ps1
-- 2026-12-15 04:31:38 | Request 0214 | completed | No file path detected in command text.
-- 2026-12-15 04:31:49 | Request 0215 | completed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory\Memory\Logs\Events.jsonl
-- 2026-12-15 05:30:56 | Request 0216 | completed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory\Memory\Logs\Events.jsonl
-- 2026-12-15 05:31:24 | Request 0217 | completed | No file path detected in command text.
-- 2026-12-15 05:34:01 | Request 0218 | completed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory\Memory\Logs\Events.jsonl
-- 2026-12-15 05:34:44 | Request 0219 | completed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory
-- 2026-12-15 05:35:01 | Request 0220 | completed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory
-- 2026-12-15 05:35:21 | Request 0221 | completed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory\Start-ChatShell.ps1
-- 2026-12-15 05:35:43 | Request 0222 | completed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory\Start-ChatShell.ps1
-- 2026-12-15 05:36:21 | Request 0223 | completed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory\Start-ChatShell.ps1
-- 2026-12-15 05:36:59 | Request 0224 | completed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory\Start-ChatShell.ps1, %USERPROFILE%\Desktop\ChatShell-1.0-Memory\extension
-- 2026-12-15 05:37:34 | Request 0225 | completed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory
-- 2026-12-15 05:38:18 | Request 0226 | completed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory\extension\content.js
-- 2026-12-15 05:39:13 | Request 0227 | completed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory
-- 2026-12-15 05:39:56 | Request 0228 | completed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory\extension\content.js
-- 2026-12-15 05:42:21 | Request 0229 | failed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory
-- 2026-12-15 05:43:49 | Request 0230 | failed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory
-- 2026-12-15 05:44:20 | Request 0231 | completed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory
-- 2026-12-15 05:46:58 | Request 0232 | completed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory
-- 2026-12-15 05:47:34 | Request 0233 | completed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory
-- 2026-12-15 05:50:00 | Request 0234 | completed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory\extension\content.js
-- 2026-12-15 05:50:29 | Request 0235 | completed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory\extension\content.js
-- 2026-12-15 05:50:54 | Request 0236 | failed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory\extension\content.js
-- 2026-12-15 05:52:00 | Request 0237 | completed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory\extension\content.js
-- 2026-12-15 05:52:34 | Request 0238 | failed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory\extension\content.js
-- 2026-12-15 05:53:21 | Request 0239 | completed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory\extension\content.js
-- 2026-12-15 05:54:22 | Request 0240 | completed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory\extension\content.js
-- 2026-12-15 05:54:41 | Request 0241 | completed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory\extension\content.js
-- 2026-12-15 05:55:01 | Request 0242 | completed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory\extension\content.js
-- 2026-12-15 05:56:23 | Request 0243 | completed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory\extension\content.js
-- 2026-12-15 05:56:46 | Request 0244 | completed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory\extension\content.js
-- 2026-12-15 06:09:43 | Request 0245 | completed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory
-- 2026-12-15 06:10:46 | Request 0246 | completed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory
-- 2026-12-15 06:22:11 | Request 0247 | failed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory, .\n\n
-- 2026-12-15 06:40:34 | Request 0248 | completed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory
-- 2026-12-15 06:46:02 | Request 0249 | completed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory\extension\content.js
-- 2026-12-15 06:46:32 | Request 0250 | completed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory\extension\content.js
-- 2026-12-15 06:47:24 | Request 0251 | completed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory\extension\content.js
-- 2026-12-15 06:48:23 | Request 0252 | completed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory\extension\content.js
-- 2026-12-15 06:48:53 | Request 0253 | completed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory
-- 2026-12-15 06:49:21 | Request 0254 | completed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory
-- 2026-12-15 06:58:34 | Request 0255 | completed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory
-- 2026-12-15 06:59:13 | Request 0256 | completed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory
-- 2026-12-16 00:59:12 | Request 0257 | completed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory
-- 2026-12-16 01:02:31 | Request 0258 | completed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory
-- 2026-12-16 01:35:33 | Request 0259 | completed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory\extension\content.js
-- 2026-12-16 01:39:24 | Request 0260 | completed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory\extension\content.js
-- 2026-12-16 01:40:45 | Request 0261 | completed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory\extension\content.js
-- 2026-12-16 02:05:03 | Request 0262 | completed | No file path detected in command text.
-- 2026-12-16 02:05:49 | Request 0263 | completed | No file path detected in command text.
-- 2026-12-16 02:20:19 | Request 0264 | completed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory
-- 2026-12-16 02:28:43 | Request 0265 | failed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory
-- 2026-12-16 02:30:45 | Request 0266 | completed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory
-- 2026-12-16 02:35:06 | Request 0267 | completed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory
-- 2026-12-16 02:53:37 | Request 0268 | completed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory\extension\content.js
-- 2026-12-16 02:54:25 | Request 0269 | completed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory, C:\\Users\\SM\\Desktop\\ChatShell-1.0-Memory
-- 2026-12-16 03:32:29 | Request 0270 | completed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory
-- 2026-12-16 03:33:54 | Request 0271 | completed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory
-- 2026-12-16 03:34:27 | Request 0272 | completed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory
-- 2026-12-16 03:34:54 | Request 0273 | completed | No file path detected in command text.
-- 2026-12-16 03:39:00 | Request 0274 | completed | No file path detected in command text.
-- 2026-12-16 03:39:22 | Request 0275 | completed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory
-- 2026-12-16 03:39:49 | Request 0276 | completed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory
-- 2026-12-16 03:40:37 | Request 0277 | completed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory
-- 2026-12-16 03:41:25 | Request 0278 | completed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory
-- 2026-12-16 03:42:13 | Request 0279 | completed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory
-- 2026-12-16 03:42:44 | Request 0280 | completed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory
-- 2026-12-16 03:43:21 | Request 0281 | completed | %USERPROFILE%\Desktop\ChatShell-1.0-Memory
+﻿# Project Map - Automatic Change Log
+- 2026-12-18 20:13:11 | Request 0001 | failed | No file path detected in command text.
+- 2026-12-18 20:14:30 | Request 0002 | completed | No file path detected in command text.
+- 2026-12-18 20:15:17 | Request 0003 | failed | No file path detected in command text.
+- 2026-12-18 20:15:55 | Request 0004 | completed | No file path detected in command text.
+- 2026-12-18 20:16:45 | Request 0005 | failed | No file path detected in command text.
+- 2026-12-18 20:16:57 | Request 0006 | completed | No file path detected in command text.
+- 2026-12-18 20:17:15 | Request 0007 | completed | No file path detected in command text.
+- 2026-12-18 20:17:32 | Request 0008 | completed | No file path detected in command text.
+- 2026-12-18 20:18:53 | Request 0009 | completed | No file path detected in command text.
+- 2026-12-18 20:19:35 | Request 0010 | completed | No file path detected in command text.
+- 2026-12-18 20:20:20 | Request 0011 | completed | No file path detected in command text.
+- 2026-12-18 20:21:00 | Request 0012 | failed | No file path detected in command text.
+- 2026-12-21 01:48:46 | Request 0013 | completed | No file path detected in command text.
+- 2026-12-21 01:50:57 | Request 0014 | completed | F:\Moon-Project\moon2.png
+- 2026-12-21 01:51:17 | Request 0015 | completed | No file path detected in command text.
+- 2026-12-21 01:51:37 | Request 0016 | completed | No file path detected in command text.
+- 2026-12-21 01:52:26 | Request 0017 | completed | F:\Moon-Project\moon2.png
+- 2026-12-21 01:52:49 | Request 0018 | completed | F:\Moon-Project\moon2.png
+- 2026-12-21 01:53:11 | Request 0019 | completed | No file path detected in command text.
+- 2026-12-21 01:53:45 | Request 0020 | completed | No file path detected in command text.
+- 2026-12-21 02:17:17 | Request 0021 | completed | F:\Moon-Project'
+- 2026-12-21 02:18:07 | Request 0022 | completed | F:\Moon-Project'
+- 2026-12-21 02:18:51 | Request 0023 | completed | F:\Moon-Project'
+- 2026-12-21 02:24:16 | Request 0024 | completed | F:\Moon-Project
+- 2026-12-21 02:24:56 | Request 0025 | completed | F:\Moon-Project
+- 2026-12-21 03:01:39 | Request 0026 | completed | F:\Moon-Project\Run_Moon_Pendant_Through_ChatShell.ps1
+- 2026-12-21 03:02:20 | Request 0027 | failed | F:\Moon-Project
+- 2026-12-21 03:08:10 | Request 0028 | completed | F:\Moon-Project
+- 2026-12-21 03:12:05 | Request 0029 | completed | F:\Moon-Project\Run_Moon_Pendant_Through_ChatShell.ps1
+- 2026-12-21 03:12:36 | Request 0030 | completed | F:\Moon-Project\Run_Moon_Pendant_Through_ChatShell.ps1
+- 2026-12-21 03:14:53 | Request 0031 | completed | F:\Moon-Project\Moon_Pendant_Convex_V2.0.py
+- 2026-12-21 23:09:24 | Request 0032 | completed | No file path detected in command text.
+- 2026-12-21 23:10:03 | Request 0033 | completed | C:\Users\SM\Desktop\ChatShell_Updated, C:\Users\SM\Desktop\ChatShell-1.0-Memory, C:\Users\SM\Desktop\cs, C:\Users\SM\Desktop\New folder
+- 2026-12-21 23:10:59 | Request 0034 | completed | C:\Users\SM\Desktop\ChatShell_Updated, C:\Users\SM\Desktop\ChatShell-1.0-Memory, C:\Users\SM\Desktop\cs
+- 2026-12-21 23:11:46 | Request 0035 | failed | C:\Users\SM\Desktop\ChatShell_Updated\Start-ChatShell.ps1, C:\Users\SM\Desktop\ChatShell-1.0-Memory\Start-ChatShell.ps1, C:\Users\SM\Desktop\ChatShell_Updated\extension\content.js, C:\Users\SM\Desktop\ChatShell-1.0-Memory\extension\content.js, C:\Users\SM\Desktop\ChatShell_Updated\extension\background.js, C:\Users\SM\Desktop\ChatShell-1.0-Memory\extension\background.js, C:\Users\SM\Desktop\cs\chatshell\Start-ChatShell.ps1, C:\Users\SM\Desktop\cs\chatshell\extension\content.js, C:\Users\SM\Desktop\cs\chatshell\extension\background.js
+- 2026-12-21 23:11:57 | Request 0036 | completed | C:\Users\SM\Desktop\ChatShell_Updated\Start-ChatShell.ps1, C:\Users\SM\Desktop\ChatShell-1.0-Memory\Start-ChatShell.ps1, C:\Users\SM\Desktop\ChatShell_Updated\extension\content.js, C:\Users\SM\Desktop\ChatShell-1.0-Memory\extension\content.js, C:\Users\SM\Desktop\ChatShell_Updated\extension\background.js, C:\Users\SM\Desktop\ChatShell-1.0-Memory\extension\background.js, C:\Users\SM\Desktop\cs\chatshell\Start-ChatShell.ps1, C:\Users\SM\Desktop\cs\chatshell\extension\content.js, C:\Users\SM\Desktop\cs\chatshell\extension\background.js
+- 2026-12-21 23:12:24 | Request 0037 | completed | C:\Users\SM\Desktop\ChatShell_Updated\extension\content.js, C:\Users\SM\Desktop\ChatShell_Updated\extension\background.js
+- 2026-12-21 23:13:01 | Request 0038 | completed | C:\Users\SM\Desktop\ChatShell_Updated\extension
+- 2026-12-21 23:14:01 | Request 0039 | completed | C:\Users\SM\Desktop\ChatShell_Updated\extension, C:\Users\SM\Desktop\ChatShell-1.0-Memory\extension, C:\Users\SM\Desktop\cs\chatshell\extension
+- 2026-12-21 23:17:27 | Request 0040 | completed | C:\Users\SM\Desktop\ChatShell_Updated\extension, C:\Users\SM\Desktop\ChatShell-1.0-Memory\extension
+- 2026-12-21 23:26:15 | Request 0041 | failed | No file path detected in command text.
+- 2026-12-21 23:27:52 | Request 0042 | completed | C:\Users\SM\Desktop\ChatShell-1.0-Memory\extension
+- 2026-12-21 23:32:07 | Request 0043 | completed | C:\Users\SM\Desktop\ChatShell_Updated, C:\Users\SM\Desktop\ChatShell-1.0-Memory
+- 2026-12-21 23:35:33 | Request 0044 | completed | No file path detected in command text.
+- 2026-12-21 23:36:58 | Request 0045 | completed | No file path detected in command text.
+- 2026-12-21 23:39:48 | Request 0046 | completed | No file path detected in command text.
+- 2026-12-21 23:40:14 | Request 0047 | completed | No file path detected in command text.
+- 2026-12-21 23:41:01 | Request 0048 | completed | No file path detected in command text.
+- 2026-12-21 23:41:10 | Request 0049 | completed | No file path detected in command text.
+- 2026-12-21 23:43:55 | Request 0050 | completed | F:\Moon-Project, F:\Moon-Project: $relative
+- 2026-12-21 23:44:49 | Request 0051 | completed | F:\Moon-Project
+- 2026-12-21 23:45:59 | Request 0052 | completed | F:\Moon-Project, F:\ChatShell-Safety-Backups\SYNC_$stamp
+- 2026-12-21 23:46:38 | Request 0053 | completed | F:\Moon-Project\Moon_Pendant_Convex_V2.0.py
+- 2026-12-21 23:47:10 | Request 0054 | failed | F:\Moon-Project\Run_Moon_Pendant_Through_ChatShell.ps1
+- 2026-12-21 23:48:34 | Request 0055 | completed | F:\Moon-Project\Run_Moon_Pendant_Through_ChatShell.ps1
+- 2026-12-22 00:16:47 | Request 0056 | canceled | C:\Users\SM\Desktop\ChatShell-1.0-Memory, F:\Moon-Project\References
+- 2026-12-22 00:17:47 | Request 0057 | superseded | C:\Users\SM\Desktop\ChatShell-1.0-Memory, F:\Moon-Project\References
+- 2026-12-22 00:18:47 | Request 0058 | timed_out | C:\Users\SM\Desktop\ChatShell-1.0-Memory, F:\Moon-Project\References
+- 2026-12-22 00:21:53 | Request 0059 | failed | C:\Users\SM\Desktop\moon man.webp, F:\Moon-Project\References, C:\Users\SM\Desktop\ChatShell-1.0-Memory
+- 2026-12-22 00:22:55 | Request 0060 | completed | C:\Users\SM\Desktop\moon man.png, F:\Moon-Project\References, C:\Users\SM\Desktop\ChatShell-1.0-Memory
+- 2026-12-22 00:39:10 | Request 0061 | completed | No file path detected in command text.
+- 2026-12-22 00:39:44 | Request 0062 | completed | No file path detected in command text.
+- 2026-12-22 00:40:09 | Request 0063 | completed | No file path detected in command text.
+- 2026-12-22 00:40:35 | Request 0064 | completed | No file path detected in command text.
+- 2026-12-22 00:40:55 | Request 0065 | completed | No file path detected in command text.
+- 2026-12-22 00:42:38 | Request 0066 | completed | No file path detected in command text.
+- 2026-12-22 00:45:04 | Request 0067 | completed | No file path detected in command text.
+- 2026-12-22 01:16:41 | Request 0068 | completed | No file path detected in command text.
+- 2026-12-22 01:20:27 | Request 0069 | completed | No file path detected in command text.
+- 2026-12-22 01:20:52 | Request 0070 | completed | No file path detected in command text.
+- 2026-12-22 01:21:15 | Request 0071 | completed | F:\XBOX  &  PC GAMES\xbox 360\CODBO2
+- 2026-12-22 01:22:18 | Request 0072 | completed | F:\XBOX  &  PC GAMES, F:\XBOX & PC GAMES, F:\XBOX  &  PC GAMES\xbox 360, F:\XBOX & PC GAMES\xbox 360
+- 2026-12-22 01:22:41 | Request 0073 | completed | F:\XBOX  &  PC    GAMES\xbox 360\CODBO2
+- 2026-12-22 01:23:07 | Request 0074 | completed | F:\XBOX  &  PC    GAMES\xbox 360\CODBO2
+- 2026-12-22 01:23:29 | Request 0075 | completed | No file path detected in command text.
+- 2026-12-22 01:24:44 | Request 0076 | failed | F:\XBOX  &  PC    GAMES\xbox 360\CODBO2\415608C3\00007000
+- 2026-12-22 01:25:09 | Request 0077 | completed | No file path detected in command text.
+- 2026-12-22 01:25:58 | Request 0078 | completed | No file path detected in command text.
+- 2026-12-22 01:26:43 | Request 0079 | completed | No file path detected in command text.
+- 2026-12-22 01:27:03 | Request 0080 | completed | No file path detected in command text.
+- 2026-12-24 23:38:33 | Request 0081 | completed | C:\Users\SM\Desktop\ChatShell_Updated
+- 2026-12-24 23:40:56 | Request 0082 | completed | C:\Users\SM\Desktop\ChatShell_Updated
+- 2026-12-24 23:43:25 | Request 0083 | completed | C:\Users\SM\Desktop\ChatShell_Updated
+- 2026-12-24 23:48:38 | Request 0084 | completed | C:\Users\SM\AppData\Local\Temp\ChatShell_ContextMonitor_Compare_20261224_234323
+- 2026-12-25 00:00:16 | Request 0085 | completed | No file path detected in command text.
+- 2026-12-25 00:00:37 | Request 0086 | completed | No file path detected in command text.
+- 2026-12-25 00:01:15 | Request 0087 | completed | No file path detected in command text.
+- 2026-12-25 00:02:39 | Request 0088 | completed | No file path detected in command text.
+- 2026-12-25 00:04:24 | Request 0089 | completed | No file path detected in command text.
+- 2026-12-25 01:23:05 | Request 0090 | completed | No file path detected in command text.
+- 2026-12-25 01:24:41 | Request 0091 | completed | No file path detected in command text.
+- 2026-12-25 01:25:45 | Request 0092 | completed | C:\Users\SM\Desktop\ChatShell_Updated\extension, C:\Users\SM\Desktop\ChatShell-1.0-Memory-feature-chatshell-context-extension\ChatShell-Context
+- 2026-12-25 01:29:20 | Request 0093 | completed | C:\Users\SM\Desktop\ChatShell_Icons_Package\Install-ChatShell-Icons.ps1
+- 2026-12-25 01:42:13 | Request 0094 | completed | C:\Users\SM\Desktop\ChatShell_Updated\extension
+- 2026-12-25 01:42:42 | Request 0095 | completed | C:\Users\SM\Desktop\ChatShell_Updated\extension
+- 2026-12-25 01:57:44 | Request 0096 | completed | C:\Users\SM\Desktop\ChatShell-1.0-Memory-feature-chatshell-context-extension\ChatShell-Context, C:\Users\SM\Desktop\ChatShell-Context-Stability-Fix\ChatShell-Context
+- 2026-12-25 02:02:09 | Request 0097 | completed | C:\Users\SM\Desktop\ChatShell-Context-Stability-Fix\ChatShell-Context, C:\Users\SM\Desktop\ChatShell-429-Fix\ChatShell-Context
+- 2026-12-25 02:10:56 | Request 0098 | completed | C:\Users\SM\Desktop
+- 2026-12-25 02:12:23 | Request 0099 | completed | C:\Users\SM\Desktop\ChatShell-429-Fix, C:\Users\SM\Desktop\ChatShell_ContextMonitor_TEST
+- 2026-12-25 02:12:40 | Request 0100 | completed | C:\Users\SM\Desktop
+- 2026-12-25 08:33:49 | Request 0101 | completed | No file path detected in command text.
+- 2026-12-25 08:35:37 | Request 0102 | completed | No file path detected in command text.
+- 2026-12-25 08:35:56 | Request 0103 | completed | No file path detected in command text.
+- 2026-12-25 08:36:25 | Request 0104 | completed | No file path detected in command text.
+- 2026-12-25 09:05:49 | Request 0105 | failed | No file path detected in command text.
+- 2026-12-25 09:17:54 | Request 0106 | failed | No file path detected in command text.
+- 2026-12-25 09:20:02 | Request 0107 | failed | No file path detected in command text.
+- 2026-12-25 09:20:11 | Request 0108 | completed | No file path detected in command text.
+- 2026-12-25 09:22:03 | Request 0109 | failed | No file path detected in command text.
+- 2026-12-25 09:22:41 | Request 0110 | failed | No file path detected in command text.
+- 2026-12-25 09:23:32 | Request 0111 | completed | No file path detected in command text.
+- 2026-12-25 09:25:22 | Request 0112 | failed | No file path detected in command text.
+- 2026-12-25 09:28:38 | Request 0113 | failed | No file path detected in command text.
+- 2026-12-26 03:36:29 | Request 0114 | completed | U:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*', M:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*', M:\Software\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*', U:\Software\Google\Chrome\NativeMessagingHosts', M:\Software\Google\Chrome\NativeMessagingHosts'
+- 2026-12-26 03:54:31 | Request 0115 | completed | U:\Software\Google\Chrome\NativeMessagingHosts\$hostName, M:\Software\Google\Chrome\NativeMessagingHosts\$hostName, U:\Software\Microsoft\Edge\NativeMessagingHosts\$hostName, M:\Software\Microsoft\Edge\NativeMessagingHosts\$hostName, U:\Software\Mozilla\NativeMessagingHosts\$hostName, M:\Software\Mozilla\NativeMessagingHosts\$hostName
+- 2026-12-26 03:56:45 | Request 0116 | completed | No file path detected in command text.
+- 2026-12-26 04:00:07 | Request 0117 | completed | No file path detected in command text.
+- 2026-12-26 04:03:20 | Request 0118 | completed | No file path detected in command text.
+- 2026-12-26 04:24:47 | Request 0119 | completed | No file path detected in command text.
+- 2026-12-26 04:28:17 | Request 0120 | completed | No file path detected in command text.
+- 2026-12-26 04:31:07 | Request 0121 | completed | No file path detected in command text.
+- 2026-12-26 04:33:43 | Request 0122 | completed | No file path detected in command text.
+- 2026-12-26 04:46:17 | Request 0123 | timed_out | No file path detected in command text.
+- 2026-12-26 04:50:47 | Request 0124 | completed | U:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*, M:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*, M:\Software\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*
+- 2026-12-26 04:51:36 | Request 0125 | completed | C:\Users\SM\Desktop\ChatShell_Updated'
+- 2026-12-26 04:52:28 | Request 0126 | completed | C:\Users\SM\Desktop\ChatShell_Updated'
+- 2026-12-26 04:56:20 | Request 0127 | completed | No file path detected in command text.
+- 2026-12-26 04:57:20 | Request 0128 | completed | No file path detected in command text.
+- 2026-12-26 04:58:37 | Request 0129 | completed | No file path detected in command text.
+- 2026-12-26 05:00:59 | Request 0130 | completed | C:\Program Files\nodejs\node.exe'
+- 2026-12-26 05:01:22 | Request 0131 | completed | No file path detected in command text.
+- 2026-12-26 05:43:37 | Request 0132 | completed | No file path detected in command text.
+- 2026-12-26 05:53:43 | Request 0133 | completed | No file path detected in command text.
+- 2026-12-26 05:54:41 | Request 0134 | failed | No file path detected in command text.
+- 2026-12-26 05:55:08 | Request 0135 | completed | No file path detected in command text.
+- 2026-12-26 05:57:21 | Request 0136 | completed | No file path detected in command text.
+- 2026-12-26 05:57:45 | Request 0137 | completed | No file path detected in command text.
+- 2026-12-26 05:58:06 | Request 0138 | completed | No file path detected in command text.
+- 2026-12-26 05:58:21 | Request 0139 | completed | No file path detected in command text.
+- 2026-12-26 06:05:16 | Request 0140 | completed | No file path detected in command text.
+- 2026-12-26 06:06:28 | Request 0141 | completed | No file path detected in command text.
+- 2026-12-26 06:12:00 | Request 0142 | completed | No file path detected in command text.
+- 2026-12-26 06:14:52 | Request 0143 | completed | C:\Users\SM\Desktop\ChatShell_Updated'
+- 2026-12-26 06:15:36 | Request 0144 | completed | C:\Users\SM\Desktop\ChatShell_Updated'
+- 2026-12-26 06:18:27 | Request 0145 | completed | No file path detected in command text.
+- 2026-12-26 06:18:51 | Request 0146 | completed | No file path detected in command text.
+- 2026-12-26 06:20:10 | Request 0147 | completed | No file path detected in command text.
+- 2026-12-26 06:21:57 | Request 0148 | completed | C:\Users\SM\Desktop\ChatShell_Updated
+- 2026-12-26 06:23:34 | Request 0149 | completed | C:\Users\SM\Desktop\ChatShell_Updated
+- 2026-12-26 06:24:03 | Request 0150 | completed | C:\Users\SM\Desktop\ChatShell_Updated\extension\content.js
+- 2026-12-26 06:27:12 | Request 0151 | completed | C:\Users\SM\Desktop\ChatShell_Updated, C:\Users\SM\Desktop\ChatShell_Updated\tools\UiVisionMcpHost.js
+- 2026-12-26 06:39:34 | Request 0152 | completed | C:\Users\SM\Desktop\ChatShell_Updated\Start-ChatShell.ps1
+- 2026-12-26 06:40:18 | Request 0153 | completed | C:\Users\SM\Desktop\ChatShell_Updated\Start-ChatShell.ps1
+- 2026-12-26 06:40:55 | Request 0154 | completed | C:\Users\SM\Desktop\ChatShell_Updated\Start-ChatShell.ps1
