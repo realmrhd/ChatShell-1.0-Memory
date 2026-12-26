@@ -62,3 +62,8 @@ Do not create a new dated session file for every tiny message. Prefer updating `
 ## Response and execution-code rule
 
 When proposing a concrete next step or solution that requires a command or code, include the complete, ready-to-run code in the SAME response as the explanation and analysis. Do not merely announce that code will be provided later, ask the user to request it again, or end with a vague offer to provide it. Prefer one consolidated runnable block, with safe defaults, explicit paths, checks, and clear statements of what it changes. If a step is analysis-only, provide the exact command that performs that analysis. If code cannot safely be supplied yet, explain the specific blocker and provide the safest useful diagnostic command in that same response. The user should not need to spend another message asking for the code; this is also important to conserve conversation context.
+
+
+## Ui / Ui.Vision Desktop Automation
+
+Dedicated history and code archive: [Memory/ui/README.md](ui/README.md). Start there for the Ui.Vision host architecture, request/error history, verified outcomes, and archived Host source. The original source remains at `tools/UiVisionMcpHost.js`.
