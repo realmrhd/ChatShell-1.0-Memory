@@ -162,3 +162,35 @@ User prefers an isolated experimental copy: create a separate test extension dir
 NEXT: provide one complete PowerShell 5.1 command that (1) runs node --check with a bounded timeout and captured output/exit code, (2) validates staged CSS and manifest, (3) creates a uniquely named sibling test folder only after preflight passes, (4) copies the original extension into the test folder, (5) adds monitor JS/CSS and a duplicate-safe ChatGPT-only content-script entry to the test manifest, (6) validates the test copy, and (7) reports exact test extension path and hashes. The command must never write to the original project. If the preflight still fails or times out, it must stop before creating/modifying the test copy and print diagnostics.
 
 Memory policy reminder: keep prior verified records and append new dated state; do not erase earlier history during ordinary updates. User explicitly asked whether prior records are retained; answer that updates are additive and prior records are not deleted unless user explicitly requests removal.
+
+
+## Ui.Vision Desktop automation — verified state, 2026-12-26
+
+### Project and host
+- Active Windows project: `C:\\Users\\SM\\Desktop\\ChatShell_Updated`.
+- Dedicated Ui.Vision MCP Host listens on `127.0.0.1:8766`.
+- Host token is read locally from `$env:LOCALAPPDATA\\ChatShell\\UiVisionMcp\\host-token.txt`; NEVER store, print, commit, or transmit the token in project memory.
+- The user requested that the ChatShell UI replace the previous glass buttons with one simple **Ui.Vision** button that starts/uses this dedicated host. A backup had already been made before the UI change.
+- The Ui.Vision desktop workflow has successfully opened Rhino 9; the user confirmed the app opened and then minimized it.
+
+### Goal-Driven Visual Agent — mandatory operating standard
+For every desktop mission:
+1. Translate the natural-language goal into explicit substeps.
+2. Before acting, identify likely obstacles and viable alternative paths.
+3. Use at most three Screenshot → Analyze → Decide → Action → Verify cycles for a given step.
+4. If three cycles fail, do not continue blindly; reassess evidence and choose an alternate route or stop with a precise diagnosis.
+5. Distinguish DONE/TESTED, FAILED, and PROPOSED. Never claim a UI action succeeded without observable evidence or user confirmation.
+6. Prefer the shortest reliable route; avoid repetitive tests and unnecessary questions.
+
+### UiVisionMcpHost facts and successful investigations
+- Host source was provided in the conversation as `tools\\UiVisionMcpHost.js` (131 lines); it exposes the local HTTP adapter on port 8766.
+- Request 0180 verified that `uiv.files` is a real object and its own methods are exactly: `list`, `exists`, `remove`, `exportToDownloads`. The latter two were identified but must not be used without a specific need and authorization.
+- Request 0185: calling `run_macro` without identifying a macro/script returned an error. The host interpreted `Files_API_Inspector.js` as a Browser macro, but the Ui.Vision browser side panel was not connected. Do not assume Browser macro execution works without an attached side panel.
+- Request 0193: passing either `macro` or `name` as the argument to `get_macro` returned the content of `Prepared_Files_Reader.d.js` both times. These argument names did not select the intended target macro; do not repeat this unsupported assumption.
+- Request 0196: a ChatShell request to the host returned `STATE: COMPLETED`, `EXIT CODE: 0`, `DURATION: 17.58 seconds`, and host response `isError=False`. The mission was to minimize Chrome, open the desktop Music folder, and double-click a music file. This response proves the host call completed without a host-level error, but does NOT independently prove every desktop action or audible playback occurred. Keep end-to-end playback status UNVERIFIED unless separately observed or confirmed.
+- The user wants test output printed directly in the PowerShell window; do not create extra report/text files on Desktop. They use the free plan and prefer complete runnable code directly in chat.
+- The user requires memory updates to be additive: retain earlier records and append dated facts; do not erase history unless explicitly requested.
+
+### Current state / next
+- The repository memory had not previously been updated for the recent Ui.Vision work; this entry is the first GitHub record of the 2026-12-26 Ui.Vision host investigations and Request 0196.
+- Next: continue only from the verified host/API facts above. For any new macro, use confirmed method signatures and avoid speculative API names. Verify actual UI outcomes separately from a successful HTTP/host response.
