@@ -214,3 +214,20 @@
 - فهرست فایل‌های `Memory/ui/README.md` به‌روزرسانی شد تا سند جدید قابل پیدا کردن باشد.
 - متن قالب درخواست و فهرست فایل‌های همراه (ماکرو Exportشده، لاگ، Screenshot و تصاویر Vision) نیز ثبت شد.
 - این سند یک دستورالعمل پیشنهادی برای استفاده در Custom GPT یا ابتدای گفتگو است؛ قابلیت‌ها و APIهای ذکرشده باید هنگام اجرای واقعی با نسخه و ابزارهای در دسترس تطبیق داده شوند.
+
+
+## 2026-12-26 — قرارداد معماری اجرا و بازخورد Extension
+
+**DONE / COMMITTED**
+- سند جدید: `Memory/ui/EXECUTION-ARCHITECTURE-AND-EXTENSION-FEEDBACK.md`
+- قرارداد تشخیص Runner پیش از تولید کد ثبت شد: PowerShell فقط کد PowerShell؛ Ui.Vision فقط ماکروی کامل JavaScript؛ در حالت مبهم ابتدا سؤال روشن‌کننده.
+- قواعد سازگاری Windows PowerShell، ممنوعیت حدس‌زدن API/path/module و حفاظت از Password/Token/Private Key ثبت شد.
+- قواعد Ui.Vision ثبت شد: عدم استفاده از async/await/Promise؛ Directive `"use desktop-app";` فقط برای Desktop-only؛ Mixed macro بدون آن؛ OCR با `scope: 'desktop'` و `engine: 'builtin_win'`.
+- الزام بازگرداندن Exit Code، stdout، stderr و خطاهای مرتبط به ChatGPT ثبت شد.
+- الزام Verification اثر واقعی و تفکیک اجرای کد از موفقیت UI ثبت شد.
+- برای حذف فایل، تغییر Registry، بستن اجباری برنامه‌ها و ارسال اطلاعات به اینترنت، تأیید جداگانه کاربر الزامی شد.
+- پرسش باز درباره توانایی واقعی Extension ثبت شد: اجرای مستقیم PowerShell، ساخت/اجرای فایل `.ps1` یا اجرای ماکروی `.js` مربوط به Ui.Vision. هیچ‌کدام تا زمان تأیید مفروض نیست.
+- `README.md` برای معرفی سند جدید به‌روزرسانی شد.
+
+**OPEN / NOT YET CONFIRMED**
+- Runner و روش دقیق اجرای قابل پشتیبانی توسط Extension هنوز از سوی کاربر مشخص نشده است؛ پیش از تولید کد اجرایی در وضعیت مبهم باید سؤال شود.
