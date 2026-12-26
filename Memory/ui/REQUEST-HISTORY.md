@@ -113,3 +113,94 @@
 4. پس از حداکثر سه چرخه ناموفق، روش جایگزین انتخاب کن.
 5. نتیجه Host، نتیجه UI و نتیجه نهایی موردنظر کاربر را جدا ثبت کن.
 6. پس از هر Request جدید، شماره، ورودی مؤثر، خروجی واقعی، خطا، نتیجه تأیید و وضعیت نهایی را به همین سند اضافه کن.
+
+
+## 2026-12-26 — تکمیل تاریخچه اتصال MCP، تشخیص پنجره و اجرای Desktop
+
+### Request 0122 — تشخیص Foreground PID
+
+**FAILED — تشخیص هدف اشتباه بود**
+- مقایسه PID مربوط به Ui.Vision Desktop با پنجره/فرایند Chrome و Extension، دو مؤلفه متفاوت را با هم اشتباه گرفته بود.
+- نتیجه اولیه برای تعیین پنجره فعال قابل اتکا نبود.
+
+**درس**
+- قبل از مقایسه PID، نوع مؤلفه و مالک پنجره را مشخص کن: Ui.Vision Desktop، Chrome، یا Chrome Extension.
+- PID یک برنامه را به‌عنوان PID پنجره/Extension دیگر فرض نکن.
+
+### Request 0127 — شناسایی پنجره واقعی Chrome و Extension
+
+**DONE / VERIFIED**
+- بررسی بعدی مؤلفه واقعی Chrome/Extension را شناسایی کرد و تفسیر اشتباه Request 0122 را اصلاح کرد.
+
+### Request 0131 — browser_snapshot
+
+**DONE / VERIFIED**
+- ابزار browser_snapshot با موفقیت اجرا شد.
+- این موفقیت فقط دریافت snapshot مرورگر را ثابت می‌کند؛ نه انتقال تصویر یا کنترل کامل Desktop را.
+
+### Request 0132 — Screenshot واقعی Chrome
+
+**CAPTURE DONE / DELIVERY INCOMPLETE**
+- Screenshot واقعی Chrome با ابعاد 1341×878 گرفته شد.
+- خروجی Adapter حدود 159,275 کاراکتر و شامل PNG Base64 بود.
+- تصویر به‌صورت attachment قابل مشاهده در ChatGPT منتقل نشده بود.
+
+**درس**
+- گرفتن Screenshot و تحویل تصویر به ChatGPT دو مرحله مستقل‌اند.
+- وجود PNG Base64 در پاسخ متنی به معنی وجود attachment قابل مشاهده نیست.
+- پس از capture، وجود تصویر در مقصد را جداگانه Verify کن.
+
+### معماری اتصال و پورت‌ها — وضعیت ثبت‌شده در این نشست
+
+- ChatShell Bridge: 127.0.0.1:8765
+- UiVision MCP Host / Adapter: 127.0.0.1:8766
+- MCP Bridge: 50888
+- در وضعیت ثبت‌شده، Adapter فرایند MCP Bridge را راه‌اندازی می‌کرد.
+- اجرای دستی یک shell جداگانه npx احتمالاً اضافه و غیرضروری بود؛ اما تا وقتی مالکیت و وابستگی فرایندها بررسی نشده، هیچ shell یا سرویسی را نبند.
+- در یک بررسی وضعیت، Chrome Extension فعال گزارش شد؛ در بررسی دیگری وضعیت Extension متصل نبود. این‌ها وضعیت‌های زمان‌مند هستند. قبل از هر Browser macro، اتصال فعلی Side Panel/Extension را همان لحظه بررسی کن.
+- ChatShell Bridge و Adapter را تا تعیین قطعی مالکیت فرایندها باز نگه دار.
+
+### درخواست کاهش Shellهای باز
+
+**DECISION — NO UNVERIFIED PROCESS TERMINATION**
+- کاربر خواست Shellهای غیرضروری شناسایی شوند و ChatShell به‌جای حدس دستی آن‌ها را ببندد.
+- Adapter فرایند MCP Bridge را اجرا می‌کند؛ بنابراین shell دستی npx ممکن است غیرضروری باشد.
+- چون دسترسی مستقیم و شواهد کافی برای تعیین مالکیت همه فرایندها وجود نداشت، هیچ Shell بسته نشد.
+
+**درس**
+- احتمالاً اضافی بودن مجوز بستن نیست.
+- پیش از Stop/Close، PID، Parent PID، command line، پورت‌های Listen و وابستگی سرویس را بررسی کن.
+- خاموش‌کردن Bridge یا Adapter می‌تواند اتصال فعال را قطع کند.
+
+### Request 0196 — اجرای سناریوی Desktop از طریق Ui.Vision
+
+**HOST EXECUTION — DONE**
+- گزارش Host: STATE: COMPLETED
+- Exit code: 0
+- Duration: 17.58 seconds
+- isError=False
+
+**USER-OBSERVED RESULT — PARTIALLY VERIFIED**
+- کاربر تأیید کرد اجرای سناریوی Ui.Vision باعث بازشدن واقعی Rhino 9 شد.
+- کاربر سپس Rhino را خودش Minimize کرد تا به گفت‌وگوی ChatGPT بازگردد.
+- بنابراین بازشدن Rhino از مسیر Desktop در این سناریو تأیید کاربر دارد.
+- این تأیید را نباید به موفقیت همه مراحل دیگر همان سناریو، از جمله پخش واقعی صدا، تعمیم داد.
+
+**درس**
+- تأیید کاربر از مشاهده واقعی UI، شاهد قوی‌تری از Exit code است.
+- هر جزء مأموریت را جدا ثبت کن: اجرای Host، تغییر پنجره، بازشدن برنامه، و نتیجه نهایی.
+
+## درس‌های پایدار حاصل از خطاها
+
+1. تفکیک لایه‌ها: Ui.Vision Desktop، Browser Extension/Side Panel، MCP Bridge، Adapter و ChatShell Bridge اجزای جدا هستند؛ خطای یک جزء را به کل سامانه تعمیم نده.
+2. کشف Schema قبل از اجرا: نام آرگومان حدسی مثل macro یا name را بدون schema معتبر به ابزار نده.
+3. تشخیص نوع Macro: Browser macro به اتصال Side Panel نیاز دارد؛ در وضعیت disconnected، اجرای آن را موفق فرض نکن.
+4. تشخیص پنجره با شواهد: PID، Process، HWND و عنوان پنجره را با هم تطبیق بده؛ foreground PID به‌تنهایی ممکن است متعلق به مؤلفه دیگری باشد.
+5. Capture در برابر Delivery: Screenshot گرفته‌شده، Base64 برگشتی و attachment قابل مشاهده سه وضعیت متفاوت‌اند.
+6. Host success در برابر UI success: HTTP 200، isError=False، STATE: COMPLETED و Exit code صفر فقط شواهد لایه اجرا هستند؛ نتیجه قابل مشاهده باید جدا Verify شود.
+7. عدم تکرار کورکورانه: پس از سه چرخه ناموفق Screenshot → Analyze → Decide → Action → Verify، شواهد و روش را بازبینی کن.
+8. عدم بستن Shell با حدس: ابتدا Parent/Child و مالکیت پورت‌ها را بررسی کن؛ سرویس‌های وابسته را باز نگه دار.
+9. حفظ تاریخچه خطا: خطاهای اصلاح‌شده را حذف نکن؛ علت، اصلاح، و محدودیت نتیجه را کنار هم ثبت کن.
+10. گزارش مستقیم: طبق خواست کاربر، خروجی تست در همان پنجره PowerShell چاپ شود؛ فایل گزارش اضافی روی Desktop نساز.
+11. تغییرات پروژه: فقط مسیر فعال ChatShell_Updated را هدف بگیر؛ پوشه قدیمی ChatShell بدون اجازه تغییر نکند.
+12. مرزبندی وضعیت‌ها: هر نتیجه را با وضعیت DONE/TESTED، FAILED، PARTIAL یا PROPOSED و همراه شواهد ثبت کن.
