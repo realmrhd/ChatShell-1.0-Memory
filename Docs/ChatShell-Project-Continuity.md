@@ -120,3 +120,18 @@ Ollama و مدل‌های Qwen گزینه‌های بررسی‌شده هستن�
 
 ## هدف نهایی
 ChatShell باید دستیار مستقلی باشد که محیط جدید را بشناسد، دانش لازم را پیدا کند، روش مناسب را انتخاب کند، کاربر را از پیچیدگی فنی دور نگه دارد و کار را تا تأیید نتیجه ادامه دهد.
+
+
+## Ui.Vision Desktop Automation — continuity update 2026-12-26
+
+- Active project folder: `C:\\Users\\SM\\Desktop\\ChatShell_Updated`.
+- Dedicated Ui.Vision MCP Host: `127.0.0.1:8766`; local token path: `$env:LOCALAPPDATA\\ChatShell\\UiVisionMcp\\host-token.txt`. Never put the token in memory, logs, or GitHub.
+- The user requested a simple ChatShell UI button labeled «Ui.Vision» in place of the previous glass buttons. A backup was made before the UI change.
+- Desktop automation has successfully opened Rhino 9; the user confirmed it opened and then minimized it.
+- Mandatory agent workflow: Goal-Driven Visual Agent. Break goals into steps, anticipate obstacles and alternatives, and allow at most three Screenshot → Analyze → Decide → Action → Verify cycles per step. After three failures, reassess evidence rather than continuing blindly. Separate verified success, failure, and proposals.
+- Request 0180 verified `uiv.files` is a real object with own methods `list`, `exists`, `remove`, `exportToDownloads`. Do not use remove/exportToDownloads without a specific need and authorization.
+- Request 0185: `run_macro` without a specified macro/script errored; `Files_API_Inspector.js` was treated as a Browser macro while the Ui.Vision browser side panel was disconnected.
+- Request 0193: `get_macro` with either `macro` or `name` returned `Prepared_Files_Reader.d.js`; these argument names did not select the target macro.
+- Request 0196: Host request completed with exit code 0, duration 17.58 seconds, and `isError=False`. Intended action: minimize Chrome, open Desktop Music folder, double-click a music file. This is host-level success only; actual UI completion and audible playback remain unverified.
+- Print test results directly in PowerShell; do not create extra report files on Desktop. Provide complete runnable code directly in chat. Avoid repeated tests and unnecessary questions.
+- When updating project memory, append dated facts and preserve previous history. Verify GitHub writes by fetching the changed files again. Keep local-PC synchronization and GitHub synchronization as separate statuses.
