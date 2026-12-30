@@ -231,3 +231,55 @@
 
 **OPEN / NOT YET CONFIRMED**
 - Runner و روش دقیق اجرای قابل پشتیبانی توسط Extension هنوز از سوی کاربر مشخص نشده است؛ پیش از تولید کد اجرایی در وضعیت مبهم باید سؤال شود.
+
+
+## 2026-12-31 — ChatShell extension: memory injection disabled and Copilot remains open
+
+### Automatic ChatGPT new-chat memory insertion
+
+**DONE / USER-VERIFIED**
+- Previous behavior: `scanPage()` called `checkNewChatMemory()`; on a new ChatGPT route, the function fetched `/memory/full` and inserted a project-memory prefix plus memory text into the composer.
+- A previous patch restricted `isNewChatRoute()` to `chatgpt.com` and `chat.openai.com`. The user confirmed the Gemini-side `checkNewChatMemory` issue no longer appeared after reload.
+- The user then requested complete removal of automatic memory text from new ChatGPT chats.
+- The targeted patch replaced the single automatic call `checkNewChatMemory();` inside `scanPage()` with a comment. It did not delete `checkNewChatMemory()`, `/memory/full`, the memory API, or other ChatShell features.
+- The patch script checked that exactly one call matched, created a timestamped backup, ran `node --check`, wrote UTF-8 without BOM, and verified the call was absent.
+- User confirmed: **“حل شد”** — the unwanted memory text no longer appears.
+- Result: automatic new-chat memory composer injection is disabled. The underlying memory endpoint/functions remain in source but are no longer triggered by page scanning.
+
+### Gemini isolation
+
+**DONE / USER-VERIFIED**
+- The root of the Gemini false trigger was route detection based on pathname `/` without hostname validation. Gemini also uses `/`.
+- `isNewChatRoute()` was changed to return true only on `chatgpt.com` or `chat.openai.com`, and only for `/` or `/c/new`.
+- User confirmed `checkNewChatMemory` no longer appeared on Gemini after extension reload.
+
+### Copilot compatibility
+
+**OPEN / NOT FIXED**
+- The user reports ChatShell still does not run on Copilot.
+- Copilot domains were previously added to manifest/helper host lists, but that only establishes declared host coverage; it does not prove the script works on Copilot.
+- The source excerpt shows a generic multi-host composer helper (`chatshellFindComposer()`) with broad selectors, but the main ChatShell UI code has its own composer logic. Do not assume the helper is used by all execution paths.
+- Next diagnosis must separate:
+  1. whether Chrome injects `content.js` on the actual Copilot hostname,
+  2. whether the extension toolbar is created,
+  3. whether the correct Copilot composer is found,
+  4. whether the run request reaches ChatShell and receives a response.
+- Avoid changing all host selectors at once. First establish the failing layer with one focused check.
+
+### Source excerpt quality findings
+
+**OBSERVED — NOT YET PATCHED**
+- The user pasted a large source excerpt preceded by numbers 1 through 999. These appear to be line numbers from the editor, not individual errors.
+- Several Persian comments and the memory-prefix string are visibly mojibake (examples begin with sequences such as `Ã˜`, `Ãƒ`, and `Û`). This indicates text was decoded or re-encoded with the wrong character encoding at some point.
+- Mojibake in comments is usually cosmetic; mojibake in a user-visible string would display corrupted Persian if that code path executes. It is not automatically a JavaScript syntax/runtime error.
+- The pasted excerpt alone does not contain a concrete browser Console error message for all 999 numbered lines. Do not label every line as an error.
+- The top-level safe runtime guard monkey-patches `chrome.runtime.sendMessage` when available. It is separate from the removed memory auto-injection call; do not remove or rewrite it without a reproducible error and a clear compatibility reason.
+- The long-text helper and MutationObserver debounce wrapper are also separate patches. Their presence is not proof they are currently failing.
+
+### Current confirmed state
+- Gemini memory-route false trigger: fixed and user-confirmed.
+- ChatGPT automatic memory insertion: disabled and user-confirmed.
+- Memory API/functions: retained in source; automatic page-scan trigger removed.
+- Copilot execution: still unresolved.
+- Mojibake: observed; not yet corrected.
+- GitHub update in this entry documents the local behavior. It does not claim the local extension source has been pushed.
