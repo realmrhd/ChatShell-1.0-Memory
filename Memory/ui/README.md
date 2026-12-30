@@ -67,3 +67,25 @@ Host یک HTTP adapter محلی Node.js است:
 - `Docs/ChatShell-Project-Continuity.md` — اصول کلی و تاریخچه تداوم پروژه.
 - `Memory/ACTIVE-STATE.md` — وضعیت فعال ChatShell و یادداشت Ui.Vision.
 - `tools/UiVisionMcpHost.js` — منبع اصلی کد Host.
+
+
+## 2026-12-31 — ChatGPT memory auto-injection disabled; multi-host extension notes
+
+- Automatic project-memory insertion into the ChatGPT new-chat composer has been disabled in the active local extension by removing only the automatic `checkNewChatMemory();` call from `scanPage()`.
+- The memory functions and `/memory/full` API were retained; this change disables automatic composer injection, not the underlying memory endpoint.
+- The host restriction inside `isNewChatRoute()` remains ChatGPT-only (`chatgpt.com` and `chat.openai.com`), so Gemini and other supported AI sites must not trigger ChatGPT project-memory behavior.
+- The user confirmed that after reloading the extension and refreshing ChatGPT, the unwanted new-chat memory text no longer appears. Treat this as USER-VERIFIED.
+- A timestamped local backup was created by the patch script before editing `content.js`. Exact backup path was printed in the user's PowerShell output; do not guess its timestamp.
+- The change was local and successful according to the user's confirmation. Do not claim the extension source itself was committed to GitHub; this update records the implementation and outcome in project memory.
+- Copilot support is still unresolved: host entries exist in the multi-host helper and manifest history, but the user previously reported that ChatShell did not run on Copilot. Domain permission alone does not prove compatible composer detection, UI injection, or execution. Diagnose those layers separately before changing code.
+- Source review also showed mojibake (garbled Persian text) in comments and in the memory-prefix string. This is an encoding/content-quality issue, not by itself proof of a JavaScript runtime error. Do not perform a broad encoding rewrite without checking the actual saved file and intended Persian text.
+- The long sequence of numbers 1–999 supplied with the source appears to be editor line numbering, not 999 distinct error messages. Ask for the actual Console error text/stack only if a specific runtime failure remains.
+
+## Current extension safety rules
+
+1. Never auto-insert project memory into a new chat unless the user explicitly re-enables that behavior.
+2. Keep memory retrieval API and manual ChatShell execution separate from automatic composer injection.
+3. Restrict ChatGPT-specific memory behavior by hostname, not pathname alone; `/` is also a valid path on other AI websites.
+4. Treat Copilot as a separate compatibility task: verify content-script injection, actual composer selector, toolbar placement, and run request/response independently.
+5. Preserve unrelated extension functions when patching; take a timestamped backup and run `node --check`.
+6. Do not push extension source changes unless the user asks or approves; this memory update is a documentation-only GitHub change.
