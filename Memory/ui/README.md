@@ -1,6 +1,6 @@
 # Ui / Ui.Vision Memory
 
-آخرین به‌روزرسانی: 2026-12-26
+آخرین به‌روزرسانی: 2026-12-31
 
 این پوشه حافظه اختصاصی تمام کارهای ثبت‌شده مرتبط با Windows UI Automation، Ui.Vision Desktop و اتصال آن به ChatShell است. سوابق قبلی در اسناد عمومی پروژه حذف نشده‌اند؛ این پوشه آن‌ها را یک‌جا و با ارجاع به کدهای واقعی متمرکز می‌کند.
 
@@ -89,3 +89,18 @@ Host یک HTTP adapter محلی Node.js است:
 4. Treat Copilot as a separate compatibility task: verify content-script injection, actual composer selector, toolbar placement, and run request/response independently.
 5. Preserve unrelated extension functions when patching; take a timestamped backup and run `node --check`.
 6. Do not push extension source changes unless the user asks or approves; this memory update is a documentation-only GitHub change.
+
+
+## 2026-12-31 — Desktop folder audit and canonical working paths
+
+**CURRENT DECISION — DOCUMENTATION / NO FILES MOVED**
+- The Desktop audit confirmed that C:\Users\SM\Desktop\ChatShell_Updated contains the current development tree, including Start-ChatShell.ps1, chatshell.token, extension, tools\UiVisionMcpHost.js, Docs\Project-Memory.md, and Memory.
+- The root ChatShell_Updated is **not** a Git repository (.git is absent). The separate local Git clone is C:\Users\SM\Desktop\ChatShell-1.0-Memory, which tracks realmrhd/ChatShell-1.0-Memory.
+- A Desktop shortcut was successfully created: C:\Users\SM\Desktop\ChatShell-UPDATE.lnk, targeting C:\Users\SM\Desktop\ChatShell_Updated. This is a shortcut only; it did not move, merge, or delete any project files.
+- The running ChatShell startup process was observed as PID 12992, launched from ChatShell_Updated\ChatShell_Updated_BACKUP_20261226_065059\Start-ChatShell.ps1.
+- The backup and main-root Start-ChatShell.ps1 files were previously verified to have the same SHA-256: 7A66C4711E7D71714BBC9FCBA6339A6494F05E90B5A28D43EC7F23ED2AC8C9E9 (70,864 bytes).
+- Extension comparison from the Desktop audit: the backup extension content.js matched the GitHub-main local clone at SHA-256 0C2BFD76021F744D12CF459AD2AC4849A248CE0892C4E9D7C53213A4DE043C3F (2,452 lines); the active development extension at ChatShell_Updated\extension\content.js differed, SHA-256 441A2240B7C32A009ED351E09F8AE36A03134F5166CCDA2AE835CD7D9E7864D3 (2,491 lines).
+- The user most recently identified the backup extension folder as the loaded/working extension. Earlier path evidence was inconsistent; verify the actual Chrome extension path before any future switch.
+- **Operational choice for now:** keep the already-running Bridge on the backup startup script and keep using the backup extension as the known-good runtime baseline. Do not start a second Bridge or replace/reload the extension until a controlled comparison preserves the newer fixes.
+- **Development choice:** use ChatShell_Updated as the single named development root via the ChatShell-UPDATE shortcut. It is not yet a Git checkout; do not claim changes in this folder are automatically tracked or pushed.
+- Next technical task: compare/reconcile the active development content.js against the backup baseline, preserving the user-verified disabled automatic project-memory insertion and Gemini hostname isolation. Do not copy the entire backup extension over the development extension.
