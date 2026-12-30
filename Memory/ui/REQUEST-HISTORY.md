@@ -1,6 +1,6 @@
 # Ui / Ui.Vision — Request, Error & Test History
 
-آخرین به‌روزرسانی: 2026-12-26
+آخرین به‌روزرسانی: 2026-12-31
 
 این سند فقط یافته‌هایی را ثبت می‌کند که در گفتگو یا خروجی ابزارها شواهد مشخص داشته‌اند. «پاسخ موفق Host» با «موفقیت قابل مشاهده در UI» یکی نیست.
 
@@ -283,3 +283,47 @@
 - Copilot execution: still unresolved.
 - Mojibake: observed; not yet corrected.
 - GitHub update in this entry documents the local behavior. It does not claim the local extension source has been pushed.
+
+
+## 2026-12-31 — Desktop audit, runtime baseline, and project-folder decision
+
+### Request 0163 — Targeted main-project check
+
+**DONE / USER-PROVIDED OUTPUT**
+- Checked root: C:\Users\SM\Desktop\ChatShell_Updated.
+- Required paths all existed: Start-ChatShell.ps1, chatshell.token, extension\manifest.json, extension\content.js, extension\background.js, tools\UiVisionMcpHost.js, and Docs\Project-Memory.md.
+- .git did not exist in this root; Git status reported that it is not a Git repository.
+- The output showed ChatShell startup PID 12992 running this exact script: C:\Users\SM\Desktop\ChatShell_Updated\ChatShell_Updated_BACKUP_20261226_065059\Start-ChatShell.ps1.
+- This confirms the main development root is structurally present, but not that all its files match the backup or GitHub.
+
+### Request 0164 — Create canonical Desktop shortcut
+
+**DONE / USER-VERIFIED BY CONSOLE OUTPUT**
+- Created C:\Users\SM\Desktop\ChatShell-UPDATE.lnk.
+- Shortcut target and working directory: C:\Users\SM\Desktop\ChatShell_Updated.
+- No project files were moved, copied, merged, or deleted.
+
+### Folder and extension audit — evidence and current decision
+
+**OBSERVED**
+- ChatShell_Updated, its dated backup, and the local GitHub-main clone had identical Start-ChatShell.ps1 SHA-256: 7A66C4711E7D71714BBC9FCBA6339A6494F05E90B5A28D43EC7F23ED2AC8C9E9 (70,864 bytes).
+- Backup extension content.js: SHA-256 0C2BFD76021F744D12CF459AD2AC4849A248CE0892C4E9D7C53213A4DE043C3F, 2,452 lines. This matched the extension file in the local GitHub-main clone.
+- Active development extension ChatShell_Updated\extension\content.js: SHA-256 441A2240B7C32A009ED351E09F8AE36A03134F5166CCDA2AE835CD7D9E7864D3, 2,491 lines. It is not byte-identical to the backup/GitHub-main version.
+- A prior audit showed the active development extension contains the runtime guard and the disabled automatic memory-injection trigger. The backup baseline does not contain the same complete set of changes; wholesale replacement would risk losing newer behavior.
+- The user most recently identified the backup extension path as the one loaded/working in Chrome. Earlier path evidence conflicted, so the exact loaded path must be rechecked only when preparing a controlled extension switch.
+
+**CURRENT OPERATING DECISION**
+- Development root: C:\Users\SM\Desktop\ChatShell_Updated, opened through Desktop shortcut ChatShell-UPDATE.
+- Current Bridge process: keep PID 12992 on the already-running backup startup script. Do not launch another Bridge.
+- Runtime extension: keep the backup extension as the known-good baseline for now; do not replace it with the differing development extension until a controlled test is ready.
+- Local Git clone: C:\Users\SM\Desktop\ChatShell-1.0-Memory, separate from the development root. The development root itself has no .git.
+- No project folder was renamed, moved, deleted, or merged.
+
+**NEXT STEP — NOT YET EXECUTED**
+- Compare the two extension versions by function and preserve all verified fixes, especially:
+  1. automatic project-memory insertion into new ChatGPT chats remains disabled;
+  2. ChatGPT-specific route detection remains hostname-restricted and does not trigger on Gemini;
+  3. existing memory APIs and manual ChatShell functions remain intact;
+  4. runtime messaging guard changes are retained where compatible.
+- Then prepare one controlled, backed-up extension deployment and verify the actual Chrome-loaded path. Do not overwrite the whole extension folder blindly.
+- Do not push local extension source changes to GitHub unless the user explicitly asks or approves. This commit is a documentation-only memory update.
