@@ -1,0 +1,117 @@
+﻿[
+    {
+        "Path":  "BACKUP_BEFORE_CONTEXT_MONITOR_20261224_234056/extension/background.js",
+        "Bytes":  2696,
+        "SHA256":  "41FF7CBC3A834F38254B8F63CF16B3915DCFA222D5BCA167A00EC6BFFF02F296"
+    },
+    {
+        "Path":  "BACKUP_BEFORE_CONTEXT_MONITOR_20261224_234056/extension/content.js",
+        "Bytes":  89745,
+        "SHA256":  "3CC58A467C753DE7BAFA253C0C5B1A7D75488C35CC3D9A97B8CBF97D266696FF"
+    },
+    {
+        "Path":  "BACKUP_BEFORE_CONTEXT_MONITOR_20261224_234056/extension/manifest.json",
+        "Bytes":  1444,
+        "SHA256":  "B8521F0582C8C9584740D689243FC8FBDD0179DEEA2A54097F96C174DD5A199A"
+    },
+    {
+        "Path":  "BACKUP_BEFORE_UNIFY_20261221_233207/extension/background.js",
+        "Bytes":  2696,
+        "SHA256":  "41FF7CBC3A834F38254B8F63CF16B3915DCFA222D5BCA167A00EC6BFFF02F296"
+    },
+    {
+        "Path":  "BACKUP_BEFORE_UNIFY_20261221_233207/extension/content.js",
+        "Bytes":  89745,
+        "SHA256":  "3CC58A467C753DE7BAFA253C0C5B1A7D75488C35CC3D9A97B8CBF97D266696FF"
+    },
+    {
+        "Path":  "Docs/PROJECT-MAP-CHANGES.md",
+        "Bytes":  18420,
+        "SHA256":  "27BEFB05F5ACDD017AE2BB4CDB01515476432AAF9AACB3BD45C15BDF9438AC39"
+    },
+    {
+        "Path":  "Docs/Project-Memory.md",
+        "Bytes":  2753,
+        "SHA256":  "E4A73159808CE94F79922E43356AB9F127E2FF2601B1DAB71F9C6012E4EBC888"
+    },
+    {
+        "Path":  "Docs/Session-Log.txt",
+        "Bytes":  1370832,
+        "SHA256":  "4D23F5C61822F0D5684D2E10702174A6AA10B62D1A57591564B7DFB7D56FCF9D"
+    },
+    {
+        "Path":  "extension/background.js",
+        "Bytes":  2720,
+        "SHA256":  "3DBD88D05BA6696CD27405EDAA60B90E072D163A5E4CF35D973864EC6022195A"
+    },
+    {
+        "Path":  "extension/content.js",
+        "Bytes":  87535,
+        "SHA256":  "0C2BFD76021F744D12CF459AD2AC4849A248CE0892C4E9D7C53213A4DE043C3F"
+    },
+    {
+        "Path":  "extension/icons/icon128.png",
+        "Bytes":  33160,
+        "SHA256":  "9D4AFD6AC1A6ECB955FB9184760BCC7D947F0233B4EA06A62C54EBB6B0E0A2FC"
+    },
+    {
+        "Path":  "extension/icons/icon16.png",
+        "Bytes":  956,
+        "SHA256":  "989935C39B326A05A41F48AD031CF94B9BDA24B99D3950A58B6E440569ECA7FC"
+    },
+    {
+        "Path":  "extension/icons/icon32.png",
+        "Bytes":  3057,
+        "SHA256":  "0B10DAB207140BF82E279674845706B39CB0387F4D6D7144D89F1DD1B5068714"
+    },
+    {
+        "Path":  "extension/icons/icon48.png",
+        "Bytes":  6110,
+        "SHA256":  "4A3BAFFAEABCFAF5739253EB75551D372CDB31C76B94B6DBFD3AEA5C7F2128E8"
+    },
+    {
+        "Path":  "extension/manifest.json",
+        "Bytes":  2123,
+        "SHA256":  "2BB4E3A293CFBB9DA313DD0D274FFAFCED126C27948AC783C9F99958A1906D93"
+    },
+    {
+        "Path":  "Install-ChatShell-Update.ps1",
+        "Bytes":  2815,
+        "SHA256":  "5B93B9A465E7C5902A54119116AA0F2FDFC454B03DA1ED1DCFC54FD41EC43BD9"
+    },
+    {
+        "Path":  "Memory/CHAT-SHELL-MASTER-MEMORY.md",
+        "Bytes":  97217,
+        "SHA256":  "B2E76B3A4A93E279C5E51752FE7DDACBECF2379C42F126A09F200926BEC1BD22"
+    },
+    {
+        "Path":  "Memory/Logs/Events.jsonl",
+        "Bytes":  198100,
+        "SHA256":  "62C598193D1862883AC854A8EA60DA392FD8F42FA677FE24CC9BA952E01A44BF"
+    },
+    {
+        "Path":  "Memory/MASTER-EVENTS.jsonl",
+        "Bytes":  98597,
+        "SHA256":  "E40854EEDF7F4AB575AEDCE0A3A8844D5ABC5F1BF9235BBBD1403D81C56A1B2B"
+    },
+    {
+        "Path":  "Memory/TEMPORARY-HANDOFF.md",
+        "Bytes":  1143,
+        "SHA256":  "5809D578728F9964CDD95853EDD54B1F79EAED3F62381AAC65CE39E3E5AB2552"
+    },
+    {
+        "Path":  "README-FA.txt",
+        "Bytes":  1955,
+        "SHA256":  "4F956AD95A2CEC31F691571F650FFC69AA9E43616DC7D8BB2F691814CD511C57"
+    },
+    {
+        "Path":  "Start-ChatShell.ps1",
+        "Bytes":  70864,
+        "SHA256":  "7A66C4711E7D71714BBC9FCBA6339A6494F05E90B5A28D43EC7F23ED2AC8C9E9"
+    },
+    {
+        "Path":  "tools/UiVisionMcpHost.js",
+        "Bytes":  4253,
+        "SHA256":  "3EA4C44DC50A18CE3BC6A65F0BECEC67A69F042BC7BDF001DE5FB150F9E66F57"
+    }
+]
