@@ -23,3 +23,21 @@
 4. ChatShellPublic is given to external AI systems; collect each AI's version/build metadata and change record, then review/test candidates in isolation before integrating.
 5. Promote only verified ChatShell3 releases to ChatShellUpdate.
 6. Keep backups and rollback paths for every promotion; do not share live mutable files between workspaces.
+
+
+## 2026-12-31 — Bridge token file discovery and health endpoint test (Requests 0166–0171)
+
+**RESULT — TOKEN PATHS FOUND; HEALTH CHECK PASSED; AUTHENTICATION STILL UNCONFIRMED**
+- The user ran a read-only PowerShell locator and found the four active token files:
+  - `Desktop\\ChatShell\\ChatShell\\chatshell.token`
+  - `Desktop\\ChatShell\\ChatShell3\\chatshell.token`
+  - `Desktop\\ChatShell\\ChatShellPublic\\chatshell.token`
+  - `Desktop\\ChatShell\\ChatShellUpdate\\chatshell.token`
+- The Ui.Vision MCP host token is separate: `%LOCALAPPDATA%\\ChatShell\\UiVisionMcp\\host-token.txt`.
+- Request 0166 failed during PowerShell parsing because the command was truncated/incomplete.
+- Requests 0167 and 0169 were canceled as SUPERSEDED (exit code 125); they do not indicate token rejection.
+- Request 0171 completed (exit code 0). GET `http://127.0.0.1:8765/health` returned HTTP 200 when each workspace token was supplied in `X-ChatShell-Token`.
+- Do not interpret this as proof that all four tokens authenticate: `/health` may be unauthenticated/public, and the test did not use a known protected endpoint.
+- Do not store or expose token values. The four paths and non-secret test result are safe to document.
+- If authentication must be verified later, inspect the Bridge source for its real middleware/header check and choose an actual protected read-only operation. Do not guess routes or POST bodies. Run one test at a time to avoid ChatShell SUPERSEDED cancellations.
+- No local files or Bridge configuration were changed during these tests.
