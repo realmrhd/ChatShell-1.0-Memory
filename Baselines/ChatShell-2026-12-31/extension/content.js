@@ -1697,7 +1697,9 @@ function csSmartTransfer(panel) {
                 padding: 9px 15px;
                 color: white;
                 background: #303943;
-                cursor: pointer;
+                cursor: grab;
+                touch-action: none;
+                user-select: none;
                 font: 13px Tahoma,Arial,sans-serif;
             }
 
@@ -1799,11 +1801,106 @@ function csSmartTransfer(panel) {
 
         menu.append(action, status);
 
-        launcher.addEventListener("click", () => {
-            menu.style.display =
-                menu.style.display === "block" ? "none" : "block";
+        // Draggable Ui.Vision launcher; its position is remembered per site.
+        const cs10DragStorageKey = "cs10-uivision-position";
+        let cs10DragStart = null;
+        let cs10DragMoved = false;
+
+        try {
+            const saved = JSON.parse(localStorage.getItem(cs10DragStorageKey) || "null");
+            if (saved && Number.isFinite(saved.left) && Number.isFinite(saved.top)) {
+                launcher.style.left = Math.max(0, Math.min(saved.left, window.innerWidth - 70)) + "px";
+                launcher.style.top = Math.max(0, Math.min(saved.top, window.innerHeight - 40)) + "px";
+                launcher.style.right = "auto";
+                launcher.style.bottom = "auto";
+            }
+        } catch {}
+
+        function cs10PositionMenu() {
+            if (menu.style.display !== "block") return;
+            const r = launcher.getBoundingClientRect();
+            const m = menu.getBoundingClientRect();
+            const left = Math.max(8, Math.min(r.left, window.innerWidth - m.width - 8));
+            let top = r.top - m.height - 8;
+            if (top < 8) top = Math.min(window.innerHeight - m.height - 8, r.bottom + 8);
+            menu.style.left = left + "px";
+            menu.style.top = Math.max(8, top) + "px";
+            menu.style.right = "auto";
+            menu.style.bottom = "auto";
+        }
+
+        launcher.addEventListener("pointerdown", event => {
+            if (event.button !== 0) return;
+            const r = launcher.getBoundingClientRect();
+            cs10DragStart = {
+                pointerId: event.pointerId,
+                x: event.clientX,
+                y: event.clientY,
+                left: r.left,
+                top: r.top
+            };
+            cs10DragMoved = false;
+            launcher.style.cursor = "grabbing";
+            try { launcher.setPointerCapture(event.pointerId); } catch {}
         });
 
+        launcher.addEventListener("pointermove", event => {
+            if (!cs10DragStart || event.pointerId !== cs10DragStart.pointerId) return;
+            const dx = event.clientX - cs10DragStart.x;
+            const dy = event.clientY - cs10DragStart.y;
+            if (Math.abs(dx) + Math.abs(dy) > 4) cs10DragMoved = true;
+            if (!cs10DragMoved) return;
+
+            const left = Math.max(0, Math.min(
+                cs10DragStart.left + dx,
+                window.innerWidth - launcher.offsetWidth
+            ));
+            const top = Math.max(0, Math.min(
+                cs10DragStart.top + dy,
+                window.innerHeight - launcher.offsetHeight
+            ));
+            launcher.style.left = left + "px";
+            launcher.style.top = top + "px";
+            launcher.style.right = "auto";
+            launcher.style.bottom = "auto";
+            cs10PositionMenu();
+        });
+
+        function cs10EndDrag(event) {
+            if (!cs10DragStart || event.pointerId !== cs10DragStart.pointerId) return;
+            if (cs10DragMoved) {
+                const r = launcher.getBoundingClientRect();
+                try {
+                    localStorage.setItem(cs10DragStorageKey, JSON.stringify({
+                        left: r.left,
+                        top: r.top
+                    }));
+                } catch {}
+            }
+            try {
+                if (launcher.hasPointerCapture(event.pointerId)) {
+                    launcher.releasePointerCapture(event.pointerId);
+                }
+            } catch {}
+            launcher.style.cursor = "grab";
+            cs10DragStart = null;
+        }
+
+        launcher.addEventListener("pointerup", cs10EndDrag);
+        launcher.addEventListener("pointercancel", cs10EndDrag);
+        launcher.addEventListener("click", event => {
+            if (cs10DragMoved) {
+                event.preventDefault();
+                event.stopImmediatePropagation();
+                cs10DragMoved = false;
+                return;
+            }
+            menu.style.display =
+                menu.style.display === "block" ? "none" : "block";
+            cs10PositionMenu();
+        });
+
+        window.addEventListener("resize", cs10PositionMenu);
         document.body.append(launcher, menu);
     }
     function cs10SetMemoryStatus(message) {
